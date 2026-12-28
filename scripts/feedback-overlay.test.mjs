@@ -14,17 +14,18 @@ test("feedback and overlay components are exported publicly", async () => {
 
 test("alert exposes status or alert live semantics and variants", async () => {
   const source = await read("packages/components/src/alert.tsx");
-  assert.ok(source.includes('role={role}'));
+  assert.ok(source.includes("role={role}"));
   assert.ok(source.includes('"status"'));
   assert.ok(source.includes('"alert"'));
   assert.ok(source.includes("variant"));
 });
 
-test("toast provides a live region and does not auto-dismiss without an explicit duration", async () => {
+test("toast provides a live region and only auto-dismisses when explicitly configured", async () => {
   const source = await read("packages/components/src/toast.tsx");
-  assert.ok(source.includes('role="status"') || source.includes('role="alert"'));
+  assert.ok(source.includes('assertive ? "alert" : "status"'));
   assert.ok(source.includes("aria-live"));
   assert.ok(source.includes("duration"));
+  assert.ok(source.includes("if (!duration || duration <= 0 || !onDismiss) return"));
 });
 
 test("dialog uses the native dialog element and synchronizes its modal lifecycle", async () => {
@@ -35,9 +36,9 @@ test("dialog uses the native dialog element and synchronizes its modal lifecycle
   assert.ok(source.includes("onClose"));
 });
 
-test("drawer is semantically exposed as a modal dialog with a labelled heading", async () => {
+test("drawer reuses the native modal dialog with a labelled heading", async () => {
   const source = await read("packages/components/src/drawer.tsx");
-  assert.ok(source.includes('role="dialog"'));
+  assert.ok(source.includes("<Dialog"));
   assert.ok(source.includes('aria-modal="true"'));
   assert.ok(source.includes("aria-labelledby"));
 });
