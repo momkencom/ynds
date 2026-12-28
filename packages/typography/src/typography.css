@@ -1,0 +1,84 @@
+/* Bilingual semantic typography primitives. Font families remain configurable and unselected. */
+:root {
+  --ynds-font-family-ui: system-ui, sans-serif;
+  --ynds-font-family-arabic: var(--ynds-font-family-ui);
+  --ynds-font-family-latin: var(--ynds-font-family-ui);
+  --ynds-typography-weight-regular: 400;
+  --ynds-typography-weight-medium: 500;
+  --ynds-typography-weight-semibold: 600;
+  --ynds-typography-weight-bold: 700;
+  --ynds-typography-line-height-arabic: 1.65;
+  --ynds-typography-line-height-latin: 1.5;
+  --ynds-typography-line-height-heading: 1.25;
+  --ynds-typography-paragraph-spacing: var(--ynds-spacing-4, 1rem);
+}
+.ynds-typography, .ynds-type {
+  font-family: var(--ynds-font-family-ui, system-ui, sans-serif);
+  font-weight: var(--ynds-typography-weight-regular, 400);
+  line-height: var(--ynds-typography-line-height-latin, 1.5);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+.ynds-typography:lang(ar), .ynds-type:lang(ar),
+.ynds-typography [lang^="ar"], .ynds-type [lang^="ar"] {
+  font-family: var(--ynds-font-family-arabic, var(--ynds-font-family-ui, system-ui, sans-serif));
+  line-height: var(--ynds-typography-line-height-arabic, 1.65);
+  letter-spacing: normal;
+}
+.ynds-typography:lang(en), .ynds-type:lang(en),
+.ynds-typography [lang^="en"], .ynds-type [lang^="en"] {
+  font-family: var(--ynds-font-family-latin, var(--ynds-font-family-ui, system-ui, sans-serif));
+  line-height: var(--ynds-typography-line-height-latin, 1.5);
+}
+.ynds-type-caption { font-size: var(--ynds-typography-size-caption, 0.75rem); line-height: 1.4; }
+.ynds-type-body-sm { font-size: var(--ynds-typography-size-body-sm, 0.875rem); }
+.ynds-type-body { font-size: var(--ynds-typography-size-body, 1rem); }
+.ynds-type-body-lg { font-size: var(--ynds-typography-size-body-lg, 1.125rem); }
+.ynds-type-label { font-size: var(--ynds-typography-size-body-sm, 0.875rem); font-weight: var(--ynds-typography-weight-medium, 500); }
+.ynds-type-title-sm {
+  font-size: var(--ynds-typography-size-title-sm, 1.25rem);
+  font-weight: var(--ynds-typography-weight-semibold, 600);
+  line-height: var(--ynds-typography-line-height-heading, 1.25);
+}
+.ynds-type-title {
+  font-size: var(--ynds-typography-size-title, 1.5rem);
+  font-weight: var(--ynds-typography-weight-semibold, 600);
+  line-height: var(--ynds-typography-line-height-heading, 1.25);
+}
+.ynds-type-title-lg {
+  font-size: var(--ynds-typography-size-title-lg, 1.875rem);
+  font-weight: var(--ynds-typography-weight-bold, 700);
+  line-height: var(--ynds-typography-line-height-heading, 1.25);
+}
+.ynds-prose {
+  max-inline-size: 70ch;
+  font-size: var(--ynds-typography-size-body, 1rem);
+  line-height: var(--ynds-typography-line-height-latin, 1.5);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+.ynds-prose:lang(ar) { line-height: var(--ynds-typography-line-height-arabic, 1.65); letter-spacing: normal; }
+.ynds-prose > * + * { margin-block-start: var(--ynds-typography-paragraph-spacing, 1rem); }
+.ynds-prose :where(h1, h2, h3, h4, h5, h6) {
+  font-weight: var(--ynds-typography-weight-semibold, 600);
+  line-height: var(--ynds-typography-line-height-heading, 1.25);
+  text-wrap: balance;
+}
+.ynds-prose :where(p, li, dd) { max-inline-size: 75ch; }
+.ynds-prose :where(code, kbd, samp) { direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; }
+.ynds-prose :where(a) { text-underline-offset: 0.15em; text-decoration-thickness: max(1px, 0.06em); }
+.ynds-heading-1 {
+  font-size: var(--ynds-typography-size-title-lg, 1.875rem);
+  font-weight: var(--ynds-typography-weight-bold, 700);
+  line-height: var(--ynds-typography-line-height-heading, 1.25);
+}
+.ynds-heading-2 {
+  font-size: var(--ynds-typography-size-title, 1.5rem);
+  font-weight: var(--ynds-typography-weight-semibold, 600);
+  line-height: var(--ynds-typography-line-height-heading, 1.25);
+}
+.ynds-heading-3 {
+  font-size: var(--ynds-typography-size-title-sm, 1.25rem);
+  font-weight: var(--ynds-typography-weight-semibold, 600);
+  line-height: var(--ynds-typography-line-height-heading, 1.25);
+}
