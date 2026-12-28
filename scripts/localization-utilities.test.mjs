@@ -24,7 +24,7 @@ test("locale configuration provides Arabic RTL and English LTR defaults", () => 
 test("unsupported and malformed locale values fail explicitly", () => {
   assert.throws(() => resolveLocale("fr-FR"), RangeError);
   assert.throws(() => resolveLocale(""), TypeError);
-  assert.throws(() => resolveLocale(undefined), TypeError);
+  assert.throws(() => resolveLocale(null), TypeError);
 });
 
 test("number and currency formatters validate values and locale options", () => {
@@ -36,7 +36,7 @@ test("number and currency formatters validate values and locale options", () => 
   assert.throws(() => formatCurrency(1, { currency: "US" }), RangeError);
 });
 
-test("date formatting uses UTC defaults and rejects timezone-ambiguous date-time strings", () => {
+test("date formatting uses UTC defaults and rejects timezone-ambiguous or invalid dates", () => {
   assert.equal(formatDate("2026-12-29", { locale: "en" }), "12/29/2026");
   assert.equal(formatDate("2026-12-29T23:30:00-02:00", {
     locale: "en",
@@ -45,6 +45,7 @@ test("date formatting uses UTC defaults and rejects timezone-ambiguous date-time
     day: "2-digit",
   }), "12/30/2026");
   assert.throws(() => formatDate("2026-12-29T10:00:00"), RangeError);
+  assert.throws(() => formatDate("2026-02-30"), RangeError);
   assert.throws(() => formatDate("not-a-date"), RangeError);
 });
 
