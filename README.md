@@ -34,6 +34,7 @@ Phase 0 — Project Foundation is complete. Phase 1 — National Foundations is 
 - [Semantic Color Token Model](docs/standards/SEMANTIC_COLOR_TOKENS.md)
 - [Arabic and Latin Typography Token Model](docs/standards/TYPOGRAPHY_TOKENS.md)
 - [Spacing, Sizing, and Responsive Foundations](docs/standards/SPACING_SIZING_RESPONSIVE.md)
+- [DTCG Token Source and Build Pipeline](docs/standards/DTCG_TOKEN_PIPELINE.md)
 - [Governance](GOVERNANCE.md)
 - [Contributing](CONTRIBUTING.md)
 
