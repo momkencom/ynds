@@ -16,9 +16,15 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChang
 
 export function Tabs({ items, selectedKey, defaultSelectedKey, onChange, dir = "ltr", className, ...props }: TabsProps) {
   const generatedId = useId();
-  const [internalKey, setInternalKey] = useState(defaultSelectedKey ?? items.find((item) => !item.disabled)?.key);
-  const activeKey = selectedKey ?? internalKey;
-  const activeIndex = items.findIndex((item) => item.key === activeKey && !item.disabled);
+  const firstEnabledKey = items.find((item) => !item.disabled)?.key;
+  const [internalKey, setInternalKey] = useState(
+    defaultSelectedKey && items.some((item) => item.key === defaultSelectedKey && !item.disabled)
+      ? defaultSelectedKey
+      : firstEnabledKey,
+  );
+  const activeKey = selectedKey && items.some((item) => item.key === selectedKey && !item.disabled)
+    ? selectedKey
+    : internalKey;
   const baseId = `ynds-tabs-${generatedId.replace(/:/gu, "")}`;
 
   const select = (key: string) => {
