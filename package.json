@@ -4,5 +4,9 @@
   "private": true,
   "description": "Yemen National Design System",
   "engines": { "node": ">=22" },
-  "scripts": { "check:repository": "git diff --check" }
+  "scripts": {
+    "check:repository": "git diff --check",
+    "check:config": "node scripts/check-config.mjs",
+    "test": "node --test"
+  }
 }
