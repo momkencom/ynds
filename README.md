@@ -33,6 +33,7 @@ Phase 0 — Project Foundation is complete. Phase 1 — National Foundations is 
 - [Roadmap](docs/ROADMAP.md)
 - [Semantic Color Token Model](docs/standards/SEMANTIC_COLOR_TOKENS.md)
 - [Arabic and Latin Typography Token Model](docs/standards/TYPOGRAPHY_TOKENS.md)
+- [Spacing, Sizing, and Responsive Foundations](docs/standards/SPACING_SIZING_RESPONSIVE.md)
 - [Governance](GOVERNANCE.md)
 - [Contributing](CONTRIBUTING.md)
 
