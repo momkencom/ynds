@@ -47,5 +47,11 @@ jobs:
       - name: Validate strict TypeScript baseline
         run: pnpm run check:config
 
+      - name: Build DTCG tokens
+        run: pnpm run build:tokens
+
+      - name: Verify generated token artifacts are reproducible
+        run: pnpm run check:tokens
+
       - name: Run repository tests
         run: pnpm test
