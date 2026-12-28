@@ -1,0 +1,42 @@
+/* Generated from packages/tokens/src/tokens.json. Do not edit by hand. */
+:root {
+  --ynds-spacing-0: 0px;
+  --ynds-spacing-1: 4px;
+  --ynds-spacing-2: 8px;
+  --ynds-spacing-3: 12px;
+  --ynds-spacing-4: 16px;
+  --ynds-spacing-5: 20px;
+  --ynds-spacing-6: 24px;
+  --ynds-spacing-8: 32px;
+  --ynds-spacing-10: 40px;
+  --ynds-spacing-12: 48px;
+  --ynds-spacing-16: 64px;
+  --ynds-spacing-20: 80px;
+  --ynds-size-touch-target-minimum: 24px;
+  --ynds-size-touch-target-comfortable: 44px;
+  --ynds-size-touch-target-large: 48px;
+  --ynds-size-icon-inline: 16px;
+  --ynds-size-icon-control: 20px;
+  --ynds-size-icon-display: 32px;
+  --ynds-size-control-minimum-block: 24px;
+  --ynds-size-control-comfortable-block: 44px;
+  --ynds-radius-none: 0px;
+  --ynds-radius-subtle: 2px;
+  --ynds-radius-control: 4px;
+  --ynds-radius-card: 8px;
+  --ynds-radius-pill: 9999px;
+  --ynds-breakpoint-sm: 640px;
+  --ynds-breakpoint-md: 768px;
+  --ynds-breakpoint-lg: 1024px;
+  --ynds-breakpoint-xl: 1280px;
+  --ynds-breakpoint-2xl: 1536px;
+  --ynds-layout-grid-columns-wide: 12;
+  --ynds-layout-grid-columns-compact: 4;
+  --ynds-typography-size-caption: 12px;
+  --ynds-typography-size-body-sm: 14px;
+  --ynds-typography-size-body: 16px;
+  --ynds-typography-size-body-lg: 18px;
+  --ynds-typography-size-title-sm: 20px;
+  --ynds-typography-size-title: 24px;
+  --ynds-typography-size-title-lg: 30px;
+}
