@@ -25,7 +25,7 @@ TypeScript, React, Next.js, Tailwind CSS v4, shadcn/ui v4 as an implementation r
 - docs: charter, architecture, roadmap, standards, and decision records.
 
 ## Current status
-Phase 0 — Project Foundation is complete. Phase 1 — National Foundations is in progress. No production-ready component library or official national identity approval is claimed.
+Phase 0 — Project Foundation and Phase 1 — National Foundations are complete. Phase 2 — RTL and Localization is in progress. No production-ready component library or official national identity approval is claimed.
 
 ## Key documents
 - [Project Charter](docs/PROJECT_CHARTER.md)
@@ -35,6 +35,7 @@ Phase 0 — Project Foundation is complete. Phase 1 — National Foundations is 
 - [Arabic and Latin Typography Token Model](docs/standards/TYPOGRAPHY_TOKENS.md)
 - [Spacing, Sizing, and Responsive Foundations](docs/standards/SPACING_SIZING_RESPONSIVE.md)
 - [DTCG Token Source and Build Pipeline](docs/standards/DTCG_TOKEN_PIPELINE.md)
+- [RTL and LTR Layout Foundations](docs/standards/RTL_LTR_FOUNDATIONS.md)
 - [Governance](GOVERNANCE.md)
 - [Contributing](CONTRIBUTING.md)
 

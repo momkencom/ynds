@@ -1,0 +1,58 @@
+/*
+ * YNDS direction-aware layout primitives.
+ * Prefer CSS logical properties so one rule supports RTL and LTR.
+ * Import after the generated token stylesheet.
+ */
+
+.ynds-text-start {
+  text-align: start;
+}
+
+.ynds-text-end {
+  text-align: end;
+}
+
+.ynds-margin-inline-start-auto {
+  margin-inline-start: auto;
+}
+
+.ynds-margin-inline-end-auto {
+  margin-inline-end: auto;
+}
+
+.ynds-padding-inline {
+  padding-inline: var(--ynds-spacing-4, 1rem);
+}
+
+.ynds-padding-block {
+  padding-block: var(--ynds-spacing-4, 1rem);
+}
+
+.ynds-flow-space > * + * {
+  margin-block-start: var(--ynds-spacing-4, 1rem);
+}
+
+.ynds-inline-gap {
+  column-gap: var(--ynds-spacing-2, 0.5rem);
+}
+
+.ynds-block-gap {
+  row-gap: var(--ynds-spacing-2, 0.5rem);
+}
+
+/*
+ * Use only for directional glyphs whose meaning changes with reading
+ * direction (for example, previous/next arrows). Do not apply to logos,
+ * media controls, or non-directional icons.
+ */
+:dir(rtl) .ynds-flip-in-rtl {
+  transform: scaleX(-1);
+}
+
+/*
+ * Isolate user-generated or embedded mixed-direction values at their
+ * content boundary; prefer the HTML <bdi> element for inline content.
+ */
+.ynds-bidi-isolate {
+  unicode-bidi: isolate;
+}
