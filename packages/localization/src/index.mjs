@@ -19,9 +19,7 @@ export function resolveLocale(locale = DEFAULT_LOCALE) {
   }
 
   const resolved = LOCALE_ALIASES.get(locale.trim().toLowerCase());
-  if (!resolved) {
-    throw new RangeError(`Unsupported YNDS locale: ${locale}`);
-  }
+  if (!resolved) throw new RangeError(`Unsupported YNDS locale: ${locale}`);
   return LOCALE_CONFIG[resolved];
 }
 
@@ -39,10 +37,22 @@ function getDate(value) {
   if (!(value instanceof Date) && typeof value !== "string" && typeof value !== "number") {
     throw new TypeError("date must be a Date, ISO date string, or timestamp");
   }
-  if (typeof value === "string" && !/^\d{4}-\d{2}-\d{2}$/.test(value) &&
-      !/(?:Z|[+-]\d{2}:?\d{2})$/i.test(value)) {
-    throw new RangeError("date strings must be date-only ISO or include an explicit timezone");
+
+  if (typeof value === "string") {
+    const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (dateOnly) {
+      const [, year, month, day] = dateOnly;
+      const normalized = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+      if (normalized.getUTCFullYear() !== Number(year) ||
+          normalized.getUTCMonth() !== Number(month) - 1 ||
+          normalized.getUTCDate() !== Number(day)) {
+        throw new RangeError("date-only string is not a valid calendar date");
+      }
+    } else if (!/(?:Z|[+-]\d{2}:?\d{2})$/i.test(value)) {
+      throw new RangeError("date strings must be date-only ISO or include an explicit timezone");
+    }
   }
+
   const date = value instanceof Date ? new Date(value.getTime()) : new Date(value);
   if (Number.isNaN(date.getTime())) throw new RangeError("date is invalid");
   return date;
