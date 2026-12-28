@@ -1,0 +1,8 @@
+{
+  "name": "ynds",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yemen National Design System",
+  "engines": { "node": ">=22" },
+  "scripts": { "check:repository": "git diff --check" }
+}
