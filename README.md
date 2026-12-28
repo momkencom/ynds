@@ -1,2 +1,38 @@
-# ynds
-Yemen National Design System — a reusable, Arabic-first design system and shared digital standards foundation for Yemeni government institutions.
+# Yemen National Design System (YNDS)
+
+**النظام الوطني للتصميم الرقمي – الجمهورية اليمنية**
+
+YNDS is a shared, Arabic-first design-system foundation for digital services used by Yemeni public institutions. It provides reusable design tokens, accessible UI components, government service patterns, localization foundations, and institutional theming boundaries.
+
+> **Governance status:** Momken is the technical steward and project maintainer. This repository does not claim government ownership, statutory authority, or official national approval. National identity assets and binding standards require validation and approval by a duly authorized national body.
+
+## Principles
+- Arabic-first, with complete RTL and English LTR support.
+- Neutral, official government visual direction.
+- Shared national foundations with isolated institutional extensions.
+- Accessibility target: WCAG 2.2 AA.
+- Documented, versioned packages and open contribution workflow.
+- Institutional themes cannot override protected national core tokens.
+
+## Planned technology
+TypeScript, React, Next.js, Tailwind CSS v4, shadcn/ui v4 as an implementation reference, W3C Design Tokens Community Group format, Style Dictionary, Storybook, pnpm workspaces, Turborepo, Vitest, Playwright, and axe-core. Tool versions will be validated and recorded before dependency installation.
+
+## Repository layout
+- apps: documentation, Storybook, playground, future governance tooling.
+- packages: tokens, themes, foundations, React components, RTL, patterns, accessibility.
+- standards: identity, typography, accessibility, localization, governance.
+- examples: reference government portal and digital service.
+- docs: charter, architecture, roadmap, and decision records.
+
+## Current status
+Phase 0 — Project Foundation. No production-ready component library or official national identity approval is claimed yet.
+
+## Key documents
+- [Project Charter](docs/PROJECT_CHARTER.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Governance](GOVERNANCE.md)
+- [Contributing](CONTRIBUTING.md)
+
+## License
+A repository-wide open-source license has not yet been selected. Until a license is added, do not assume permission to redistribute or reuse repository contents beyond rights granted by applicable law.
