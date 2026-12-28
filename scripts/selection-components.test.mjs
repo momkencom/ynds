@@ -36,11 +36,11 @@ test("radio group exposes a fieldset and legend for programmatic grouping", asyn
   assert.ok(source.includes("<legend"));
 });
 
-test("switch uses the native checkbox with switch semantics", async () => {
+test("switch uses the native checkbox with switch semantics and checked state", async () => {
   const source = await read("packages/components/src/switch.tsx");
   assert.ok(source.includes('type="checkbox"'));
-  assert.ok(source.includes('role="switch"'));
-  assert.ok(source.includes("checked"));
+  assert.ok(source.includes('role={role}'));
+  assert.ok(source.includes("checked={checked}"));
 });
 
 test("combobox uses a native datalist and a stable generated list id", async () => {
@@ -56,5 +56,5 @@ test("selection styles support logical layout, visible focus, disabled and inval
   for (const value of [".ynds-select", ".ynds-checkbox", ".ynds-radio", ".ynds-switch", ".ynds-combobox", ":focus-visible", "padding-inline", "aria-invalid"]) {
     assert.ok(css.includes(value), `Missing selection style: ${value}`);
   }
-  assert.doesNotMatch(css, /(?:margin|padding|inset)-(?:left|right)\\s*:/u);
+  assert.doesNotMatch(css, /(?:margin|padding|inset)-(?:left|right)\s*:/u);
 });
