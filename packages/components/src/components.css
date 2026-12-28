@@ -12,7 +12,7 @@
   --ynds-control-radius: var(--ynds-radius-control, 4px);
   --ynds-control-height: var(--ynds-size-touch-target-comfortable, 44px);
 }
-.ynds-button, .ynds-input, .ynds-textarea {
+.ynds-button, .ynds-input, .ynds-textarea, .ynds-select, .ynds-combobox {
   box-sizing: border-box;
   font: inherit;
 }
@@ -31,7 +31,9 @@
   text-align: center;
   transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
 }
-.ynds-button:focus-visible, .ynds-input:focus-visible, .ynds-textarea:focus-visible {
+.ynds-button:focus-visible, .ynds-input:focus-visible, .ynds-textarea:focus-visible,
+.ynds-select:focus-visible, .ynds-combobox:focus-visible, .ynds-checkbox:focus-visible,
+.ynds-radio:focus-visible, .ynds-switch:focus-visible {
   outline: 3px solid var(--ynds-control-border-focus);
   outline-offset: 2px;
 }
@@ -50,7 +52,7 @@
   animation: ynds-spin 700ms linear infinite;
 }
 @keyframes ynds-spin { to { transform: rotate(360deg); } }
-.ynds-input, .ynds-textarea {
+.ynds-input, .ynds-textarea, .ynds-select, .ynds-combobox {
   display: block; inline-size: 100%; min-block-size: var(--ynds-control-height);
   border: 1px solid var(--ynds-control-border); border-radius: var(--ynds-control-radius);
   background: var(--ynds-control-surface); color: var(--ynds-control-text);
@@ -58,12 +60,18 @@
   text-align: start;
 }
 .ynds-textarea { min-block-size: 7rem; resize: vertical; }
-.ynds-input::placeholder, .ynds-textarea::placeholder { color: var(--ynds-control-muted); opacity: 1; }
-.ynds-input:disabled, .ynds-textarea:disabled { background: var(--ynds-control-disabled); cursor: not-allowed; }
-.ynds-input--invalid, .ynds-textarea--invalid { border-color: var(--ynds-control-danger); }
-.ynds-input[aria-invalid="true"], .ynds-textarea[aria-invalid="true"] { border-color: var(--ynds-control-danger); }
+.ynds-input::placeholder, .ynds-textarea::placeholder, .ynds-combobox::placeholder { color: var(--ynds-control-muted); opacity: 1; }
+.ynds-input:disabled, .ynds-textarea:disabled, .ynds-select:disabled, .ynds-combobox:disabled { background: var(--ynds-control-disabled); cursor: not-allowed; }
+.ynds-input--invalid, .ynds-textarea--invalid, .ynds-select--invalid, .ynds-combobox--invalid,
+.ynds-input[aria-invalid="true"], .ynds-textarea[aria-invalid="true"], .ynds-select[aria-invalid="true"], .ynds-combobox[aria-invalid="true"] {
+  border-color: var(--ynds-control-danger);
+}
+.ynds-checkbox, .ynds-radio, .ynds-switch { accent-color: var(--ynds-control-action); }
+.ynds-checkbox--invalid, .ynds-radio--invalid, .ynds-switch--invalid { outline-color: var(--ynds-control-danger); }
+.ynds-radio-group { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.ynds-radio-group__legend { margin-block-end: var(--ynds-spacing-2, 8px); font-weight: 600; }
 .ynds-field-error { margin-block: var(--ynds-spacing-1, 4px) 0; color: var(--ynds-control-danger); font-size: .875rem; }
 @media (prefers-reduced-motion: reduce) {
   .ynds-button { transition: none; }
-  .ynds-button__spinner { animation-duration: 1400ms; }
+  .ynds-button__spinner { animation: none; }
 }
