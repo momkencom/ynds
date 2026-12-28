@@ -1,0 +1,9 @@
+{
+  "name": "@ynds/components",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  }
+}
