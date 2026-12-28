@@ -1,7 +1,7 @@
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 
 export interface FieldErrorProps extends HTMLAttributes<HTMLParagraphElement> {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 export function FieldError({ className, children, ...props }: FieldErrorProps) {
