@@ -90,8 +90,8 @@ test("renders deterministic CSS custom properties and TypeScript declarations", 
 
   assert.match(renderCss(tokens), /--ynds-spacing-1: 4px;/);
   assert.match(renderCss(tokens), /--ynds-layout-columns: 12;/);
-  assert.match(renderTypeScript(tokens), /"spacing\\.1": "4px"/);
-  assert.match(renderTypeScript(tokens), /"layout\\.columns": 12/);
+  assert.ok(renderTypeScript(tokens).includes('"spacing.1": "4px"'));
+  assert.ok(renderTypeScript(tokens).includes('"layout.columns": 12'));
 });
 
 test("committed generated outputs exactly match the DTCG source", async () => {
