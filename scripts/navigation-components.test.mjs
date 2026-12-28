@@ -30,7 +30,7 @@ test("sidebar and mobile navigation expose labelled navigation landmarks", async
 test("breadcrumb exposes navigation and current-page semantics", async () => {
   const source = await read("packages/components/src/breadcrumb.tsx");
   assert.ok(source.includes("<nav"));
-  assert.ok(source.includes('aria-current="page"'));
+  assert.ok(source.includes('aria-current={current ? "page" : undefined}'));
   assert.ok(source.includes("<ol"));
 });
 
