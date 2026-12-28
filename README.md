@@ -22,15 +22,16 @@ TypeScript, React, Next.js, Tailwind CSS v4, shadcn/ui v4 as an implementation r
 - packages: tokens, themes, foundations, React components, RTL, patterns, accessibility.
 - standards: identity, typography, accessibility, localization, governance.
 - examples: reference government portal and digital service.
-- docs: charter, architecture, roadmap, and decision records.
+- docs: charter, architecture, roadmap, standards, and decision records.
 
 ## Current status
-Phase 0 — Project Foundation. No production-ready component library or official national identity approval is claimed yet.
+Phase 0 — Project Foundation is complete. Phase 1 — National Foundations is in progress. No production-ready component library or official national identity approval is claimed.
 
 ## Key documents
 - [Project Charter](docs/PROJECT_CHARTER.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Semantic Color Token Model](docs/standards/SEMANTIC_COLOR_TOKENS.md)
 - [Governance](GOVERNANCE.md)
 - [Contributing](CONTRIBUTING.md)
 
