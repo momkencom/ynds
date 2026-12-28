@@ -19,7 +19,7 @@ TypeScript, React, Next.js, Tailwind CSS v4, shadcn/ui v4 as an implementation r
 
 ## Repository layout
 - apps: documentation, Storybook, playground, future governance tooling.
-- packages: tokens, themes, foundations, React components, RTL, patterns, accessibility.
+- packages: tokens, themes, foundations, React components, RTL, localization, patterns, accessibility.
 - standards: identity, typography, accessibility, localization, governance.
 - examples: reference government portal and digital service.
 - docs: charter, architecture, roadmap, standards, and decision records.
@@ -36,6 +36,7 @@ Phase 0 — Project Foundation and Phase 1 — National Foundations are complete
 - [Spacing, Sizing, and Responsive Foundations](docs/standards/SPACING_SIZING_RESPONSIVE.md)
 - [DTCG Token Source and Build Pipeline](docs/standards/DTCG_TOKEN_PIPELINE.md)
 - [RTL and LTR Layout Foundations](docs/standards/RTL_LTR_FOUNDATIONS.md)
+- [Localization Utilities](docs/standards/LOCALIZATION_UTILITIES.md)
 - [Governance](GOVERNANCE.md)
 - [Contributing](CONTRIBUTING.md)
 
