@@ -1,6 +1,6 @@
 # YNDS React components — foundational controls
 
-Framework components for button, input, textarea, and field validation. React is a peer dependency; YNDS does not install or pin an application React version.
+Framework components for button, input, textarea, and field validation. The consuming application must provide React; this private workspace package intentionally does not pin or install an application React version.
 
 ## Import
 
