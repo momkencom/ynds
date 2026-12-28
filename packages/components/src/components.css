@@ -6,7 +6,9 @@
   --ynds-control-muted: #525252;
   --ynds-control-surface: #ffffff;
   --ynds-control-disabled: #f5f5f5;
-  --ynds-control-danger: #b91c1c;
+  --ynds-control-danger: var(--ynds-color-feedback-danger, #b91c1c);
+  --ynds-control-action: var(--ynds-color-action-primary, #404040);
+  --ynds-control-on-action: var(--ynds-color-on-action-primary, #ffffff);
   --ynds-control-radius: var(--ynds-radius-control, 4px);
   --ynds-control-height: var(--ynds-size-touch-target-comfortable, 44px);
 }
@@ -34,11 +36,11 @@
   outline-offset: 2px;
 }
 .ynds-button:disabled { cursor: not-allowed; opacity: .6; }
-.ynds-button--primary { background: #1d4ed8; color: #fff; }
+.ynds-button--primary { background: var(--ynds-control-action); color: var(--ynds-control-on-action); }
 .ynds-button--secondary { background: #e5e5e5; color: #171717; }
 .ynds-button--outline { background: transparent; border-color: currentColor; color: var(--ynds-control-text); }
 .ynds-button--ghost { background: transparent; color: var(--ynds-control-text); }
-.ynds-button--danger { background: #b91c1c; color: #fff; }
+.ynds-button--danger { background: var(--ynds-control-danger); color: var(--ynds-control-on-action); }
 .ynds-button--sm { min-block-size: 36px; padding-inline: var(--ynds-spacing-3, 12px); font-size: .875rem; }
 .ynds-button--md { min-block-size: var(--ynds-control-height); }
 .ynds-button--lg { min-block-size: var(--ynds-size-touch-target-large, 48px); padding-inline: var(--ynds-spacing-6, 24px); }
