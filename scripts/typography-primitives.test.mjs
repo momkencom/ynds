@@ -18,20 +18,20 @@ test("typography package exposes semantic text, heading, and prose primitives", 
 
 test("Arabic and English font slots follow language metadata and preserve Arabic shaping defaults", async () => {
   const css = await readFile(new URL("packages/typography/src/typography.css", root), "utf8");
-  assert.match(css, /:lang\\(ar\\)/u);
-  assert.match(css, /:lang\\(en\\)/u);
-  assert.match(css, /--ynds-font-family-arabic/u);
-  assert.match(css, /--ynds-font-family-latin/u);
-  assert.match(css, /letter-spacing:\\s*normal/u);
-  assert.match(css, /line-height-arabic/u);
-  assert.match(css, /line-height-latin/u);
+  assert.ok(css.includes(":lang(ar)"));
+  assert.ok(css.includes(":lang(en)"));
+  assert.ok(css.includes("--ynds-font-family-arabic"));
+  assert.ok(css.includes("--ynds-font-family-latin"));
+  assert.ok(css.includes("letter-spacing: normal"));
+  assert.ok(css.includes("line-height-arabic"));
+  assert.ok(css.includes("line-height-latin"));
 });
 
 test("typography layout uses logical sizing and preserves inline code direction isolation", async () => {
   const css = await readFile(new URL("packages/typography/src/typography.css", root), "utf8");
-  assert.match(css, /max-inline-size/u);
-  assert.match(css, /margin-block-start/u);
-  assert.match(css, /direction:\\s*ltr/u);
-  assert.match(css, /unicode-bidi:\\s*isolate/u);
-  assert.doesNotMatch(css, /(?:margin|padding|inset)-(?:left|right)\\s*:/u);
+  assert.ok(css.includes("max-inline-size"));
+  assert.ok(css.includes("margin-block-start"));
+  assert.ok(css.includes("direction: ltr"));
+  assert.ok(css.includes("unicode-bidi: isolate"));
+  assert.doesNotMatch(css, /(?:margin|padding|inset)-(?:left|right)\s*:/u);
 });
