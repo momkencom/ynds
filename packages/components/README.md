@@ -34,7 +34,7 @@ Import generated tokens before component styles. Typography and RTL foundations 
 
 ## Data display API
 
-- `DataTable`: semantic table with caption, column headers, row values/renderers, and an empty label; wide tables scroll horizontally on narrow screens.
+- `DataTable`: semantic table with caption, column headers, row values/renderers, and an empty label; wide tables scroll horizontally on narrow screens. Provide stable unique `rowKey` values when rows can be reordered.
 - `Pagination`: bounded previous/next controls with a current-page indicator. The parent owns page state and data loading.
 - `Badge`: neutral, info, success, warning, and danger status variants.
 - `EmptyState`: labelled section with heading, optional description, and optional action.
