@@ -14,7 +14,7 @@ test("data display components are exported publicly", async () => {
 
 test("data table uses semantic table structure and supports empty content", async () => {
   const source = await read("packages/components/src/data-table.tsx");
-  for (const value of ["<table", "<thead", "<tbody", "<th", "<td", "scope=", "emptyLabel"]) {
+  for (const value of ["<table", "<thead", "<tbody", "<th", "<td", "scope=", "emptyLabel", "rowKey"]) {
     assert.ok(source.includes(value), `Missing table behavior: ${value}`);
   }
 });
