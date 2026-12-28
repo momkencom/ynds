@@ -38,7 +38,7 @@ test("RTL standard documents semantic direction, mixed-script isolation, and res
     'lang="en" dir="ltr"',
     'dir="auto"',
     "<bdi>",
-    "DOM order",
+    "DOM reading order",
     "320 CSS px",
     "400% zoom",
     "keyboard",
