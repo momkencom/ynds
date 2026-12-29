@@ -1,13 +1,10 @@
-# YNDS Documentation Portal
+# YNDS Documentation and Component Explorer
 
-Static bilingual documentation portal sources.
+The documentation portal and Storybook component explorer are published together on GitHub Pages.
 
-- `src/index.html`: catalogue and search shell.
-- `src/article.html`: article page template.
-- `src/styles.css`: responsive RTL/LTR styles.
-- `src/app.js`: language switching, category filtering, and client-side search.
-- `../../docs/site/catalog.json`: bilingual titles, summaries, categories, and canonical Markdown source paths.
+- Documentation catalogue: `https://momkencom.github.io/ynds/`
+- Storybook component explorer: `https://momkencom.github.io/ynds/storybook/`
+- Portal implementation: `src/`
+- Storybook integration and usage: `../../docs/standards/STORYBOOK.md`
 
-Build from the repository root with `pnpm run build:docs`. Generated output is `dist/docs`.
-
-The interface and catalogue metadata are Arabic/English. Article bodies remain in their canonical source language (currently English) and are marked with their own language and direction metadata.
+The portal UI and document catalogue metadata are bilingual. Canonical article bodies currently remain in English. Storybook offers Arabic RTL and English LTR controls, demonstration theme switching, responsive viewport presets, and axe accessibility checks for the rendered examples.
