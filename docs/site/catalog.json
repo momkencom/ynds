@@ -300,6 +300,19 @@
         "ar": "تعريف مختصر بالمشروع ومبادئه ووثائقه الأساسية وحالة الاعتماد.",
         "en": "Project overview, principles, key documents, and governance status."
       }
+    },
+    {
+      "slug": "storybook-component-explorer",
+      "sourcePath": "docs/standards/STORYBOOK.md",
+      "category": "components",
+      "title": {
+        "ar": "مستكشف المكوّنات",
+        "en": "Storybook component explorer"
+      },
+      "summary": {
+        "ar": "أمثلة المكوّنات الحكومية والتحكم بالاتجاه والسمات وأحجام الشاشات وفحوص axe.",
+        "en": "Government component examples with direction, theme, viewport controls, and axe checks."
+      }
     }
   ]
 }

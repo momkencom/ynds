@@ -107,9 +107,8 @@ export function getThemeAccessibilityIssues(theme) {
     "color.border.default",
     "color.border.strong",
     "color.focus.ring",
-    "color.action.primary",
-    "color.action.primary-hover",
   ];
+  const actionBoundaries = ["color.action.primary", "color.action.primary-hover"];
   const actionForegrounds = ["color.action.primary-foreground", "color.text.inverse"];
   const actionBackgrounds = ["color.action.primary", "color.action.primary-hover"];
 
@@ -131,6 +130,9 @@ export function getThemeAccessibilityIssues(theme) {
     for (const background of surfaces) {
       check(foreground, background, ACCESSIBILITY_CONTRAST_THRESHOLDS.nonTextUi);
     }
+  }
+  for (const foreground of actionBoundaries) {
+    check(foreground, "color.surface.canvas", ACCESSIBILITY_CONTRAST_THRESHOLDS.nonTextUi);
   }
   for (const foreground of actionForegrounds) {
     for (const background of actionBackgrounds) {

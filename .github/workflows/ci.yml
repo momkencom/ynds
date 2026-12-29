@@ -59,3 +59,48 @@ jobs:
 
       - name: Run repository tests
         run: pnpm test
+
+  storybook:
+    name: Storybook build and accessibility
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: .storybook
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .storybook/package-lock.json
+
+      - name: Install pinned Storybook dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build Storybook for GitHub Pages base path
+        env:
+          STORYBOOK_BASE: "/ynds/storybook/"
+        run: npm run build
+
+      - name: Install Chromium for accessibility tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Start Storybook and run accessibility tests
+        shell: bash
+        run: |
+          npm run storybook > /tmp/ynds-storybook.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:6006/ > /dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:6006/ > /dev/null
+          npm run test:storybook

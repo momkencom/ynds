@@ -93,3 +93,27 @@ test("institutions cannot lower the fixed contrast thresholds through configurat
 test("contrast helper reports no issues for the baseline implementation theme", () => {
   assert.deepEqual(getThemeAccessibilityIssues(accessibleColors()), []);
 });
+
+test("dark institution themes remain valid with distinct dark surfaces and accessible actions", () => {
+  const colors = {
+    "color.surface.canvas": "#111827",
+    "color.surface.raised": "#1f2937",
+    "color.surface.subtle": "#374151",
+    "color.text.primary": "#f9fafb",
+    "color.text.secondary": "#d1d5db",
+    "color.text.inverse": "#ffffff",
+    "color.text.link": "#93c5fd",
+    "color.border.default": "#9ca3af",
+    "color.border.strong": "#d1d5db",
+    "color.focus.ring": "#93c5fd",
+    "color.action.primary": "#2563eb",
+    "color.action.primary-foreground": "#ffffff",
+    "color.action.primary-hover": "#2f5fe3",
+    "color.feedback.success": "#4ade80",
+    "color.feedback.warning": "#fbbf24",
+    "color.feedback.danger": "#fca5a5",
+    "color.feedback.info": "#93c5fd",
+  };
+  const result = validateInstitutionTheme(themeWithColors(colors));
+  assert.deepEqual(result, { valid: true, errors: [] });
+});

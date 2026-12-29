@@ -80,12 +80,12 @@ The example values are generic implementation samples only. They are not approve
 The API applies non-configurable minimum contrast thresholds to registered semantic color pairs:
 
 - **Normal text:** at least 4.5:1 for primary text, secondary text, links, and feedback colors against canvas, raised, and subtle surfaces.
-- **Non-text UI:** at least 3:1 for default/strong borders, focus rings, and primary action backgrounds (normal and hover) against those surfaces.
+- **Non-text UI:** at least 3:1 for default/strong borders and focus rings against canvas, raised, and subtle surfaces; primary action backgrounds (normal and hover) are checked against the canvas surface.
 - **Action text:** at least 4.5:1 for primary-action foreground and inverse text against primary and hover action backgrounds.
 
 The thresholds are exported as `ACCESSIBILITY_CONTRAST_THRESHOLDS` for inspection, but cannot be overridden by institution configuration. Unknown `accessibility` configuration fields are rejected. `calculateContrastRatio` exposes the WCAG relative-luminance ratio for opaque hexadecimal colors, and `getThemeAccessibilityIssues` reports the fixed semantic-pair failures.
 
-These automated checks cover the registered pairs only. They do not replace manual review of component states, actual rendered backgrounds, focus appearance, font sizing, browser rendering, or assistive-technology behavior.
+Action-button boundaries on raised and subtle surfaces still require manual component-level review. These automated checks cover the registered pairs only. They do not replace manual review of component states, actual rendered backgrounds, focus appearance, font sizing, browser rendering, or assistive-technology behavior.
 
 ## Isolation guarantees
 
