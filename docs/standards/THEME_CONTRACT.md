@@ -51,7 +51,7 @@ Institutional themes may set only the registered `--ynds-theme-*` input properti
 
 Do not redefine spacing, sizing, breakpoints, typography scales, core colors, control internals, or generated token aliases as a workaround for missing theme slots. If a semantic role is missing, propose a versioned change to the shared contract rather than overriding a protected core property.
 
-This issue defines the slot namespace and adapter. Automated institution-extension isolation and protected-token override enforcement are handled by the subsequent theming work.
+The institution API in `docs/standards/INSTITUTION_THEME_API.md` validates theme configuration, rejects protected-core overrides, and emits institution-scoped extension properties. It does not replace the shared slot registry or approve institution values.
 
 ## Provisional fallback values
 
