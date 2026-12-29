@@ -51,7 +51,7 @@ test("docs portal build emits bilingual index, article pages and searchable meta
     assert.ok(search.documents.some((document) => document.slug === "governance-portal" && document.searchText.includes("external approval")));
     assert.ok(pilotArticle.includes("خطة قبول التجربة المؤسسية"));
     assert.ok(pilotArticle.includes("Institutional pilot acceptance plan"));
-    assert.ok(pilotArticle.includes("no production citizen data"));
+    assert.ok(pilotArticle.includes("synthetic or irreversibly anonymized test data"));
     assert.ok(search.documents.some((document) => document.slug === "institutional-pilot-plan" && document.searchText.includes("conformance checklist")));
     await stat(join(result.outputDir, "assets", "app.js"));
     await stat(join(result.outputDir, "assets", "styles.css"));

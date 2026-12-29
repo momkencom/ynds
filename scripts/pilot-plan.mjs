@@ -7,7 +7,8 @@ export async function loadPilotContracts(rootDir = process.cwd()) {
     readFile(join(rootDir, "pilot/conformance-checklist.schema.json"), "utf8"),
     readFile(join(rootDir, "pilot/conformance-checklist.template.json"), "utf8"),
   ]);
-  return { plan: JSON.parse(planText), checklistSchema: JSON.parse(schemaText), checklist: JSON.parse(checklistText) };
+  const checklistDocument = JSON.parse(checklistText);
+  return { plan: JSON.parse(planText), checklistSchema: JSON.parse(schemaText), checklist: checklistDocument.items };
 }
 
 export function validateChecklistEntry(entry) {
