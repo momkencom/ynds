@@ -10,7 +10,7 @@ export interface SessionStore {
   create(record: SessionRecord): Promise<void>;
   getById(sessionId: string): Promise<SessionRecord | null>;
   revoke(sessionId: string, revokedAt: number): Promise<boolean>;
-  revokeAllForSubject(subjectId: string, revokedAt: number): Promise<number>;
+  revokeAllForSubject(subjectId: string, tenantId: string, revokedAt: number): Promise<number>;
 }
 export interface AuthorizationDecision { allowed: boolean; reason: string; }
 export declare const ROLE_PERMISSIONS: Readonly<Record<YNDSRole, readonly string[]>>;
