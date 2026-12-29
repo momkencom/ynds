@@ -100,7 +100,7 @@ test("the compatibility policy defines supported LTS lines and deprecation windo
   assert.match(docs, /Node\.js 22/i);
   assert.match(docs, /Node\.js 24/i);
   assert.match(docs, /Node\.js 26/i);
-  assert.match(docs, /2 minor releases/i);
+  assert.match(docs, /two minor releases/i);
   assert.match(docs, /90 days/i);
   assert.match(docs, /Arabic/i);
   assert.match(docs, /English/i);
