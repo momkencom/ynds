@@ -9,6 +9,7 @@ This directory contains the shared semantic theme registry, its CSS adapter, and
 - `src/institution-theme.mjs`: validates institution configuration and generates isolated CSS.
 - `../../docs/standards/THEME_CONTRACT.md`: shared theme contract.
 - `../../docs/standards/INSTITUTION_THEME_API.md`: API and isolation rules.
+- `../../docs/standards/INSTITUTION_THEME_API.md`: API and isolation rules.
 
 ## API
 
