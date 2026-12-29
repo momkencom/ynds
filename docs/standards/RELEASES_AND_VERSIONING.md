@@ -21,7 +21,7 @@ Changesets is the source of truth for package release intent and semver changes.
 - Validate pending release metadata with `pnpm release:status`.
 - Validate breaking-change migration notes with `pnpm run check:compatibility`.
 - Generate versions and changelogs with `pnpm release:version`.
-- The `Version Packages` workflow runs on pushes to `main` and opens or updates a version PR. It does not publish packages, create GitHub Releases, or push Git tags.
+- The `Version Packages` workflow runs on pushes to `main` but creates or updates a version PR only when the repository variable `YNDS_ENABLE_VERSION_PR_AUTOMATION` is explicitly set to `true`. It does not publish packages, create GitHub Releases, or push Git tags.
 - Private packages are versioned, but are not tagged or published by Changesets.
 
 The repository uses conservative access defaults (`restricted`). Before any package is made public, review its API surface, exports, generated files, license, security posture, namespace ownership, and release documentation. Change package privacy and Changesets access only after that review.
@@ -60,7 +60,9 @@ The `npm-production` environment must be configured with required reviewers in G
 
 ## Repository automation requirements and current permission gate
 
-In repository Settings → Actions → General, the Changesets action needs permission to create the generated version PR. The repository currently blocks that operation even though the workflow requests `contents: write` and `pull-requests: write`.
+In repository Settings â Actions â General, the Changesets action needs permission to create the generated version PR. The repository currently blocks that operation even though the workflow requests `contents: write` and `pull-requests: write`.
+
+The version workflow is disabled by default until the repository variable `YNDS_ENABLE_VERSION_PR_AUTOMATION=true` is deliberately configured. When enabled, it prefers the optional Actions secret `YNDS_RELEASE_PR_TOKEN` and falls back to `GITHUB_TOKEN` only when that secret is absent. A narrowly scoped GitHub App or fine-grained token with only repository contents and pull-request write permissions is the preferred route.
 
 The GitHub setting is labelled **Allow GitHub Actions to create and approve pull requests**. GitHub exposes it through `can_approve_pull_request_reviews`; enabling it grants a broader ability than PR creation alone because workflows using `GITHUB_TOKEN` can also approve pull-request reviews. It is currently disabled. Do not enable it without a separate security decision. An alternative is a dedicated GitHub App or fine-grained token with narrowly scoped pull-request permissions, stored as an Actions secret.
 

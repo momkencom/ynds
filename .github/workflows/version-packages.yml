@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   version:
+    if: ${{ vars.YNDS_ENABLE_VERSION_PR_AUTOMATION == 'true' }}
     name: Create or update the version pull request
     runs-on: ubuntu-latest
     steps:
@@ -45,4 +46,4 @@ jobs:
           create-github-releases: false
           push-git-tags: false
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.YNDS_RELEASE_PR_TOKEN || secrets.GITHUB_TOKEN }}

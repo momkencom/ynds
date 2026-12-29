@@ -57,6 +57,8 @@ test("root scripts expose the complete Changesets lifecycle", async () => {
 test("version automation creates a PR and does not publish or tag automatically", async () => {
   const workflow = await read(".github/workflows/version-packages.yml");
 
+  assert.ok(workflow.includes("if: ${{ vars.YNDS_ENABLE_VERSION_PR_AUTOMATION == 'true' }}"));
+  assert.ok(workflow.includes("secrets.YNDS_RELEASE_PR_TOKEN || secrets.GITHUB_TOKEN"));
   assert.match(workflow, /changesets\/action@v2/);
   assert.match(workflow, /version-script:\s*pnpm release:version/);
   assert.match(workflow, /pull-requests:\s*write/);
