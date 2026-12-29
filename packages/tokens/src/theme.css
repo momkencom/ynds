@@ -1,6 +1,6 @@
 /*
  * YNDS theme adapter.
- * Values below are neutral implementation fallbacks, not approved national identity values.
+ * Values below are generic implementation fallbacks, not approved national identity values.
  * Apply .ynds-theme to each theme boundary and set --ynds-theme-* inputs on that same element.
  */
 .ynds-theme {
