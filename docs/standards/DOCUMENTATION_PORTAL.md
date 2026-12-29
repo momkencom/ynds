@@ -30,12 +30,12 @@ The generated site is written to `dist/docs`. The output includes a `.nojekyll` 
 
 ## GitHub Pages deployment
 
-The workflow `.github/workflows/deploy-pages.yml` builds the portal on changes to documentation sources, portal assets, the build script, or its workflow. It uploads `dist/docs` as the Pages artifact and deploys through GitHub Actions. The repository Pages source must be set to **GitHub Actions**.
+The workflow `.github/workflows/deploy-pages.yml` builds the portal on changes to documentation sources, portal assets, the build script, or its workflow. It uploads `dist/docs` as the Pages artifact and deploys through GitHub Actions. The repository Pages source must be set to **GitHub Actions**. Storybook is built from the isolated `.storybook/` npm workspace and copied to `dist/docs/storybook` before upload.
 
 No backend, analytics, cookies, or citizen data collection are part of this portal. The selected language preference is stored locally in the browser only.
 
 ## Accessibility and governance
 
-The portal includes semantic landmarks, a skip link, labelled controls, live result counts, keyboard focus indicators, logical CSS properties, responsive breakpoints, and reduced-motion handling. Automated tests verify build output and HTML escaping. Manual keyboard, screen-reader, contrast, zoom, and real-device reviews remain necessary; no WCAG conformance is claimed.
+The portal links to the Storybook component explorer at `/ynds/storybook/`. The portal includes semantic landmarks, a skip link, labelled controls, live result counts, keyboard focus indicators, logical CSS properties, responsive breakpoints, and reduced-motion handling. Automated tests verify build output and HTML escaping. Manual keyboard, screen-reader, contrast, zoom, and real-device reviews remain necessary; no WCAG conformance is claimed.
 
 Momken is the technical steward only. The portal does not claim government ownership, official national identity approval, or statutory authority.
