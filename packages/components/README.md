@@ -121,3 +121,39 @@ import { ApplicationTracking } from "@ynds/components";
 - The current step uses `aria-current="step"`; every state also has visible text, not color alone.
 - The institution supplies authoritative status events and timestamps. The component does not retrieve or change application data.
 - Localize labels and set the owning document's `lang` and `dir`; the layout uses logical CSS properties.
+
+
+## Document review and approval workflows
+
+```tsx
+import { DocumentReviewList, ApprovalWorkflow, ActivityLog } from "@ynds/components";
+
+<DocumentReviewList
+  title="المستندات المطلوبة"
+  documents={[
+    { id: "identity", title: "إثبات الهوية", filename: "identity.pdf", status: "accepted" },
+    { id: "address", title: "إثبات العنوان", status: "reviewing" },
+  ]}
+/>
+
+<ApprovalWorkflow
+  title="مسار الاعتماد"
+  steps={[
+    { id: "review", title: "مراجعة الموظف", role: "موظف مختص", status: "approved" },
+    { id: "manager", title: "اعتماد المدير", role: "مدير الإدارة", status: "current" },
+    { id: "final", title: "المصادقة النهائية", status: "pending" },
+  ]}
+/>
+
+<ActivityLog
+  title="سجل الإجراءات"
+  entries={[
+    { id: "created", actor: "نظام الخدمات", action: "استلم الطلب", dateTime: "2026-12-20T09:30:00+03:00" },
+  ]}
+/>
+```
+
+- `DocumentReviewList` supports missing, submitted, reviewing, accepted, and rejected document states.
+- `ApprovalWorkflow` presents ordered approval stages and a current step; `ActivityLog` presents institution-supplied activity records.
+- All status labels are visible text and can be localized. The components do not store files, decide outcomes, or execute approvals.
+- The responsible institution owns document requirements, approval rules, actor identities, and event history.
