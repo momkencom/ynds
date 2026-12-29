@@ -2,21 +2,43 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   THEME_CONTRACT,
+  ACCESSIBILITY_CONTRAST_THRESHOLDS,
+  calculateContrastRatio,
   validateInstitutionTheme,
   createInstitutionThemeCss,
 } from "../packages/tokens/src/institution-theme.mjs";
 
 function validTheme(id = "ministry-of-health") {
   const values = {
-    color: "#123456",
-    "font-family": "system-ui, sans-serif",
-    dimension: "4px",
+    "color.surface.canvas": "#ffffff",
+    "color.surface.raised": "#ffffff",
+    "color.surface.subtle": "#f5f5f5",
+    "color.text.primary": "#171717",
+    "color.text.secondary": "#525252",
+    "color.text.inverse": "#ffffff",
+    "color.text.link": "#1d4ed8",
+    "color.border.default": "#737373",
+    "color.border.strong": "#404040",
+    "color.focus.ring": "#1d4ed8",
+    "color.action.primary": "#404040",
+    "color.action.primary-foreground": "#ffffff",
+    "color.action.primary-hover": "#262626",
+    "color.feedback.success": "#15803d",
+    "color.feedback.warning": "#a16207",
+    "color.feedback.danger": "#b91c1c",
+    "color.feedback.info": "#1d4ed8",
+    "font-family.ui": "system-ui, sans-serif",
+    "font-family.arabic": "system-ui, sans-serif",
+    "font-family.latin": "system-ui, sans-serif",
+    "radius.control": "4px",
+    "radius.card": "8px",
+    "radius.pill": "9999px",
   };
   return {
     id,
     name: "Example Institution",
     version: "1.0.0",
-    theme: Object.fromEntries(THEME_CONTRACT.slots.map((slot) => [slot.name, values[slot.type]])),
+    theme: Object.fromEntries(THEME_CONTRACT.slots.map((slot) => [slot.name, values[slot.name]])),
     extensions: {
       color: { accent: "#abcdef" },
       dimension: { "sidebar-width": "18rem" },
@@ -25,15 +47,21 @@ function validTheme(id = "ministry-of-health") {
   };
 }
 
-test("institution theme API accepts a complete contract-compliant configuration", () => {
+test("institution theme API accepts a complete contract-compliant accessible configuration", () => {
   const result = validateInstitutionTheme(validTheme());
   assert.deepEqual(result, { valid: true, errors: [] });
+});
+
+test("contrast calculation returns the WCAG reference ratio for black and white", () => {
+  assert.ok(Math.abs(calculateContrastRatio("#000000", "#ffffff") - 21) < 0.001);
+  assert.deepEqual(ACCESSIBILITY_CONTRAST_THRESHOLDS, { normalText: 4.5, nonTextUi: 3 });
+  assert.equal(Object.isFrozen(ACCESSIBILITY_CONTRAST_THRESHOLDS), true);
 });
 
 test("institution theme API emits a scoped selector and institution-specific extension names", () => {
   const css = createInstitutionThemeCss(validTheme());
   assert.ok(css.startsWith('.ynds-theme[data-ynds-institution="ministry-of-health"] {'));
-  assert.ok(css.includes("--ynds-theme-color-action-primary: #123456;"));
+  assert.ok(css.includes("--ynds-theme-color-action-primary: #404040;"));
   assert.ok(css.includes("--ynds-institution-ministry-of-health-color-accent: #abcdef;"));
   assert.ok(css.includes("--ynds-institution-ministry-of-health-dimension-sidebar-width: 18rem;"));
   assert.doesNotMatch(css, /:root|--ynds-control-|--ynds-spacing-|\*\s*\{/u);
@@ -45,7 +73,7 @@ test("institution themes cannot override protected core properties or unknown se
   config.theme["color.unregistered.role"] = "#000000";
   const result = validateInstitutionTheme(config);
   assert.equal(result.valid, false);
-  assert.ok(result.errors.some((error) => error.includes("unsupported slot") || error.includes("unknown or protected")));
+  assert.ok(result.errors.some((error) => error.includes("unknown or protected")));
 });
 
 test("institution theme API rejects unsafe CSS values and identifiers", () => {
@@ -56,10 +84,13 @@ test("institution theme API rejects unsafe CSS values and identifiers", () => {
   unsafeFont.theme["font-family.arabic"] = "Noto Sans); color: red;/*";
   const unsafeDimension = validTheme();
   unsafeDimension.theme["radius.control"] = "1rem;--ynds-control-text:red";
+  const alphaColor = validTheme();
+  alphaColor.theme["color.text.primary"] = "#fff8";
   assert.equal(validateInstitutionTheme(unsafeValue).valid, false);
   assert.equal(validateInstitutionTheme(unsafeId).valid, false);
   assert.equal(validateInstitutionTheme(unsafeFont).valid, false);
   assert.equal(validateInstitutionTheme(unsafeDimension).valid, false);
+  assert.equal(validateInstitutionTheme(alphaColor).valid, false);
   assert.throws(() => createInstitutionThemeCss(unsafeValue), TypeError);
 });
 
