@@ -59,10 +59,17 @@ test("audit event validator rejects local timestamps and arbitrary payload field
   assert.ok(personalData.errors.some((error) => error.includes("arbitrary payloads")));
 });
 
-test("audit event validator rejects incomplete actor, invalid scope, and malformed identifiers", () => {
-  const invalid = validateAuditEvent({ ...validEvent, eventId: "not-a-uuid", actor: { id: "", type: "robot", roleId: "" }, scope: { kind: "institution" } });
+test("audit event validator rejects nested personal data and malformed identifiers", () => {
+  const invalid = validateAuditEvent({
+    ...validEvent,
+    eventId: "not-a-uuid",
+    actor: { ...validEvent.actor, email: "person@example.test" },
+    scope: { kind: "institution" },
+  });
   assert.equal(invalid.valid, false);
-  assert.ok(invalid.errors.length >= 4);
+  assert.ok(invalid.errors.some((error) => error.includes("Unexpected actor field")));
+  assert.ok(invalid.errors.some((error) => error.includes("Institution scope requires")));
+  assert.ok(invalid.errors.some((error) => error.includes("eventId must be a UUID")));
 });
 
 test("policy validator rejects any role granted reserved governmental authority", async () => {
@@ -72,6 +79,15 @@ test("policy validator rejects any role granted reserved governmental authority"
   const result = validateGovernanceContracts(mutated, auditSchema);
   assert.equal(result.valid, false);
   assert.ok(result.errors.some((error) => error.includes("Reserved authority")));
+});
+
+test("policy validator rejects removal of protected capabilities from the reserved list", async () => {
+  const { policy, auditSchema } = await loadGovernanceContracts();
+  const mutated = structuredClone(policy);
+  mutated.reservedCapabilities = [];
+  const result = validateGovernanceContracts(mutated, auditSchema);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes("Missing reserved capability declaration")));
 });
 
 test("policy validator rejects enabled or preassigned external approval integration", async () => {
@@ -89,4 +105,5 @@ test("audit schema rejects arbitrary fields and requires event identity, actor a
   const { auditSchema } = await loadGovernanceContracts();
   assert.equal(auditSchema.additionalProperties, false);
   for (const field of ["eventId","occurredAt","actor","action","resource","scope","outcome","requestId"]) assert.ok(auditSchema.required.includes(field), field);
+  for (const field of ["actor","resource","scope"]) assert.equal(auditSchema.properties[field].additionalProperties, false);
 });
