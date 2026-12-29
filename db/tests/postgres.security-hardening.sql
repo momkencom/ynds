@@ -35,5 +35,16 @@ BEGIN
 END;
 $$;
 
+DO $$
+BEGIN
+  BEGIN
+    PERFORM * FROM ynds.append_governance_audit_event('DEMO-B', '{"eventId":"88888888-8888-4888-8888-888888888888","occurredAt":"2026-12-30T10:03:00Z","actor":{"id":"subject-2","type":"human","roleId":"contributor"},"action":"contribution:submit","resource":{"type":"contribution","id":"REQ-004"},"scope":{"kind":"institution","institutionId":"DEMO-B"},"outcome":"success","requestId":"99999999-9999-4999-8999-999999999999","reason":null}'::jsonb);
+    RAISE EXCEPTION 'audit event with null reason unexpectedly succeeded';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM = 'audit event with null reason unexpectedly succeeded' THEN RAISE; END IF;
+  END;
+END;
+$$;
+
 RESET ROLE;
 COMMIT;
