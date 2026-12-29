@@ -21,7 +21,7 @@ function canonicalJson(value) {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
   if (typeof value !== "object" || Object.getPrototypeOf(value) !== Object.prototype) fail("invalid_canonical_value");
   return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(",")}}`;
-n}
+}
 export function canonicalizeApprovalEvidence(envelope) {
   if (!envelope || typeof envelope !== "object" || Array.isArray(envelope)) fail("invalid_envelope");
   const payload = {};
