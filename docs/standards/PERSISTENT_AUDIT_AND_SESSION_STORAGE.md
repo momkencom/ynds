@@ -14,7 +14,8 @@
 ## 2. Tenant isolation
 
 - Every tenant-bound session insert sets `app.tenant_id` inside the same database transaction.
-- Session lookups use a SHA-256 hash of the opaque session ID; the raw ID is not stored.
+- Session identifiers are stored as SHA-256 hashes; lookup uses a short-lived transaction-local `app.session_id` override that is cleared before the database function returns.
+- Session reads are constrained by either the active tenant or the exact hashed bearer session ID; the temporary session override cannot leak into later statements in the transaction.
 - Audit reads are protected by PostgreSQL RLS and require a transaction-local `app.tenant_id`.
 - Audit appends verify that the database tenant context matches the event scope.
 - The technical steward receives no wildcard cross-tenant database access.
@@ -44,4 +45,4 @@ The migration creates a retention-policy table with `draft`, `pending-review`, `
 
 ## 7. Current limits
 
-No production database or credentials are configured. The package accepts an injected node-postgres compatible pool and does not bundle the driver. The PostgreSQL CI workflow applies the migration and executes synthetic SQL security assertions. Provider-specific OIDC verification, production key management, approved retention policy, and operational deployment remain separate gates.
+No production database or credentials are configured. The package accepts an injected node-postgres compatible pool and does not bundle the driver. The PostgreSQL CI workflow applies all ordered migrations and executes synthetic SQL security assertions. Provider-specific OIDC verification, production key management, approved retention policy, and operational deployment remain separate gates.
