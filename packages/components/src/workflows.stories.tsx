@@ -1,3 +1,4 @@
+import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ActivityLog } from "./activity-log";
 import { ApprovalWorkflow } from "./approval-workflow";
