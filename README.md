@@ -39,6 +39,7 @@ A bilingual Arabic/English documentation catalogue and search portal is built fr
 - [Arabic and Latin Typography Token Model](docs/standards/TYPOGRAPHY_TOKENS.md)
 - [Spacing, Sizing, and Responsive Foundations](docs/standards/SPACING_SIZING_RESPONSIVE.md)
 - [DTCG Token Source and Build Pipeline](docs/standards/DTCG_TOKEN_PIPELINE.md)
+- [Bilingual Documentation Portal](docs/standards/DOCUMENTATION_PORTAL.md)
 - [RTL and LTR Layout Foundations](docs/standards/RTL_LTR_FOUNDATIONS.md)
 - [Localization Utilities](docs/standards/LOCALIZATION_UTILITIES.md)
 - [Governance](GOVERNANCE.md)
