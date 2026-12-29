@@ -62,7 +62,17 @@ pnpm test
 
 CI runs the build, reproducibility check, and test suite on pull requests and pushes to `main`.
 
-## 6. Governance and future extensions
+## 6. Semantic theme contract
+
+The national/institutional semantic theme input contract is maintained separately from the DTCG token source:
+
+- Registry: `packages/tokens/src/theme-contract.json`
+- Scoped adapter: `packages/tokens/src/theme.css`
+- Standard: `docs/standards/THEME_CONTRACT.md`
+
+The registry defines semantic input slots and protected core-property namespaces; it intentionally contains no national color or font values. The adapter provides generic implementation fallbacks and maps registered theme inputs into existing component and typography variables. It is not processed by the DTCG token generator and does not change generated token names or values.
+
+## 7. Governance and future extensions
 
 All current numeric values are proposals for implementation evaluation. They must be tested against real components, Arabic RTL and English LTR content, responsive layouts, and accessibility criteria before being treated as release-approved defaults.
 

@@ -1,0 +1,41 @@
+/*
+ * YNDS theme adapter.
+ * Values below are generic implementation fallbacks, not approved national identity values.
+ * Apply .ynds-theme to each theme boundary and set --ynds-theme-* inputs on that same element.
+ */
+.ynds-theme {
+  --ynds-control-surface: var(--ynds-theme-color-surface-canvas, #ffffff);
+  --ynds-control-text: var(--ynds-theme-color-text-primary, #171717);
+  --ynds-control-muted: var(--ynds-theme-color-text-secondary, #525252);
+  --ynds-control-border: var(--ynds-theme-color-border-default, #737373);
+  --ynds-control-border-focus: var(--ynds-theme-color-focus-ring, #1d4ed8);
+  --ynds-control-disabled: var(--ynds-theme-color-surface-subtle, #f5f5f5);
+  --ynds-control-danger: var(--ynds-theme-color-feedback-danger, #b91c1c);
+  --ynds-control-action: var(--ynds-theme-color-action-primary, #404040);
+  --ynds-control-on-action: var(--ynds-theme-color-action-primary-foreground, #ffffff);
+  --ynds-control-radius: var(--ynds-theme-radius-control, var(--ynds-radius-control, 4px));
+
+  --ynds-color-surface-canvas: var(--ynds-theme-color-surface-canvas, #ffffff);
+  --ynds-color-surface-raised: var(--ynds-theme-color-surface-raised, #ffffff);
+  --ynds-color-surface-subtle: var(--ynds-theme-color-surface-subtle, #f5f5f5);
+  --ynds-color-text-primary: var(--ynds-theme-color-text-primary, #171717);
+  --ynds-color-text-secondary: var(--ynds-theme-color-text-secondary, #525252);
+  --ynds-color-text-inverse: var(--ynds-theme-color-text-inverse, #ffffff);
+  --ynds-color-text-link: var(--ynds-theme-color-text-link, #1d4ed8);
+  --ynds-color-border-default: var(--ynds-theme-color-border-default, #737373);
+  --ynds-color-border-strong: var(--ynds-theme-color-border-strong, #404040);
+  --ynds-color-action-primary: var(--ynds-theme-color-action-primary, #404040);
+  --ynds-color-on-action-primary: var(--ynds-theme-color-action-primary-foreground, #ffffff);
+  --ynds-color-action-primary-hover: var(--ynds-theme-color-action-primary-hover, #262626);
+  --ynds-color-feedback-success: var(--ynds-theme-color-feedback-success, #15803d);
+  --ynds-color-feedback-warning: var(--ynds-theme-color-feedback-warning, #a16207);
+  --ynds-color-feedback-danger: var(--ynds-theme-color-feedback-danger, #b91c1c);
+  --ynds-color-feedback-info: var(--ynds-theme-color-feedback-info, #1d4ed8);
+
+  --ynds-font-family-ui: var(--ynds-theme-font-family-ui, system-ui, sans-serif);
+  --ynds-font-family-arabic: var(--ynds-theme-font-family-arabic, var(--ynds-font-family-ui));
+  --ynds-font-family-latin: var(--ynds-theme-font-family-latin, var(--ynds-font-family-ui));
+  --ynds-radius-control: var(--ynds-theme-radius-control, 4px);
+  --ynds-radius-card: var(--ynds-theme-radius-card, 8px);
+  --ynds-radius-pill: var(--ynds-theme-radius-pill, 9999px);
+}
