@@ -11,10 +11,11 @@ import {
   Header, Footer, Sidebar, Breadcrumb, Tabs, MobileNavigation,
   DataTable, Pagination, Badge, EmptyState, Skeleton, Statistic,
 } from "@ynds/components";
+import "@ynds/tokens/src/theme.css";
 import "@ynds/components/src/components.css";
 ```
 
-Import generated tokens before component styles. Typography and RTL foundations may be imported at the application boundary.
+Import generated tokens, then the scoped theme adapter, then component styles. Apply `ynds-theme` to the application or institution boundary and set only registered `--ynds-theme-*` inputs. Typography and RTL foundations may be imported at the application boundary.
 
 ## Data display examples
 
