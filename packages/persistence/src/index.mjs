@@ -3,33 +3,24 @@ import { validateAuditEvent } from "./audit-validation.mjs";
 function requireQuery(db) {
   if (typeof db?.query !== "function") throw new TypeError("A parameterized PostgreSQL query adapter is required");
 }
-
 function toMilliseconds(value) {
   if (value == null) return null;
   if (value instanceof Date) return value.getTime();
   const parsed = new Date(value).getTime();
   return Number.isFinite(parsed) ? parsed : null;
 }
-
 function mapSession(row, fallbackId) {
   if (!row) return null;
   return {
-    id: row.session_id ?? fallbackId,
-    subjectId: row.subject_id,
-    tenantId: row.tenant_id,
-    roles: row.roles ?? [],
-    allowedTenantIds: row.allowed_tenant_ids ?? [],
-    issuedAt: toMilliseconds(row.issued_at),
-    expiresAt: toMilliseconds(row.expires_at),
-    revokedAt: toMilliseconds(row.revoked_at),
-    mfaVerified: row.mfa_verified === true
+    id: row.session_id ?? fallbackId, subjectId: row.subject_id, tenantId: row.tenant_id,
+    roles: row.roles ?? [], allowedTenantIds: row.allowed_tenant_ids ?? [],
+    issuedAt: toMilliseconds(row.issued_at), expiresAt: toMilliseconds(row.expires_at),
+    revokedAt: toMilliseconds(row.revoked_at), mfaVerified: row.mfa_verified === true
   };
 }
 
 export function createPgDatabase(pool) {
-  if (typeof pool?.query !== "function" || typeof pool?.connect !== "function") {
-    throw new TypeError("A node-postgres compatible Pool is required");
-  }
+  if (typeof pool?.query !== "function" || typeof pool?.connect !== "function") throw new TypeError("A node-postgres compatible Pool is required");
   return Object.freeze({
     query: (sql, params = []) => pool.query(sql, params),
     async transaction(work) {
@@ -44,9 +35,7 @@ export function createPgDatabase(pool) {
       } catch (error) {
         try { await client.query("ROLLBACK"); } catch (rollbackError) { error.rollbackError = rollbackError; }
         throw error;
-      } finally {
-        client.release();
-      }
+      } finally { client.release(); }
     }
   });
 }
@@ -56,8 +45,7 @@ export function createPostgresSessionStore({ db } = {}) {
   if (typeof db.transaction !== "function") throw new TypeError("Postgres session creation requires transaction support");
   return Object.freeze({
     async create(record) {
-      if (!record || !record.id || !record.subjectId || !record.tenantId || !Array.isArray(record.roles) ||
-          !Number.isFinite(record.issuedAt) || !Number.isFinite(record.expiresAt)) {
+      if (!record || !record.id || !record.subjectId || !record.tenantId || !Array.isArray(record.roles) || !Number.isFinite(record.issuedAt) || !Number.isFinite(record.expiresAt)) {
         throw new TypeError("A complete session record is required");
       }
       return db.transaction(async (tx) => {
@@ -78,8 +66,11 @@ export function createPostgresSessionStore({ db } = {}) {
       return result.rows?.[0]?.revoked === true;
     },
     async revokeAllForSubject(subjectId, tenantId, revokedAt) {
-      const result = await db.query("SELECT ynds.revoke_subject_sessions($1, $2, to_timestamp($3 / 1000.0)) AS revoked_count", [subjectId, tenantId, revokedAt]);
-      return Number(result.rows?.[0]?.revoked_count ?? 0);
+      return db.transaction(async (tx) => {
+        await tx.query("SELECT set_config('app.tenant_id', $1, true)", [tenantId]);
+        const result = await tx.query("SELECT ynds.revoke_subject_sessions($1, $2, to_timestamp($3 / 1000.0)) AS revoked_count", [subjectId, tenantId, revokedAt]);
+        return Number(result.rows?.[0]?.revoked_count ?? 0);
+      });
     }
   });
 }
@@ -129,10 +120,7 @@ export function createPostgresAuditStore({ db } = {}) {
       if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new RangeError("Audit list limit must be between 1 and 100");
       return db.transaction(async (tx) => {
         await tx.query("SELECT set_config('app.tenant_id', $1, true)", [tenantId]);
-        const result = await tx.query(
-          "SELECT event, sequence, event_hash, created_at FROM ynds.governance_audit_events WHERE tenant_id = current_setting('app.tenant_id', true) ORDER BY sequence DESC LIMIT $1",
-          [limit]
-        );
+        const result = await tx.query("SELECT event, sequence, event_hash, created_at FROM ynds.governance_audit_events WHERE tenant_id = current_setting('app.tenant_id', true) ORDER BY sequence DESC LIMIT $1", [limit]);
         return result.rows ?? [];
       });
     },
