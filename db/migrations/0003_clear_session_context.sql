@@ -26,7 +26,7 @@ BEGIN
   PERFORM set_config('app.session_id', p_session_id, true);
   SELECT s.tenant_id INTO v_tenant_id FROM ynds.governance_sessions AS s WHERE s.session_id_hash = digest(p_session_id, 'sha256');
   PERFORM set_config('app.session_id', '', true);
-  IF NOT FOUND THEN RETURN false; END IF;
+  IF v_tenant_id IS NULL THEN RETURN false; END IF;
   PERFORM set_config('app.tenant_id', v_tenant_id, true);
   UPDATE ynds.governance_sessions SET revoked_at = p_revoked_at
    WHERE session_id_hash = digest(p_session_id, 'sha256') AND revoked_at IS NULL;
