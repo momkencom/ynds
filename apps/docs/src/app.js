@@ -4,6 +4,9 @@
       skipLink: "تجاوز إلى المحتوى",
       brandSubtitle: "بوابة التوثيق",
       browseLabel: "تصفّح التوثيق",
+      searchRegion: "البحث والتصفية",
+      categoryNav: "تصنيفات الوثائق",
+      breadcrumb: "مسار التنقل",
       governanceNote: "Momken جهة إشراف تقني، ولا تمثل هذه الوثائق اعتماداً حكومياً رسمياً.",
       portalTitle: "بوابة توثيق YNDS",
       portalDescription: "مرجع تقني مشترك لبناء خدمات رقمية حكومية عربية أولاً، مع دعم RTL وLTR.",
@@ -24,6 +27,9 @@
       skipLink: "Skip to content",
       brandSubtitle: "Documentation portal",
       browseLabel: "Browse documentation",
+      searchRegion: "Search and filters",
+      categoryNav: "Documentation categories",
+      breadcrumb: "Breadcrumb",
       governanceNote: "Momken is the technical steward; this documentation does not represent official government approval.",
       portalTitle: "YNDS documentation",
       portalDescription: "A shared technical reference for Arabic-first public digital services with RTL and LTR support.",
@@ -70,11 +76,16 @@
     language = nextLanguage === "en" ? "en" : "ar";
     document.documentElement.lang = language;
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    if (page === "index") document.title = `${translations[language].portalTitle} | YNDS`;
     const copy = translations[language];
 
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const key = element.dataset.i18n;
       if (copy[key]) element.textContent = copy[key];
+    });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+      const key = element.dataset.i18nAriaLabel;
+      if (copy[key]) element.setAttribute("aria-label", copy[key]);
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
       const key = element.dataset.i18nPlaceholder;
