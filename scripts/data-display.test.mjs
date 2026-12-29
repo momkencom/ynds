@@ -58,5 +58,5 @@ test("data display styles use logical layout and responsive overflow", async () 
   for (const value of [".ynds-data-table", ".ynds-pagination", ".ynds-badge", ".ynds-empty-state", ".ynds-statistic", "overflow-x: auto"]) {
     assert.ok(css.includes(value), `Missing data display style: ${value}`);
   }
-  assert.doesNotMatch(css, /(?:margin|padding|inset)-(?:left|right)\\s*:/u);
+  assert.doesNotMatch(css, /(?:margin|padding|inset)-(?:left|right)\s*:/u);
 });
