@@ -10,7 +10,7 @@ test("service catalogue is exported and supports labelled search and category fi
   const source = await read("packages/components/src/service-catalog.tsx");
   assert.ok(entry.includes('export { ServiceCatalog }'));
   assert.ok(entry.includes('export type { ServiceCatalogProps, GovernmentService }'));
-  for (const value of ['type="search"', "searchLabel", "categoryLabel", "onChange", "aria-live", "services.filter"]) {
+  for (const value of ['aria-labelledby={headingId}', '<h2', 'type="search"', "title", "searchLabel", "categoryLabel", "viewServiceLabel", "onChange", "aria-live", "services.filter"]) {
     assert.ok(source.includes(value), `Missing catalogue behavior: ${value}`);
   }
 });
