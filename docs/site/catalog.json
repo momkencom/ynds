@@ -326,6 +326,19 @@
         "ar": "نطاق بوابة الإدارة غير السلطوية والأدوار والصلاحيات وسجل التدقيق وحدود التكامل مع الاعتمادات الخارجية.",
         "en": "Non-authoritative administration portal scope, role boundaries, audit event contract, and external approval integration limits."
       }
+    },
+    {
+      "slug": "institutional-pilot-plan",
+      "sourcePath": "docs/standards/INSTITUTIONAL_PILOT_PLAN.md",
+      "category": "governance",
+      "title": {
+        "ar": "خطة قبول التجربة المؤسسية",
+        "en": "Institutional pilot acceptance plan"
+      },
+      "summary": {
+        "ar": "معايير اختيار الجهات التجريبية، والتجهيز والتأهيل، وقائمة المطابقة، والتغذية الراجعة، ومعايير الإيقاف والخروج.",
+        "en": "Institution selection, onboarding, conformance checklist, feedback process, and pause/exit criteria for a controlled pilot."
+      }
     }
   ]
 }

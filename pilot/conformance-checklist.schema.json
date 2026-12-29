@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://momkencom.github.io/ynds/schemas/institutional-pilot-checklist-item.schema.json",
+  "title": "YNDS institutional pilot conformance checklist item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "category",
+    "requirement",
+    "mandatory",
+    "status",
+    "evidenceRefs",
+    "reviewerRole",
+    "reviewedAt",
+    "notes",
+    "exception"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "category": {
+      "enum": [
+        "core-isolation",
+        "theme-contract",
+        "localization",
+        "accessibility",
+        "responsive",
+        "security",
+        "privacy",
+        "governance",
+        "feedback",
+        "operations"
+      ]
+    },
+    "requirement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "mandatory": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "not-started",
+        "pass",
+        "fail",
+        "not-applicable"
+      ]
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "reviewerRole": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "institution-owner",
+        "technical-reviewer",
+        "accessibility-reviewer",
+        "security-reviewer",
+        "steward-reviewer",
+        null
+      ]
+    },
+    "reviewedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "exception": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "rationale",
+        "approvedBy",
+        "approvalReference",
+        "approvedAt"
+      ],
+      "properties": {
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "approvedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "approvalReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "pass"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidenceRefs": {
+            "minItems": 1
+          },
+          "reviewerRole": {
+            "type": "string"
+          },
+          "reviewedAt": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "fail"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidenceRefs": {
+            "minItems": 1
+          },
+          "reviewerRole": {
+            "type": "string"
+          },
+          "reviewedAt": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "not-applicable"
+          },
+          "mandatory": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "exception": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

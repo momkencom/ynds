@@ -19,7 +19,8 @@
     "release:pre:exit": "changeset pre exit",
     "release:publish": "node scripts/check-publishable-packages.mjs && changeset publish",
     "check:compatibility": "node scripts/check-release-compatibility.mjs",
-    "check:governance": "node scripts/check-governance-policy.mjs"
+    "check:governance": "node scripts/check-governance-policy.mjs",
+    "check:pilot": "node scripts/check-pilot-plan.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.0"
