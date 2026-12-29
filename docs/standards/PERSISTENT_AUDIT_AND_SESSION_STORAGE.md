@@ -11,15 +11,17 @@
 | Audit events | Existing schema-defined metadata, tenant sequence, previous hash, event hash, UTC creation time | Request/response bodies, citizen records, identity documents, secrets, arbitrary payloads |
 | Retention policy | Tenant, proposed retention days, approval status, approver reference and dates | Automatic deletion rules without approval |
 
-## 2. Tenant isolation
+## 2. Tenant isolation and trust boundary
 
 - Every tenant-bound session insert sets `app.tenant_id` inside the same database transaction.
 - Session identifiers are stored as SHA-256 hashes; lookup uses a short-lived transaction-local `app.session_id` override that is cleared before the database function returns.
 - Session reads are constrained by either the active tenant or the exact hashed bearer session ID; the temporary session override cannot leak into later statements in the transaction.
 - Audit reads are protected by PostgreSQL RLS and require a transaction-local `app.tenant_id`.
-- Audit appends verify that the database tenant context matches the event scope.
+- Audit appends and subject-wide session revocation verify that the database tenant context matches the requested tenant.
 - The technical steward receives no wildcard cross-tenant database access.
 - Application database logins must not own protected tables, be superusers, or have `BYPASSRLS`.
+
+**Security qualification:** the tenant context currently uses a transaction-local PostgreSQL custom setting populated by the trusted backend adapter. RLS therefore protects against accidentally omitted tenant predicates and ordinary query mistakes, but a compromised application process or SQL injection executing arbitrary statements with the same database role could set that custom setting to another tenant. This is not a cryptographic tenant identity boundary. Production must keep the database credential private to the backend, prohibit user-supplied SQL, use parameterized queries, isolate migration and runtime roles, and review whether the institutional threat model requires stronger per-tenant database credentials or a signed tenant-context mechanism before real institutional data is enabled.
 
 ## 3. Append-only and tamper evidence
 
