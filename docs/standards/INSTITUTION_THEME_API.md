@@ -10,7 +10,7 @@ The API validates an institution-owned theme against the shared registry and gen
 - Institution-only extensions: `--ynds-institution-{id}-*` properties.
 - Protected core outputs: generated tokens and YNDS component/typography implementation variables.
 
-The API does not approve an institution's identity, assess color contrast, choose fonts, or establish government authorization.
+The API does not approve an institution's identity, select fonts, or establish government authorization. It enforces a fixed set of semantic color-contrast constraints described below; it is not a complete accessibility audit.
 
 ## Configuration
 
@@ -71,9 +71,21 @@ The example values are generic implementation samples only. They are not approve
 - Institution IDs and extension names use lowercase kebab-case.
 - The configuration requires a stable ID, display name, semantic version, and all required theme slots.
 - Theme keys must match registered semantic slot names exactly. Raw core properties such as `--ynds-control-*`, `--ynds-spacing-*`, or arbitrary CSS declarations are rejected.
-- Color values accept hexadecimal notation only. Font-family values accept a restricted plain-text stack. Dimensions accept non-negative `px`, `rem`, `em`, `%`, `vh`, `vw`, or zero. Numeric extension values must be finite.
+- Color values accept opaque 3- or 6-digit hexadecimal notation only. Alpha colors are rejected so contrast calculations remain deterministic. Font-family values accept a restricted plain-text stack. Dimensions accept non-negative `px`, `rem`, `em`, `%`, `vh`, `vw`, or zero. Numeric extension values must be finite.
 - Unsupported extension groups, unsafe values, invalid identifiers, unknown slots, and more than 50 extension values are rejected.
 - The API returns structured validation errors and throws before CSS generation if the configuration is invalid.
+
+## Fixed accessibility contrast policy
+
+The API applies non-configurable minimum contrast thresholds to registered semantic color pairs:
+
+- **Normal text:** at least 4.5:1 for primary text, secondary text, links, and feedback colors against canvas, raised, and subtle surfaces.
+- **Non-text UI:** at least 3:1 for default/strong borders, focus rings, and primary action backgrounds (normal and hover) against those surfaces.
+- **Action text:** at least 4.5:1 for primary-action foreground and inverse text against primary and hover action backgrounds.
+
+The thresholds are exported as `ACCESSIBILITY_CONTRAST_THRESHOLDS` for inspection, but cannot be overridden by institution configuration. Unknown `accessibility` configuration fields are rejected. `calculateContrastRatio` exposes the WCAG relative-luminance ratio for opaque hexadecimal colors, and `getThemeAccessibilityIssues` reports the fixed semantic-pair failures.
+
+These automated checks cover the registered pairs only. They do not replace manual review of component states, actual rendered backgrounds, focus appearance, font sizing, browser rendering, or assistive-technology behavior.
 
 ## Isolation guarantees
 
