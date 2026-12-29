@@ -56,6 +56,14 @@ test("text and status colors below 4.5:1 are rejected", () => {
   assert.ok(result.errors.some((error) => error.includes("minimum is 4.5:1")));
 });
 
+test("feedback status colors below 4.5:1 are rejected", () => {
+  const colors = accessibleColors();
+  colors["color.feedback.warning"] = "#aaaaaa";
+  const result = validateInstitutionTheme(themeWithColors(colors));
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes("color.feedback.warning on color.surface.canvas")));
+});
+
 test("focus, border, and action boundaries below 3:1 are rejected", () => {
   const colors = accessibleColors();
   colors["color.focus.ring"] = "#eeeeee";
