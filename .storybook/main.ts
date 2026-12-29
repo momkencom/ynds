@@ -3,7 +3,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const storybookDirectory = dirname(fileURLToPath(import.meta.url));
-const repositoryRoot = resolve(storybookDirectory, "..");
+const storybookNodeModules = resolve(storybookDirectory, "node_modules");
 
 const config: StorybookConfig = {
   stories: ["../packages/components/src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
@@ -36,8 +36,8 @@ const config: StorybookConfig = {
         dedupe: [...new Set([...(viteConfig.resolve?.dedupe ?? []), "react", "react-dom"])],
         alias: [
           ...existingAliases,
-          { find: "react-dom", replacement: resolve(repositoryRoot, "node_modules/react-dom") },
-          { find: "react", replacement: resolve(repositoryRoot, "node_modules/react") },
+          { find: "react-dom", replacement: resolve(storybookNodeModules, "react-dom") },
+          { find: "react", replacement: resolve(storybookNodeModules, "react") },
         ],
       },
     };
