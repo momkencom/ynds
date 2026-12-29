@@ -81,6 +81,19 @@
       }
     },
     {
+      "slug": "documentation-portal",
+      "sourcePath": "docs/standards/DOCUMENTATION_PORTAL.md",
+      "category": "standards",
+      "title": {
+        "ar": "بوابة التوثيق",
+        "en": "Documentation portal"
+      },
+      "summary": {
+        "ar": "بنية البوابة ثنائية اللغة ومصادرها وبناء الموقع ونشره على GitHub Pages.",
+        "en": "Bilingual portal architecture, content sources, static build, and GitHub Pages deployment."
+      }
+    },
+    {
       "slug": "dtcg-token-pipeline",
       "sourcePath": "docs/standards/DTCG_TOKEN_PIPELINE.md",
       "category": "standards",
