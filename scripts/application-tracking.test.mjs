@@ -10,7 +10,7 @@ test("application tracking is exported with typed status steps", async () => {
   const source = await read("packages/components/src/application-tracking.tsx");
   assert.ok(entry.includes('export { ApplicationTracking }'));
   assert.ok(entry.includes('export type { ApplicationTrackingProps, ApplicationTrackingStep, ApplicationStepState }'));
-  for (const value of ['"completed" | "current" | "upcoming" | "attention"', "referenceNumber", "currentStatus", "steps.map"]) {
+  for (const value of ['"completed" | "current" | "upcoming" | "attention"', "referenceNumber", "currentStatus", "currentStepId", "steps.map"]) {
     assert.ok(source.includes(value), `Missing application tracking contract: ${value}`);
   }
 });
