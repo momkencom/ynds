@@ -19,6 +19,7 @@ Changesets is the source of truth for package release intent and semver changes.
 
 - Create a changeset for each user-visible package change with `pnpm changeset`.
 - Validate pending release metadata with `pnpm release:status`.
+- Validate breaking-change migration notes with `pnpm run check:compatibility`.
 - Generate versions and changelogs with `pnpm release:version`.
 - The `Version Packages` workflow runs on pushes to `main` and opens or updates a version PR. It does not publish packages, create GitHub Releases, or push Git tags.
 - Private packages are versioned, but are not tagged or published by Changesets.
@@ -57,10 +58,13 @@ The publish guard rejects a workspace with no explicitly public `@ynds/*` packag
 
 The `npm-production` environment must be configured with required reviewers in GitHub repository settings before publishing is enabled. Merely naming an environment in a workflow does not create approval rules.
 
-## Repository automation requirements
+## Repository automation requirements and current permission gate
 
-- In repository Settings → Actions → General, allow GitHub Actions to create pull requests so the Changesets version workflow can open its PR.
-- Keep the release workflows restricted to the intended protected branch and approved environment.
+In repository Settings → Actions → General, the Changesets action needs permission to create the generated version PR. The repository currently blocks that operation even though the workflow requests `contents: write` and `pull-requests: write`.
+
+The GitHub setting is labelled **Allow GitHub Actions to create and approve pull requests**. GitHub exposes it through `can_approve_pull_request_reviews`; enabling it grants a broader ability than PR creation alone because workflows using `GITHUB_TOKEN` can also approve pull-request reviews. It is currently disabled. Do not enable it without a separate security decision. An alternative is a dedicated GitHub App or fine-grained token with narrowly scoped pull-request permissions, stored as an Actions secret.
+
+- Keep release workflows restricted to the intended protected branch and approved environment.
 - Review the generated changelog and package diffs before merging each version PR.
 - Never commit registry credentials or tokens.
 

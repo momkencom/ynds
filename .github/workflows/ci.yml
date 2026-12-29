@@ -16,8 +16,12 @@ concurrency:
 
 jobs:
   quality:
-    name: Repository quality
+    name: Repository quality (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22.11.0, 24, 26]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,7 +45,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node-version }}
           cache: pnpm
 
       - name: Install workspace
@@ -61,6 +65,9 @@ jobs:
 
       - name: Run repository tests
         run: pnpm test
+
+      - name: Validate release compatibility and migration notes
+        run: pnpm run check:compatibility
 
       - name: Validate Changesets release metadata
         run: pnpm release:status
