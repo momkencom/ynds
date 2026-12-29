@@ -14,5 +14,9 @@
   "typography-tokens": { "ar": "docs/ar/standards/TYPOGRAPHY_TOKENS.md" },
   "government-service-discovery": { "ar": "docs/ar/patterns/GOVERNMENT_SERVICE_DISCOVERY.md" },
   "application-tracking": { "ar": "docs/ar/patterns/APPLICATION_TRACKING.md" },
-  "document-approval-workflow": { "ar": "docs/ar/patterns/DOCUMENT_APPROVAL_WORKFLOW.md" }
+  "document-approval-workflow": { "ar": "docs/ar/patterns/DOCUMENT_APPROVAL_WORKFLOW.md" },
+  "governance": { "ar": "docs/ar/GOVERNANCE.md" },
+  "contributing": { "ar": "docs/ar/CONTRIBUTING.md" },
+  "security": { "ar": "docs/ar/SECURITY.md" },
+  "code-of-conduct": { "ar": "docs/ar/CODE_OF_CONDUCT.md" }
 }
