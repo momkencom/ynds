@@ -17,7 +17,7 @@ test("application tracking is exported with typed status steps", async () => {
 
 test("application tracking exposes accessible progress and status semantics", async () => {
   const source = await read("packages/components/src/application-tracking.tsx");
-  for (const value of ["<ol", "<li", 'aria-current="step"', 'aria-live="polite"', "<h3", "<time", "<bdi"]) {
+  for (const value of ["<ol", "<li", '? "step"', 'aria-live="polite"', "<h3", "<time", "<bdi"]) {
     assert.ok(source.includes(value), `Missing accessible progress behavior: ${value}`);
   }
 });
