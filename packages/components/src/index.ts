@@ -59,3 +59,6 @@ export { ServiceCatalog } from "./service-catalog";
 export type { ServiceCatalogProps, GovernmentService } from "./service-catalog";
 export { ServiceDetail } from "./service-detail";
 export type { ServiceDetailProps, ServiceDetailMetadata, ServiceDetailSection } from "./service-detail";
+
+export { ApplicationTracking } from "./application-tracking";
+export type { ApplicationTrackingProps, ApplicationTrackingStep, ApplicationStepState } from "./application-tracking";
