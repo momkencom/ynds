@@ -1,0 +1,52 @@
+name: Publish Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: npm dist-tag to use for this controlled publish
+        required: true
+        type: choice
+        options:
+          - next
+          - beta
+          - latest
+        default: next
+      confirm_release:
+        description: Confirm that this release has been reviewed and approved
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: ${{ inputs.confirm_release }}
+    name: Publish approved public YNDS packages
+    runs-on: ubuntu-latest
+    environment:
+      name: npm-production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js with npm registry
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+
+      - name: Install workspace
+        run: pnpm install --frozen-lockfile
+
+      - name: Publish approved packages
+        run: pnpm run release:publish -- --tag "${{ inputs.release_tag }}"

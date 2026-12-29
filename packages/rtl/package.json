@@ -1,0 +1,7 @@
+{
+  "name": "@ynds/rtl",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RTL and LTR layout foundations for YNDS"
+}

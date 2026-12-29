@@ -4,7 +4,7 @@
   "private": true,
   "description": "Yemen National Design System",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.11"
   },
   "scripts": {
     "check:repository": "git diff --check",
@@ -12,6 +12,14 @@
     "build:tokens": "node scripts/token-pipeline.mjs",
     "check:tokens": "node scripts/token-pipeline.mjs --check",
     "test": "node --test",
-    "build:docs": "node scripts/build-docs.mjs"
+    "build:docs": "node scripts/build-docs.mjs",
+    "release:status": "changeset status",
+    "release:version": "changeset version",
+    "release:pre:enter": "changeset pre enter",
+    "release:pre:exit": "changeset pre exit",
+    "release:publish": "node scripts/check-publishable-packages.mjs && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.0"
   }
 }

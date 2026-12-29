@@ -1,0 +1,69 @@
+# Package versioning and release policy
+
+## Current package state
+
+The workspace contains four reusable YNDS packages:
+
+| Package | Initial version | Publishing state |
+| --- | --- | --- |
+| `@ynds/components` | `0.1.0` | Private |
+| `@ynds/tokens` | `0.1.0` | Private |
+| `@ynds/rtl` | `0.1.0` | Private |
+| `@ynds/typography` | `0.1.0` | Private |
+
+All four packages are explicitly private. Their version metadata allows coordinated internal versioning while implementation and package export contracts mature. This configuration does not authorize npm publication.
+
+## Changesets workflow
+
+Changesets is the source of truth for package release intent and semver changes.
+
+- Create a changeset for each user-visible package change with `pnpm changeset`.
+- Validate pending release metadata with `pnpm release:status`.
+- Generate versions and changelogs with `pnpm release:version`.
+- The `Version Packages` workflow runs on pushes to `main` and opens or updates a version PR. It does not publish packages, create GitHub Releases, or push Git tags.
+- Private packages are versioned, but are not tagged or published by Changesets.
+
+The repository uses conservative access defaults (`restricted`). Before any package is made public, review its API surface, exports, generated files, license, security posture, namespace ownership, and release documentation. Change package privacy and Changesets access only after that review.
+
+## Prereleases
+
+Enter prerelease mode on a dedicated release branch:
+
+```sh
+pnpm release:pre:enter beta
+pnpm release:status
+pnpm release:version
+```
+
+After the prerelease cycle, exit prerelease mode:
+
+```sh
+pnpm release:pre:exit
+```
+
+Changesets uses the prerelease label in package versions. The manual publish workflow separately selects the npm dist-tag (`next`, `beta`, or `latest`).
+
+## Controlled publishing
+
+Publishing is deliberately separate from version PR creation.
+
+1. Review and merge the generated version PR.
+2. Ensure at least one package has been explicitly changed to `"private": false`.
+3. Configure the GitHub Actions environment `npm-production` with required reviewers and deployment protection rules.
+4. Configure npm Trusted Publishing for this repository and the exact `.github/workflows/publish.yml` workflow. The workflow uses GitHub OIDC; it does not store an npm token in repository files.
+5. Manually dispatch `Publish Packages`, select the intended dist-tag, and set `confirm_release` to true.
+
+The publish guard rejects a workspace with no explicitly public `@ynds/*` packages. It also ignores packages outside the YNDS namespace and manifests that omit the explicit public setting. This prevents the current private workspace from being published accidentally.
+
+The `npm-production` environment must be configured with required reviewers in GitHub repository settings before publishing is enabled. Merely naming an environment in a workflow does not create approval rules.
+
+## Repository automation requirements
+
+- In repository Settings → Actions → General, allow GitHub Actions to create pull requests so the Changesets version workflow can open its PR.
+- Keep the release workflows restricted to the intended protected branch and approved environment.
+- Review the generated changelog and package diffs before merging each version PR.
+- Never commit registry credentials or tokens.
+
+## Governance boundary
+
+Momken is the technical steward and repository maintainer, not a government accreditor or statutory authority. A passing release workflow, an npm package, or a GitHub release does not imply government ownership, official national identity approval, or governmental endorsement. Those claims require separate authorization by a duly empowered national body.
