@@ -19,9 +19,12 @@ test("data table uses semantic table structure and supports empty content", asyn
   }
 });
 
-test("pagination exposes navigation semantics and bounded page actions", async () => {
+test("pagination exposes navigation semantics, bounded actions, and localized accessible labels", async () => {
   const source = await read("packages/components/src/pagination.tsx");
-  for (const value of ['<nav', 'aria-label', 'aria-current="page"', "currentPage", "totalPages", "onPageChange"]) {
+  for (const value of [
+    "<nav", "aria-label", 'aria-current="page"', "currentPage", "totalPages", "onPageChange",
+    "previousAriaLabel", "nextAriaLabel", "Number.isFinite",
+  ]) {
     assert.ok(source.includes(value), `Missing pagination behavior: ${value}`);
   }
 });
@@ -55,5 +58,5 @@ test("data display styles use logical layout and responsive overflow", async () 
   for (const value of [".ynds-data-table", ".ynds-pagination", ".ynds-badge", ".ynds-empty-state", ".ynds-statistic", "overflow-x: auto"]) {
     assert.ok(css.includes(value), `Missing data display style: ${value}`);
   }
-  assert.doesNotMatch(css, /(?:margin|padding|inset)-(?:left|right)\s*:/u);
+  assert.doesNotMatch(css, /(?:margin|padding|inset)-(?:left|right)\\s*:/u);
 });
