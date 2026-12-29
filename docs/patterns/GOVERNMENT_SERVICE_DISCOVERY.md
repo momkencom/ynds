@@ -30,6 +30,8 @@ const services = [
 
 <ServiceCatalog
   services={services}
+  title="الخدمات الحكومية"
+  viewServiceLabel="عرض تفاصيل الخدمة"
   searchLabel="ابحث عن خدمة"
   searchPlaceholder="اسم الخدمة أو كلمة مفتاحية"
   categoryLabel="تصنيف الخدمة"
