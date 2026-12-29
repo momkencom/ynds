@@ -1,4 +1,5 @@
 name: Bootstrap and verify Storybook lockfile
+# Temporary branch-scoped lockfile generation; removed after lockfile commit.
 
 on:
   push:
