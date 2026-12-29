@@ -1,0 +1,180 @@
+{
+  "contractVersion": "1.0.0",
+  "status": "provisional",
+  "description": "Shared semantic theme input slots. Slot names are stable technical contracts; no national identity values are approved or embedded here.",
+  "themeScopeClass": "ynds-theme",
+  "themePropertyPrefix": "--ynds-theme-",
+  "protectedCorePropertyPrefixes": [
+    "--ynds-spacing-",
+    "--ynds-size-",
+    "--ynds-radius-",
+    "--ynds-breakpoint-",
+    "--ynds-typography-",
+    "--ynds-color-",
+    "--ynds-control-",
+    "--ynds-font-family-"
+  ],
+  "slots": [
+    {
+      "name": "color.surface.canvas",
+      "property": "--ynds-theme-color-surface-canvas",
+      "type": "color",
+      "required": true,
+      "purpose": "Default page and application canvas."
+    },
+    {
+      "name": "color.surface.raised",
+      "property": "--ynds-theme-color-surface-raised",
+      "type": "color",
+      "required": true,
+      "purpose": "Raised cards, panels, and overlays."
+    },
+    {
+      "name": "color.surface.subtle",
+      "property": "--ynds-theme-color-surface-subtle",
+      "type": "color",
+      "required": true,
+      "purpose": "Subtle and disabled surfaces."
+    },
+    {
+      "name": "color.text.primary",
+      "property": "--ynds-theme-color-text-primary",
+      "type": "color",
+      "required": true,
+      "purpose": "Primary body and heading text."
+    },
+    {
+      "name": "color.text.secondary",
+      "property": "--ynds-theme-color-text-secondary",
+      "type": "color",
+      "required": true,
+      "purpose": "Supporting and muted text."
+    },
+    {
+      "name": "color.text.inverse",
+      "property": "--ynds-theme-color-text-inverse",
+      "type": "color",
+      "required": true,
+      "purpose": "Text on inverse or high-emphasis surfaces."
+    },
+    {
+      "name": "color.text.link",
+      "property": "--ynds-theme-color-text-link",
+      "type": "color",
+      "required": true,
+      "purpose": "Interactive text links."
+    },
+    {
+      "name": "color.border.default",
+      "property": "--ynds-theme-color-border-default",
+      "type": "color",
+      "required": true,
+      "purpose": "Default component and divider borders."
+    },
+    {
+      "name": "color.border.strong",
+      "property": "--ynds-theme-color-border-strong",
+      "type": "color",
+      "required": true,
+      "purpose": "Emphasized boundaries and separators."
+    },
+    {
+      "name": "color.focus.ring",
+      "property": "--ynds-theme-color-focus-ring",
+      "type": "color",
+      "required": true,
+      "purpose": "Visible keyboard focus indicator."
+    },
+    {
+      "name": "color.action.primary",
+      "property": "--ynds-theme-color-action-primary",
+      "type": "color",
+      "required": true,
+      "purpose": "Primary action background."
+    },
+    {
+      "name": "color.action.primary-foreground",
+      "property": "--ynds-theme-color-action-primary-foreground",
+      "type": "color",
+      "required": true,
+      "purpose": "Foreground on primary action background."
+    },
+    {
+      "name": "color.action.primary-hover",
+      "property": "--ynds-theme-color-action-primary-hover",
+      "type": "color",
+      "required": true,
+      "purpose": "Primary action hover state."
+    },
+    {
+      "name": "color.feedback.success",
+      "property": "--ynds-theme-color-feedback-success",
+      "type": "color",
+      "required": true,
+      "purpose": "Success status and feedback."
+    },
+    {
+      "name": "color.feedback.warning",
+      "property": "--ynds-theme-color-feedback-warning",
+      "type": "color",
+      "required": true,
+      "purpose": "Warning status and feedback."
+    },
+    {
+      "name": "color.feedback.danger",
+      "property": "--ynds-theme-color-feedback-danger",
+      "type": "color",
+      "required": true,
+      "purpose": "Error, danger, and destructive feedback."
+    },
+    {
+      "name": "color.feedback.info",
+      "property": "--ynds-theme-color-feedback-info",
+      "type": "color",
+      "required": true,
+      "purpose": "Informational status and feedback."
+    },
+    {
+      "name": "font-family.ui",
+      "property": "--ynds-theme-font-family-ui",
+      "type": "font-family",
+      "required": true,
+      "purpose": "Default user-interface font stack."
+    },
+    {
+      "name": "font-family.arabic",
+      "property": "--ynds-theme-font-family-arabic",
+      "type": "font-family",
+      "required": true,
+      "purpose": "Arabic script font stack."
+    },
+    {
+      "name": "font-family.latin",
+      "property": "--ynds-theme-font-family-latin",
+      "type": "font-family",
+      "required": true,
+      "purpose": "Latin script font stack."
+    },
+    {
+      "name": "radius.control",
+      "property": "--ynds-theme-radius-control",
+      "type": "dimension",
+      "required": true,
+      "purpose": "Control corner radius."
+    },
+    {
+      "name": "radius.card",
+      "property": "--ynds-theme-radius-card",
+      "type": "dimension",
+      "required": true,
+      "purpose": "Card and panel corner radius."
+    },
+    {
+      "name": "radius.pill",
+      "property": "--ynds-theme-radius-pill",
+      "type": "dimension",
+      "required": true,
+      "purpose": "Pill and fully rounded treatment."
+    }
+  ]
+}
