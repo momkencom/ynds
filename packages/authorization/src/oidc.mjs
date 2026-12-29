@@ -31,10 +31,15 @@ export function validateOidcConfig(config, { environment = "production" } = {}) 
   const scopes = Array.isArray(config.scopes) ? [...new Set(config.scopes)] : [];
   if (!scopes.includes("openid")) throw new TypeError("OIDC scopes must include openid");
   return Object.freeze({
-    issuer: issuer.href.replace(/\/$/u, ""), authorizationEndpoint: authorizationEndpoint.href,
-    tokenEndpoint: tokenEndpoint.href, jwksUri: jwksUri.href, clientId: config.clientId.trim(),
-    clientAuthMethod, ...(clientAuthMethod === "client_secret_basic" ? { clientSecretEnv: config.clientSecretEnv } : {}),
-    redirectUri: redirectUri.href, scopes: Object.freeze(scopes)
+    issuer: config.issuer,
+    authorizationEndpoint: authorizationEndpoint.href,
+    tokenEndpoint: tokenEndpoint.href,
+    jwksUri: jwksUri.href,
+    clientId: config.clientId.trim(),
+    clientAuthMethod,
+    ...(clientAuthMethod === "client_secret_basic" ? { clientSecretEnv: config.clientSecretEnv } : {}),
+    redirectUri: redirectUri.href,
+    scopes: Object.freeze(scopes)
   });
 }
 
@@ -97,7 +102,6 @@ export function createOidcLoginService({ config, provider, transactionStore, ses
   if (typeof transactionStore?.save !== "function" || typeof transactionStore?.consume !== "function") throw new TypeError("A one-time server-side OIDC transaction store is required");
   if (typeof sessionStore?.create !== "function" || typeof sessionStore?.revoke !== "function") throw new TypeError("A server-side SessionStore is required");
   if (typeof clock !== "function" || typeof sessionIdFactory !== "function") throw new TypeError("clock and sessionIdFactory must be functions");
-
   return Object.freeze({
     async beginLogin() {
       const transaction = createOidcTransaction();
