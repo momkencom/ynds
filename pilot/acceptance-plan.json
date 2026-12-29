@@ -1,0 +1,268 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "proposed",
+  "authorityModel": "non-authoritative-technical-stewardship",
+  "purpose": "A controlled technical evaluation of YNDS implementation fit in an institution-owned test environment. It is not a certification, procurement, production authorization, or national adoption process.",
+  "planningDefaults": {
+    "recommendedCohort": {
+      "minimum": 1,
+      "maximum": 3
+    },
+    "recommendedDurationWeeks": 8,
+    "note": "Planning defaults only. They do not constitute a commitment, invitation, approved pilot schedule, or evidence that any institution has agreed to participate."
+  },
+  "selectionCriteria": [
+    {
+      "id": "institutional-sponsor",
+      "required": true,
+      "description": "A named institutional sponsor with written authority to approve the institution's participation and pilot scope.",
+      "evidence": "Written sponsor designation and scope record."
+    },
+    {
+      "id": "technical-owner",
+      "required": true,
+      "description": "A named technical owner who can coordinate the test environment, integration, and issue triage.",
+      "evidence": "Named owner and contact route recorded privately."
+    },
+    {
+      "id": "service-scope",
+      "required": true,
+      "description": "A bounded, low-risk service or internal prototype with documented user journeys and no dependency on national identity approval.",
+      "evidence": "Approved scope statement and journey list."
+    },
+    {
+      "id": "test-environment",
+      "required": true,
+      "description": "An institution-controlled non-production environment with rollback and access control.",
+      "evidence": "Environment description and access review."
+    },
+    {
+      "id": "data-readiness",
+      "required": true,
+      "description": "Synthetic or irreversibly anonymized test data only; no production citizen records, identity documents, credentials, or secrets.",
+      "evidence": "Data classification and test-data declaration."
+    },
+    {
+      "id": "arabic-rtl",
+      "required": true,
+      "description": "The pilot can review Arabic language content and right-to-left journeys.",
+      "evidence": "Arabic content sample and RTL test journeys."
+    },
+    {
+      "id": "english-ltr",
+      "required": true,
+      "description": "The pilot can review English language content and left-to-right journeys where relevant.",
+      "evidence": "English content sample and LTR test journeys, or documented N/A rationale."
+    },
+    {
+      "id": "accessibility-participation",
+      "required": true,
+      "description": "The institution can provide reviewers for keyboard, zoom, assistive technology, and responsive review.",
+      "evidence": "Review plan and assigned reviewers."
+    },
+    {
+      "id": "extension-isolation",
+      "required": true,
+      "description": "Institution-owned theme and extension values can remain within the registered institution namespace without changing protected Core.",
+      "evidence": "Theme validation output and scoped CSS review."
+    },
+    {
+      "id": "feedback-capacity",
+      "required": true,
+      "description": "The institution can provide structured feedback and attend scheduled review checkpoints.",
+      "evidence": "Feedback owner and checkpoint availability."
+    },
+    {
+      "id": "rights-and-identity",
+      "required": true,
+      "description": "The institution can verify rights for any assets it supplies; no unapproved national symbols, marks, or identity values are required.",
+      "evidence": "Asset-rights record or confirmation that no restricted assets are used."
+    }
+  ],
+  "mandatoryPreconditions": [
+    "written-participation-consent",
+    "named-institutional-sponsor",
+    "named-technical-owner",
+    "approved-bounded-scope",
+    "data-protection-review",
+    "non-production-test-environment",
+    "synthetic-or-anonymized-data-only",
+    "identity-and-asset-rights-verified",
+    "documented-exit-and-data-disposal-plan"
+  ],
+  "phases": [
+    {
+      "id": "readiness-and-selection",
+      "weeks": 1,
+      "activities": [
+        "Confirm sponsor, scope, environment, data boundaries, and asset rights.",
+        "Record baseline user journeys and current implementation constraints.",
+        "Reject or defer participation if a mandatory precondition is missing."
+      ]
+    },
+    {
+      "id": "onboarding-and-baseline",
+      "weeks": 1,
+      "activities": [
+        "Orient the institution to Core versus institution extension boundaries.",
+        "Agree Arabic RTL and English LTR journeys, viewport matrix, accessibility review, and evidence format.",
+        "Capture baseline measurements and issue triage route."
+      ]
+    },
+    {
+      "id": "integration-and-validation",
+      "weeks": 3,
+      "activities": [
+        "Integrate the shared packages and institution-scoped theme in the test environment.",
+        "Run automated conformance, token, namespace, localization, and accessibility checks.",
+        "Complete manual keyboard, screen-reader, zoom, and responsive review."
+      ]
+    },
+    {
+      "id": "evaluation-and-feedback",
+      "weeks": 2,
+      "activities": [
+        "Review task completion, defects, usability findings, and integration effort.",
+        "Triage feedback and agree fixes, exceptions, or scope reductions.",
+        "Re-run failed mandatory checks and record evidence."
+      ]
+    },
+    {
+      "id": "decision-and-closeout",
+      "weeks": 1,
+      "activities": [
+        "Complete the checklist and institution review record.",
+        "Decide whether to close, pause, withdraw, or propose a separately authorized next phase.",
+        "Revoke temporary access and dispose of test data according to the written agreement."
+      ]
+    }
+  ],
+  "conformanceChecklist": {
+    "templatePath": "pilot/conformance-checklist.template.json",
+    "schemaPath": "pilot/conformance-checklist.schema.json",
+    "requiredCategories": [
+      "core-isolation",
+      "theme-contract",
+      "localization",
+      "accessibility",
+      "responsive",
+      "security",
+      "privacy",
+      "governance",
+      "feedback",
+      "operations"
+    ],
+    "rule": "Every mandatory item must pass with evidence. A mandatory not-applicable result requires a written rationale and an approval reference from the designated institution authority. A technical steward cannot waive governmental or institutional authority requirements."
+  },
+  "feedbackProcess": {
+    "channels": [
+      {
+        "id": "public-technical-feedback",
+        "use": "Public GitHub issues for non-sensitive technical defects, reproducible examples, and general suggestions."
+      },
+      {
+        "id": "private-sensitive-feedback",
+        "use": "Use the repository's published private security disclosure route for vulnerabilities or sensitive material; verify the route is available before pilot onboarding."
+      },
+      {
+        "id": "institution-review",
+        "use": "Institution-owned review sessions and an agreed private record for non-public operational feedback."
+      }
+    ],
+    "requiredFields": [
+      "pilotReference",
+      "journeyOrComponent",
+      "localeAndDirection",
+      "deviceAndViewport",
+      "expectedBehavior",
+      "observedBehavior",
+      "reproductionSteps",
+      "severity",
+      "redactedEvidenceReference"
+    ],
+    "dataHandling": "Do not submit citizen information, personal data, identity documents, passwords, tokens, private keys, or confidential institutional records to public issues or pilot evidence.",
+    "triageStates": [
+      "received",
+      "needs-information",
+      "accepted",
+      "planned",
+      "in-progress",
+      "resolved",
+      "declined-with-rationale"
+    ],
+    "serviceLevelCommitments": "none",
+    "note": "Triage targets and support hours must be agreed in writing with the participating institution before kickoff; this plan creates no response-time SLA."
+  },
+  "successMetrics": [
+    {
+      "id": "mandatory-conformance",
+      "target": "100% of mandatory checklist items pass with evidence before a successful closeout.",
+      "measurement": "Checklist export and reviewer sign-off."
+    },
+    {
+      "id": "core-isolation",
+      "target": "Zero protected Core overrides and zero cross-institution extension leakage.",
+      "measurement": "Theme validator output, generated CSS inspection, and negative isolation tests."
+    },
+    {
+      "id": "critical-accessibility",
+      "target": "Zero unresolved critical or serious accessibility blockers in agreed journeys; manual review evidence recorded.",
+      "measurement": "axe results plus keyboard, screen-reader, zoom, and human review record."
+    },
+    {
+      "id": "security-and-privacy",
+      "target": "Zero unresolved critical security findings and zero production citizen-data use.",
+      "measurement": "Security review and data-handling declaration."
+    },
+    {
+      "id": "journey-coverage",
+      "target": "100% of agreed critical journeys exercised in each applicable language/direction.",
+      "measurement": "Arabic RTL and English LTR journey evidence, with approved N/A for genuinely inapplicable journeys."
+    },
+    {
+      "id": "feedback-triage",
+      "target": "100% of submitted feedback items receive a documented triage state and disposition.",
+      "measurement": "Feedback register; resolution is not required for every suggestion."
+    }
+  ],
+  "exitCriteria": {
+    "successful": [
+      "All mandatory conformance checklist items pass with evidence or have a formally approved exception where permitted.",
+      "No unresolved critical security, privacy, accessibility, or Core-isolation blocker remains.",
+      "The institution sponsor reviews the findings and records a written pilot closeout decision.",
+      "The closeout report states limitations and explicitly avoids national certification or endorsement claims."
+    ],
+    "pause": [
+      "A mandatory precondition becomes invalid or cannot be evidenced.",
+      "A critical security, privacy, accessibility, data-integrity, or cross-institution isolation issue is discovered.",
+      "The scope expands beyond the written pilot boundary or requires production citizen data.",
+      "The authority or rights basis for supplied identity assets is unclear."
+    ],
+    "withdrawal": [
+      "The institution withdraws written participation consent.",
+      "The sponsor or designated authority requests termination.",
+      "The pilot cannot restore the agreed security, privacy, or isolation baseline after remediation."
+    ],
+    "closeoutActions": [
+      "Stop pilot integrations and disable temporary accounts, tokens, and access grants.",
+      "Return or dispose of test data according to the signed data-handling agreement and applicable policy.",
+      "Retain only approved, minimized technical evidence and the closeout record.",
+      "Archive unresolved feedback with an owner and disposition; do not imply future delivery commitments.",
+      "Require a separate written authorization and production-readiness review before any production deployment."
+    ]
+  },
+  "nonGoals": [
+    "National certification, statutory approval, or governmental endorsement.",
+    "Approval of national identity colors, fonts, emblems, flags, or institutional marks.",
+    "Production processing of citizen personal data or identity documents.",
+    "A commitment to procurement, hosting, service levels, or future feature delivery.",
+    "A claim that a pilot participant represents all Yemeni government institutions."
+  ],
+  "authorityAndClaims": {
+    "momkenRole": "technical-steward",
+    "institutionOwns": "Participation consent, institution scope, institution data, supplied assets, institution theme values, and local acceptance decision.",
+    "nationalAuthorityOwns": "Any national standards ratification, official identity authorization, or binding governmental endorsement.",
+    "officialEndorsementClaimed": false,
+    "productionAuthorizationGranted": false
+  }
+}

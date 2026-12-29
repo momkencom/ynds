@@ -72,6 +72,9 @@ jobs:
       - name: Validate governance portal policy and audit contract
         run: pnpm run check:governance
 
+      - name: Validate institutional pilot plan and conformance checklist
+        run: pnpm run check:pilot
+
       - name: Validate Changesets release metadata
         run: pnpm release:status
 
