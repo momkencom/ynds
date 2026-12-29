@@ -25,7 +25,16 @@ Import generated tokens before component styles. Typography and RTL foundations 
   rows={[{ reference: "REQ-1001", status: "قيد المراجعة" }]}
   emptyLabel="لا توجد طلبات"
 />
-<Pagination currentPage={2} totalPages={8} onPageChange={setPage} />
+<Pagination
+  currentPage={2}
+  totalPages={8}
+  onPageChange={setPage}
+  label="التنقل بين صفحات الطلبات"
+  previousLabel="السابق"
+  nextLabel="التالي"
+  previousAriaLabel="الانتقال إلى الصفحة السابقة"
+  nextAriaLabel="الانتقال إلى الصفحة التالية"
+/>
 <Badge variant="success">مكتمل</Badge>
 <EmptyState title="لا توجد نتائج" description="جرّب تغيير معايير البحث." />
 <Skeleton variant="rectangular" width="100%" height="8rem" />
@@ -35,7 +44,7 @@ Import generated tokens before component styles. Typography and RTL foundations 
 ## Data display API
 
 - `DataTable`: semantic table with caption, column headers, row values/renderers, and an empty label; wide tables scroll horizontally on narrow screens. Provide stable unique `rowKey` values when rows can be reordered.
-- `Pagination`: bounded previous/next controls with a current-page indicator. The parent owns page state and data loading.
+- `Pagination`: bounded previous/next controls with a current-page indicator. The parent owns page state and data loading. Supply `previousAriaLabel` and `nextAriaLabel` alongside localized visible labels for Arabic or other locales; `label` names the navigation landmark.
 - `Badge`: neutral, info, success, warning, and danger status variants.
 - `EmptyState`: labelled section with heading, optional description, and optional action.
 - `Skeleton`: text, circular, or rectangular visual placeholder hidden from assistive technology; provide a separate status message when loading context matters.
