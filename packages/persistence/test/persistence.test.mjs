@@ -89,11 +89,7 @@ test("PostgresOidcTransactionStore encrypts state payload and atomically consume
     }
     return { rows: [], rowCount: 0 };
   } };
-  const store = createPostgresOidcTransactionStore({
-    db, clock: () => 1_000_000, ttlSeconds: 300,
-    seal: async (value) => Buffer.from(JSON.stringify(value)),
-    open: async (value) => JSON.parse(Buffer.from(value).toString("utf8"))
-  });
+  const store = createPostgresOidcTransactionStore({ db, clock: () => 1_000_000, ttlSeconds: 300, seal: async (value) => Buffer.from(JSON.stringify(value)), open: async (value) => JSON.parse(Buffer.from(value).toString("utf8")) });
   const transaction = { state: "a".repeat(43), nonce: "b".repeat(43), codeVerifier: "c".repeat(43), codeChallenge: "d".repeat(43), codeChallengeMethod: "S256" };
   await store.save(transaction);
   assert.equal(calls[0].sql.includes("store_oidc_transaction"), true);
@@ -105,13 +101,16 @@ test("PostgresOidcTransactionStore encrypts state payload and atomically consume
 
 test("PostgresAuditStore binds institution scope, appends, lists, and verifies a tenant chain", async () => {
   const calls = [];
-  const db = { async transaction(work) { return work({ async query(sql, params) {
-    calls.push({ sql, params });
-    if (sql.includes("verify_governance_audit_chain")) return { rows: [{ valid: true }], rowCount: 1 };
-    if (sql.includes("append_governance_audit_event")) return { rows: [{ sequence: 1, event_hash: "hash-demo" }], rowCount: 1 };
-    if (sql.includes("FROM ynds.governance_audit_events")) return { rows: [{ event: event(), sequence: 1, event_hash: "hash-demo" }], rowCount: 1 };
-    return { rows: [], rowCount: 0 };
-  } }); } };
+  const db = {
+    async query() { return { rows: [], rowCount: 0 }; },
+    async transaction(work) { return work({ async query(sql, params) {
+      calls.push({ sql, params });
+      if (sql.includes("verify_governance_audit_chain")) return { rows: [{ valid: true }], rowCount: 1 };
+      if (sql.includes("append_governance_audit_event")) return { rows: [{ sequence: 1, event_hash: "hash-demo" }], rowCount: 1 };
+      if (sql.includes("FROM ynds.governance_audit_events")) return { rows: [{ event: event(), sequence: 1, event_hash: "hash-demo" }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
+    } }); }
+  };
   const store = createPostgresAuditStore({ db });
   const appended = await store.append({ tenantId: "DEMO-A", event: event() });
   assert.deepEqual(appended, { sequence: 1, eventHash: "hash-demo" });
