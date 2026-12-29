@@ -16,8 +16,8 @@ const preview: Preview = {
         title: "Direction",
         icon: "globe",
         items: [
-          { value: "rtl", title: "العربية · RTL" },
-          { value: "ltr", title: "English · LTR" },
+          { value: "rtl", title: "العربية — RTL" },
+          { value: "ltr", title: "English — LTR" },
         ],
         dynamicTitle: true,
       },
@@ -52,6 +52,9 @@ const preview: Preview = {
   parameters: {
     a11y: {
       test: "error",
+      config: {
+        rules: [{ id: "color-contrast", enabled: true }],
+      },
     },
     controls: {
       expanded: true,
@@ -59,11 +62,31 @@ const preview: Preview = {
     viewport: {
       options: {
         ...INITIAL_VIEWPORTS,
-        mobile: { name: "Mobile · 360px", styles: { width: "360px", height: "800px" }, type: "mobile" },
-        mobileLarge: { name: "Mobile · 390px", styles: { width: "390px", height: "844px" }, type: "mobile" },
-        tablet: { name: "Tablet · 768px", styles: { width: "768px", height: "1024px" }, type: "tablet" },
-        laptop: { name: "Laptop · 1280px", styles: { width: "1280px", height: "800px" }, type: "desktop" },
-        desktop: { name: "Desktop · 1440px", styles: { width: "1440px", height: "900px" }, type: "desktop" },
+        mobile: {
+          name: "Mobile — 360px",
+          styles: { width: "360px", height: "800px" },
+          type: "mobile",
+        },
+        mobileLarge: {
+          name: "Mobile — 390px",
+          styles: { width: "390px", height: "844px" },
+          type: "mobile",
+        },
+        tablet: {
+          name: "Tablet — 768px",
+          styles: { width: "768px", height: "1024px" },
+          type: "tablet",
+        },
+        laptop: {
+          name: "Laptop — 1280px",
+          styles: { width: "1280px", height: "800px" },
+          type: "desktop",
+        },
+        desktop: {
+          name: "Desktop — 1440px",
+          styles: { width: "1440px", height: "900px" },
+          type: "desktop",
+        },
       },
     },
     options: {
