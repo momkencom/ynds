@@ -1,3 +1,4 @@
+import React from "react";
 import type { Preview, Renderer } from "@storybook/react-vite";
 import { withThemeByClassName } from "@storybook/addon-themes";
 import "../packages/tokens/src/theme.css";
