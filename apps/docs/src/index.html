@@ -3,44 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="YNDS bilingual documentation portal">
-  <title>النظام الوطني للتصميم الرقمي | YNDS</title>
+  <meta name="description" content="YNDS documentation portal">
+  <title>YNDS Documentation</title>
   <link rel="stylesheet" href="./assets/styles.css">
   <script src="./assets/app.js" defer></script>
 </head>
 <body data-page="index">
   <a class="skip-link" href="#main" data-i18n="skipLink">تجاوز إلى المحتوى</a>
   <header class="topbar">
-    <a class="brand" href="./index.html" aria-label="YNDS">
+    <a class="brand" href="./index.html">
       <span class="brand-mark">Y</span>
       <span><strong>YNDS</strong><small data-i18n="brandSubtitle">بوابة التوثيق</small></span>
     </a>
     <div class="topbar-actions">
       <a class="storybook-link" href="./storybook/index.html" data-i18n="storybookLabel">استكشف المكوّنات</a>
-      <a class="storybook-link" href="./theme-playground/index.html">مختبر السمات / Theme Playground</a>
-      <a class="storybook-link" href="./governance/">لوحة الحوكمة التجريبية / Governance preview</a>
       <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">English</button>
     </div>
   </header>
   <div class="site-layout">
     <aside class="sidebar">
-      <p class="sidebar-label" data-i18n="browseLabel">تصفّح التوثيق</p>
-      <nav id="category-nav" aria-label="تصنيفات الوثائق" data-i18n-aria-label="categoryNav"></nav>
+      <div class="sidebar-heading">
+        <span class="eyebrow" data-i18n="browseLabel">تصفّح التوثيق</span>
+        <h2 data-i18n="categoryNav">تصنيفات الوثائق</h2>
+      </div>
+      <nav id="category-nav" class="category-nav" aria-label="تصنيفات الوثائق" data-i18n-aria-label="categoryNav"></nav>
       <p class="governance-note" data-i18n="governanceNote">Momken جهة إشراف تقني، ولا تمثل هذه الوثائق اعتماداً حكومياً رسمياً.</p>
     </aside>
     <main id="main" class="main-content">
       <section class="hero" aria-labelledby="portal-title">
-        <p class="eyebrow">YEMEN NATIONAL DESIGN SYSTEM</p>
+        <p class="eyebrow">Yemen National Design System</p>
         <h1 id="portal-title" data-i18n="portalTitle">بوابة توثيق YNDS</h1>
         <p class="hero-description" data-i18n="portalDescription">مرجع تقني مشترك لبناء خدمات رقمية حكومية عربية أولاً، مع دعم RTL وLTR.</p>
       </section>
       <section class="search-panel" aria-label="البحث والتصفية" data-i18n-aria-label="searchRegion">
-        <div class="search-field"><label for="search-input" data-i18n="searchLabel">ابحث في التوثيق</label><input id="search-input" type="search" dir="auto" autocomplete="off" placeholder="ابحث عن معيار أو مكوّن أو نمط..." data-i18n-placeholder="searchPlaceholder"></div>
-        <div class="filter-field"><label for="category-filter" data-i18n="categoryLabel">التصنيف</label><select id="category-filter"><option value="all" data-i18n="allCategories">جميع التصنيفات</option></select></div>
-        <p id="result-count" class="result-count" aria-live="polite" aria-atomic="true"></p>
+        <div class="search-field">
+          <label for="search-input" data-i18n="searchLabel">ابحث في التوثيق</label>
+          <input id="search-input" type="search" autocomplete="off" placeholder="ابحث عن معيار أو مكوّن أو نمط..." data-i18n-placeholder="searchPlaceholder">
+        </div>
+        <div class="filter-field">
+          <label for="category-filter" data-i18n="categoryLabel">التصنيف</label>
+          <select id="category-filter"><option value="all">جميع التصنيفات</option></select>
+        </div>
       </section>
-      <section aria-labelledby="results-heading"><h2 id="results-heading" class="visually-hidden" data-i18n="resultsHeading">الوثائق</h2><ul id="results-list" class="results-list"></ul><p id="empty-state" class="empty-state" hidden data-i18n="noResults">لا توجد نتائج مطابقة. جرّب كلمات بحث أخرى.</p></section>
-      <footer class="site-footer"><span data-i18n="footerNote">توثيق تقني مفتوح للمراجعة والمساهمة.</span><a href="https://github.com/momkencom/ynds" rel="noopener noreferrer">GitHub</a></footer>
+      <section class="results-section" aria-labelledby="results-heading">
+        <div class="section-heading">
+          <h2 id="results-heading" data-i18n="resultsHeading">الوثائق</h2>
+          <p id="result-count" class="result-count" aria-live="polite" aria-atomic="true">24 وثيقة</p>
+        </div>
+        <p id="empty-state" class="empty-state" hidden data-i18n="noResults">لا توجد نتائج مطابقة. جرّب كلمات بحث أخرى.</p>
+        <ul id="results-list" class="results-list" aria-label="الوثائق"></ul>
+      </section>
+      <footer class="site-footer">
+        <span data-i18n="footerNote">توثيق تقني مفتوح للمراجعة والمساهمة.</span>
+        <a href="https://github.com/momkencom/ynds" rel="noopener noreferrer">GitHub</a>
+      </footer>
     </main>
   </div>
 </body>
