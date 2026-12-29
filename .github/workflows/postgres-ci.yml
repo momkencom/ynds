@@ -6,6 +6,8 @@ on:
       - 'db/**'
       - 'packages/persistence/**'
       - 'packages/authorization/src/index.d.ts'
+      - 'docs/standards/PERSISTENT_AUDIT_AND_SESSION_STORAGE.md'
+      - 'docs/DECISIONS/0004-postgres-audit-and-session-storage.md'
       - '.github/workflows/postgres-ci.yml'
   push:
     branches: [main]
@@ -13,6 +15,8 @@ on:
       - 'db/**'
       - 'packages/persistence/**'
       - 'packages/authorization/src/index.d.ts'
+      - 'docs/standards/PERSISTENT_AUDIT_AND_SESSION_STORAGE.md'
+      - 'docs/DECISIONS/0004-postgres-audit-and-session-storage.md'
       - '.github/workflows/postgres-ci.yml'
 
 permissions:
