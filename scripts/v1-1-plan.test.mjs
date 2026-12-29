@@ -13,7 +13,8 @@ test('v1.1 plan preserves the approved sequential hybrid release model', () => {
     'phase-0', 'phase-1', 'phase-2', 'phase-3', 'phase-4', 'phase-5', 'phase-6'
   ]);
   assert.equal(plan.phases[0].status, 'completed');
-  assert.equal(plan.phases[1].status, 'in-progress');
+  assert.equal(plan.phases[1].status, 'completed');
+  assert.equal(plan.phases[2].status, 'in-progress');
 });
 
 test('v1.1 plan retains non-authoritative governance and security constraints', () => {

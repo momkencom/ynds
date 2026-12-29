@@ -19,15 +19,15 @@ TypeScript, React, Next.js, Tailwind CSS v4, shadcn/ui v4 as an implementation r
 
 ## Current status
 - **YNDS v1.0:** roadmap complete; foundations, RTL/localization, core components, government UX patterns, institutional theming, developer platform, governance contracts, and proposed pilot acceptance framework delivered.
-- **YNDS v1.1:** approved and in progress. Scope covers governance operations, authentication and RBAC, persistent audit infrastructure, institutional approval evidence integration, accessibility/localization completion, and a conditional institutional pilot.
-- **Current delivery gate:** Phase 1 — public governance portal UI prototype. The current GitHub Pages surface is a static demonstration with synthetic fixtures only; it is not an authenticated operational service.
+- **YNDS v1.1:** approved and in progress; Phases 0 and 1 complete, Phase 2 authorization foundation in progress.
+- **Governance preview:** [public static prototype](https://momkencom.github.io/ynds/governance/) with synthetic fixtures only. It is not an authenticated operational service.
 
 ## v1.1 hosting model
 Hybrid hosting: public documentation and static public surfaces, including the non-operational governance preview, remain on GitHub Pages. Authenticated administration, identity integration, operational APIs, and PostgreSQL-backed persistence require separately managed server hosting. GitHub Pages must never contain secrets or authenticated backend logic.
 
 ## Repository layout
 - `apps`: documentation, Storybook, playground, and governance UI preview.
-- `packages`: tokens, themes, foundations, React components, RTL, localization, typography, and patterns.
+- `packages`: tokens, themes, foundations, React components, RTL, localization, typography, patterns, and authorization contracts.
 - `docs`: charter, architecture, roadmap, standards, and decision records.
 - `governance`: non-authoritative policy and audit event contracts.
 - `pilot`: proposed institutional pilot acceptance artifacts.
@@ -36,8 +36,10 @@ Hybrid hosting: public documentation and static public surfaces, including the n
 - [Project Charter](docs/PROJECT_CHARTER.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [v1.1 Roadmap](docs/standards/YNDS_V1_1_ROADMAP.md)
+- [Authentication and Authorization](docs/standards/AUTHENTICATION_AND_AUTHORIZATION.md)
 - [v1.1 Machine-readable Plan](roadmap/v1.1-plan.json)
 - [v1.1 Hybrid Architecture Decision](docs/DECISIONS/0002-v1.1-hybrid-operational-architecture.md)
+- [Provider-neutral OIDC and RBAC Decision](docs/DECISIONS/0003-provider-neutral-oidc-and-rbac.md)
 - [v1.0 Roadmap](docs/ROADMAP.md)
 - [Governance](GOVERNANCE.md)
 - [Contributing](CONTRIBUTING.md)
