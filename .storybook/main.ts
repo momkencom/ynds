@@ -7,7 +7,7 @@ const storybookDirectory = dirname(fileURLToPath(import.meta.url));
 const config: StorybookConfig = {
   stories: ["../packages/components/src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
   addons: [
-    "@storybook/addon-essentials",
+    "@storybook/addon-docs",
     "@storybook/addon-a11y",
     "@storybook/addon-themes",
   ],
