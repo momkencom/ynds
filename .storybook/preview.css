@@ -1,0 +1,48 @@
+/*
+ * Storybook-only demonstration themes. These values are illustrative and are not
+ * approved national or institutional identity values.
+ */
+.ynds-storybook-canvas {
+  min-block-size: 100vh;
+  padding: 1.5rem;
+  background: var(--ynds-theme-color-surface-canvas, #ffffff);
+  color: var(--ynds-theme-color-text-primary, #171717);
+}
+
+html.ynds-storybook-dark .ynds-theme {
+  --ynds-theme-color-surface-canvas: #111827;
+  --ynds-theme-color-surface-raised: #1f2937;
+  --ynds-theme-color-surface-subtle: #374151;
+  --ynds-theme-color-text-primary: #f9fafb;
+  --ynds-theme-color-text-secondary: #d1d5db;
+  --ynds-theme-color-text-inverse: #ffffff;
+  --ynds-theme-color-text-link: #93c5fd;
+  --ynds-theme-color-border-default: #9ca3af;
+  --ynds-theme-color-border-strong: #d1d5db;
+  --ynds-theme-color-focus-ring: #93c5fd;
+  --ynds-theme-color-action-primary: #2563eb;
+  --ynds-theme-color-action-primary-foreground: #ffffff;
+  --ynds-theme-color-action-primary-hover: #2f5fe3;
+  --ynds-theme-color-feedback-success: #4ade80;
+  --ynds-theme-color-feedback-warning: #fbbf24;
+  --ynds-theme-color-feedback-danger: #fca5a5;
+  --ynds-theme-color-feedback-info: #93c5fd;
+  --ynds-theme-font-family-ui: system-ui, sans-serif;
+  --ynds-theme-font-family-arabic: system-ui, sans-serif;
+  --ynds-theme-font-family-latin: system-ui, sans-serif;
+  --ynds-theme-radius-control: 4px;
+  --ynds-theme-radius-card: 8px;
+  --ynds-theme-radius-pill: 9999px;
+}
+
+.storybook-field {
+  display: grid;
+  gap: .5rem;
+  max-inline-size: 32rem;
+}
+
+.storybook-stack {
+  display: grid;
+  gap: 1.5rem;
+  max-inline-size: 56rem;
+}
