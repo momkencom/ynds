@@ -1,5 +1,5 @@
 name: Verify Storybook configuration
-# Use Playwright on Ubuntu 24.04 and import React in TSX story modules.
+# Use Playwright on Ubuntu 24.04 and the automatic JSX runtime for package source files.
 
 on:
   push:
