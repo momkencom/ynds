@@ -6,5 +6,9 @@
   "documentation-portal": { "ar": "docs/ar/standards/DOCUMENTATION_PORTAL.md" },
   "dtcg-token-pipeline": { "ar": "docs/ar/standards/DTCG_TOKEN_PIPELINE.md" },
   "institution-theme-api": { "ar": "docs/ar/standards/INSTITUTION_THEME_API.md" },
-  "localization-utilities": { "ar": "docs/ar/standards/LOCALIZATION_UTILITIES.md" }
+  "localization-utilities": { "ar": "docs/ar/standards/LOCALIZATION_UTILITIES.md" },
+  "rtl-ltr-foundations": { "ar": "docs/ar/standards/RTL_LTR_FOUNDATIONS.md" },
+  "semantic-color-tokens": { "ar": "docs/ar/standards/SEMANTIC_COLOR_TOKENS.md" },
+  "spacing-sizing-responsive": { "ar": "docs/ar/standards/SPACING_SIZING_RESPONSIVE.md" },
+  "theme-contract": { "ar": "docs/ar/standards/THEME_CONTRACT.md" }
 }
