@@ -108,6 +108,23 @@ jobs:
       - name: Install Chromium for accessibility tests
         run: npx playwright install --with-deps chromium
 
+      - name: Setup pnpm for documentation portal
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Install repository workspace for portal browser tests
+        working-directory: .
+        run: pnpm install --frozen-lockfile
+
+      - name: Build documentation portal for browser tests
+        working-directory: .
+        run: pnpm run build:docs
+
+      - name: Run Arabic/English portal browser and axe checks
+        working-directory: .
+        run: node scripts/portal-browser.test.mjs
+
       - name: Start Storybook and run accessibility tests
         shell: bash
         run: |
