@@ -1,6 +1,6 @@
 # YNDS React components — foundational controls
 
-Framework components for buttons, text fields, selection controls, feedback, overlays, navigation, and field validation. The consuming application must provide React; this private workspace package intentionally does not pin or install an application React version.
+Framework components for buttons, text fields, selection controls, feedback, overlays, navigation, data display, and field validation. The consuming application must provide React; this private workspace package intentionally does not pin or install an application React version.
 
 ## Import
 
@@ -9,36 +9,49 @@ import {
   Button, Input, Textarea, FieldError, Select, Checkbox, RadioGroup, Radio,
   Switch, Combobox, Alert, Toast, Dialog, Drawer, Tooltip, ConfirmDialog,
   Header, Footer, Sidebar, Breadcrumb, Tabs, MobileNavigation,
+  DataTable, Pagination, Badge, EmptyState, Skeleton, Statistic,
 } from "@ynds/components";
 import "@ynds/components/src/components.css";
 ```
 
 Import generated tokens before component styles. Typography and RTL foundations may be imported at the application boundary.
 
-## Examples
+## Data display examples
 
 ```tsx
-<Header><strong>بوابة الخدمات</strong><nav aria-label="رئيسي">...</nav></Header>
-<Breadcrumb items={[{ label: "الرئيسية", href: "/" }, { label: "الخدمات" }]} />
-<Tabs dir="rtl" items={[
-  { key: "overview", label: "نظرة عامة", content: <p>ملخص</p> },
-  { key: "details", label: "التفاصيل", content: <p>بيانات الخدمة</p> },
-]} />
-<Sidebar label="التنقل الرئيسي"><a href="/services">الخدمات</a></Sidebar>
-<MobileNavigation label="التنقل للجوال"><a href="/">الرئيسية</a></MobileNavigation>
-<Footer>© بوابة الخدمات</Footer>
+<DataTable
+  caption="طلبات الخدمات"
+  columns={[{ key: "reference", label: "رقم الطلب" }, { key: "status", label: "الحالة" }]}
+  rows={[{ reference: "REQ-1001", status: "قيد المراجعة" }]}
+  emptyLabel="لا توجد طلبات"
+/>
+<Pagination
+  currentPage={2}
+  totalPages={8}
+  onPageChange={setPage}
+  label="التنقل بين صفحات الطلبات"
+  previousLabel="السابق"
+  nextLabel="التالي"
+  previousAriaLabel="الانتقال إلى الصفحة السابقة"
+  nextAriaLabel="الانتقال إلى الصفحة التالية"
+/>
+<Badge variant="success">مكتمل</Badge>
+<EmptyState title="لا توجد نتائج" description="جرّب تغيير معايير البحث." />
+<Skeleton variant="rectangular" width="100%" height="8rem" />
+<Statistic label="الطلبات المكتملة" value="1,248" change="+8%" trend="up" />
 ```
 
-## API and behavior
+## Data display API
 
-- `Header` / `Footer`: semantic page landmarks that accept native HTML attributes.
-- `Sidebar` / `MobileNavigation`: labelled navigation landmarks; responsive visibility is controlled by component CSS.
-- `Breadcrumb`: labelled breadcrumb navigation with an ordered list and `aria-current="page"` on the final item.
-- `Tabs`: controlled or uncontrolled tabs with tablist/tab/tabpanel semantics, disabled-item handling, Home/End, and direction-aware horizontal arrow-key navigation. Set `dir="rtl"` for Arabic layouts.
-- `Alert`, `Toast`, `Dialog`, `Drawer`, `Tooltip`, and `ConfirmDialog` are documented in the feedback and overlay section.
+- `DataTable`: semantic table with caption, column headers, row values/renderers, and an empty label; wide tables scroll horizontally on narrow screens. Provide stable unique `rowKey` values when rows can be reordered.
+- `Pagination`: bounded previous/next controls with a current-page indicator. The parent owns page state and data loading. Supply `previousAriaLabel` and `nextAriaLabel` alongside localized visible labels for Arabic or other locales; `label` names the navigation landmark.
+- `Badge`: neutral, info, success, warning, and danger status variants.
+- `EmptyState`: labelled section with heading, optional description, and optional action.
+- `Skeleton`: text, circular, or rectangular visual placeholder hidden from assistive technology; provide a separate status message when loading context matters.
+- `Statistic`: description-list semantics for label, value, and optional trend/change.
 
 ## RTL, localization, and accessibility
 
-Use semantic labels, stable IDs, `lang` and `dir` on the owning document or region. Navigation layout uses logical properties; breadcrumb separators are direction-aware. Tabs reverse horizontal arrow-key movement in RTL. The mobile navigation is a responsive overflow row and is hidden at wider viewports by default.
+Use semantic labels, stable IDs, `lang` and `dir` on the owning document or region. Table cells and navigation use logical alignment. Format dates, numbers, and currency with the localization utilities rather than embedding locale-specific formatting in these primitives. Avoid using color alone to communicate a status.
 
 Color values are neutral implementation defaults, not an approved national palette. Validate contrast in each consuming theme and perform browser/keyboard/screen-reader checks before claiming WCAG conformance.
