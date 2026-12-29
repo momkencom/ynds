@@ -1,0 +1,55 @@
+name: Bootstrap and verify Storybook lockfile
+
+on:
+  push:
+    branches:
+      - feat/ynds-024-storybook
+    paths:
+      - ".storybook/package.json"
+      - ".github/workflows/storybook-lockfile-bootstrap.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Resolve pinned Storybook dependencies
+        run: npm install --prefix .storybook --no-audit --no-fund
+      - name: Commit generated npm lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .storybook/package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(storybook): add pinned npm lockfile"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Verify frozen Storybook install
+        run: npm ci --prefix .storybook --no-audit --no-fund
+      - name: Build Storybook
+        run: npm run build --prefix .storybook
+      - name: Install Chromium for accessibility tests
+        run: npx --prefix .storybook playwright install --with-deps chromium
+      - name: Start Storybook and run accessibility tests
+        shell: bash
+        run: |
+          npm run storybook --prefix .storybook > /tmp/ynds-storybook.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:6006/ > /dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:6006/ > /dev/null
+          npm run test:storybook --prefix .storybook
