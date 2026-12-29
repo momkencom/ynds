@@ -22,19 +22,17 @@ test("docs portal builds bilingual article bodies and explicitly marks English-o
   const outDir = await mkdtemp(join(tmpdir(), "ynds-docs-"));
   try {
     const result = await buildDocsSite({ rootDir: repositoryRoot, outDir: join(outDir, "site") });
-    assert.equal(result.documentCount, 24); assert.equal(result.arabicTranslationCount, 16);
+    assert.equal(result.documentCount, 24); assert.equal(result.arabicTranslationCount, 20);
     const index = await readFile(join(result.outputDir, "index.html"), "utf8");
     const search = JSON.parse(await readFile(join(result.outputDir, "search-index.json"), "utf8"));
-    const charter = await readFile(join(result.outputDir, "articles", "project-charter.html"), "utf8");
-    const architecture = await readFile(join(result.outputDir, "articles", "architecture.html"), "utf8");
-    const dtcg = await readFile(join(result.outputDir, "articles", "dtcg-token-pipeline.html"), "utf8");
-    const localization = await readFile(join(result.outputDir, "articles", "localization-utilities.html"), "utf8");
-    const typography = await readFile(join(result.outputDir, "articles", "typography-tokens.html"), "utf8");
-    const servicePattern = await readFile(join(result.outputDir, "articles", "government-service-discovery.html"), "utf8");
-    const trackingPattern = await readFile(join(result.outputDir, "articles", "application-tracking.html"), "utf8");
-    const approvalPattern = await readFile(join(result.outputDir, "articles", "document-approval-workflow.html"), "utf8");
-    const governanceArticle = await readFile(join(result.outputDir, "articles", "governance-portal.html"), "utf8");
-    const pilotArticle = await readFile(join(result.outputDir, "articles", "institutional-pilot-plan.html"), "utf8");
+    const article = async (slug) => readFile(join(result.outputDir, "articles", `${slug}.html`), "utf8");
+    const charter = await article("project-charter"); const architecture = await article("architecture");
+    const dtcg = await article("dtcg-token-pipeline"); const localization = await article("localization-utilities");
+    const typography = await article("typography-tokens"); const servicePattern = await article("government-service-discovery");
+    const trackingPattern = await article("application-tracking"); const approvalPattern = await article("document-approval-workflow");
+    const governance = await article("governance"); const contributing = await article("contributing");
+    const security = await article("security"); const conduct = await article("code-of-conduct");
+    const governanceArticle = await article("governance-portal"); const pilotArticle = await article("institutional-pilot-plan");
     assert.ok(index.includes('lang="ar"')); assert.ok(index.includes('id="language-toggle"')); assert.ok(index.includes('data-i18n-aria-label="searchRegion"')); assert.ok(index.includes('data-i18n-aria-label="categoryNav"'));
     assert.ok(search.documents.some((item) => item.title.ar && item.title.en));
     assert.ok(search.documents.some((item) => item.slug === "project-charter" && item.hasArabicBody === true && item.searchText.includes("النطاق")));
@@ -43,6 +41,8 @@ test("docs portal builds bilingual article bodies and explicitly marks English-o
     assert.ok(architecture.includes("النواة الوطنية المشتركة")); assert.ok(dtcg.includes("مصدر الرموز وخط بنائها وفق DTCG")); assert.ok(localization.includes("أدوات التوطين"));
     assert.ok(typography.includes("نموذج رموز الطباعة العربية واللاتينية")); assert.ok(servicePattern.includes("نمط اكتشاف الخدمات الحكومية"));
     assert.ok(trackingPattern.includes("نمط تتبع الطلبات")); assert.ok(approvalPattern.includes("أنماط مراجعة الوثائق وسير الموافقة"));
+    assert.ok(governance.includes("حوكمة YNDS")); assert.ok(contributing.includes("المساهمة في YNDS"));
+    assert.ok(security.includes("سياسة الأمن")); assert.ok(conduct.includes("مدونة السلوك"));
     assert.ok(governanceArticle.includes('id="article-body-ar" class="prose" lang="ar" dir="rtl" hidden')); assert.ok(governanceArticle.includes('id="article-body-en" class="prose" lang="en" dir="ltr"')); assert.ok(governanceArticle.includes("Governance portal foundation"));
     assert.ok(pilotArticle.includes("Institutional pilot acceptance plan"));
     assert.ok(search.documents.some((item) => item.slug === "governance-portal" && item.hasArabicBody === false && item.searchText.includes("external approval")));
