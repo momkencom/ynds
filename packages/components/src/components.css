@@ -172,3 +172,30 @@
 @media (max-width: 40rem) {
   .ynds-service-catalog__filters { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Government application tracking pattern */
+.ynds-application-tracking { display: grid; gap: var(--ynds-spacing-4, 16px); min-inline-size: 0; }
+.ynds-application-tracking__heading { margin: 0; }
+.ynds-application-tracking__summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--ynds-spacing-3, 12px); margin: 0; }
+.ynds-application-tracking__summary > div { display: grid; gap: var(--ynds-spacing-1, 4px); border: 1px solid var(--ynds-control-border); border-radius: var(--ynds-control-radius); padding: var(--ynds-spacing-3, 12px); min-inline-size: 0; }
+.ynds-application-tracking__summary dt { color: var(--ynds-control-muted); font-size: .875rem; }
+.ynds-application-tracking__summary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.ynds-application-tracking__timeline { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.ynds-application-tracking__step { position: relative; display: grid; gap: var(--ynds-spacing-2, 8px); min-inline-size: 0; padding-block: 0 var(--ynds-spacing-5, 20px); padding-inline-start: 2.25rem; }
+.ynds-application-tracking__step::before { content: ""; position: absolute; inset-block-start: .2rem; inset-inline-start: .35rem; inline-size: .8rem; block-size: .8rem; border: 2px solid var(--ynds-control-border); border-radius: 50%; background: var(--ynds-control-surface); }
+.ynds-application-tracking__step::after { content: ""; position: absolute; inset-block-start: 1.35rem; inset-block-end: 0; inset-inline-start: .78rem; border-inline-start: 2px solid var(--ynds-control-border); }
+.ynds-application-tracking__step:last-child { padding-block-end: 0; }
+.ynds-application-tracking__step:last-child::after { display: none; }
+.ynds-application-tracking__step--completed::before { border-color: var(--ynds-control-action); background: var(--ynds-control-action); }
+.ynds-application-tracking__step--current::before { border: 3px solid var(--ynds-control-border-focus); background: var(--ynds-control-surface); }
+.ynds-application-tracking__step--attention::before { border-color: var(--ynds-control-danger); }
+.ynds-application-tracking__step-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--ynds-spacing-2, 8px); }
+.ynds-application-tracking__step-header h3 { margin: 0; font-size: 1rem; }
+.ynds-application-tracking__step p { margin: 0; color: var(--ynds-control-muted); }
+.ynds-application-tracking__step time { color: var(--ynds-control-muted); font-size: .875rem; }
+.ynds-application-tracking__state { font-size: .875rem; font-weight: 600; }
+@media (max-width: 40rem) {
+  .ynds-application-tracking__summary { grid-template-columns: minmax(0, 1fr); }
+  .ynds-application-tracking__step-header { align-items: start; flex-direction: column; }
+}

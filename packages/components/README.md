@@ -92,3 +92,32 @@ import { ServiceCatalog, ServiceDetail, Button } from "@ynds/components";
 - `ServiceDetail` provides a semantic page heading, summary, optional metadata, titled sections, and an action slot.
 - Both patterns inherit document `lang` and `dir`; styles use logical properties and responsive grids.
 - These components do not provide authoritative service data, eligibility decisions, fees, submission, authentication, or payment workflows. The responsible institution owns those functions and all service facts.
+
+
+## Government application tracking
+
+```tsx
+import { ApplicationTracking } from "@ynds/components";
+
+<ApplicationTracking
+  title="متابعة الطلب"
+  referenceNumber="CIV-2026-001284"
+  referenceLabel="رقم المرجع"
+  currentStatus="قيد مراجعة الوثائق"
+  currentStatusLabel="الحالة الحالية"
+  completedLabel="مكتمل"
+  currentLabel="جارٍ التنفيذ"
+  upcomingLabel="قادم"
+  attentionLabel="يتطلب إجراء"
+  steps={[
+    { id: "submitted", title: "استلام الطلب", state: "completed", dateTime: "2026-12-20T09:30:00+03:00", dateLabel: "20 ديسمبر 2026" },
+    { id: "review", title: "مراجعة الوثائق", state: "current" },
+    { id: "decision", title: "اعتماد الطلب", state: "upcoming" },
+  ]}
+/>
+```
+
+- `ApplicationTracking` displays a reference number, live current-status text, and an ordered timeline with completed/current/upcoming/attention states.
+- The current step uses `aria-current="step"`; every state also has visible text, not color alone.
+- The institution supplies authoritative status events and timestamps. The component does not retrieve or change application data.
+- Localize labels and set the owning document's `lang` and `dir`; the layout uses logical CSS properties.
