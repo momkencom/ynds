@@ -1,5 +1,5 @@
 name: Verify Storybook configuration
-# Vite root and package resolution are validated from the isolated tooling workspace.
+# Use the Playwright-supported Ubuntu 24.04 image for browser accessibility checks.
 
 on:
   push:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
       run:
