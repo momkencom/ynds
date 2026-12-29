@@ -12,6 +12,8 @@ export interface GovernmentService {
 
 export interface ServiceCatalogProps {
   services: readonly GovernmentService[];
+  title?: string;
+  viewServiceLabel?: string;
   searchLabel?: string;
   searchPlaceholder?: string;
   categoryLabel?: string;
@@ -28,6 +30,8 @@ function normalizeSearchText(value: string): string {
 
 export function ServiceCatalog({
   services,
+  title = "Available services",
+  viewServiceLabel = "View service",
   searchLabel = "Search services",
   searchPlaceholder = "Search by service name or keyword",
   categoryLabel = "Category",
@@ -37,15 +41,16 @@ export function ServiceCatalog({
   emptyDescription = "Try another search term or choose a different category.",
   className,
 }: ServiceCatalogProps) {
+  const headingId = useId();
   const searchId = useId();
   const categoryId = useId();
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
+  const [category, setCategory] = useState("");
   const categories = [...new Set(services.map((service) => service.category).filter(Boolean))];
   const normalizedQuery = normalizeSearchText(query);
 
   const filteredServices = services.filter((service) => {
-    if (category !== "all" && service.category !== category) return false;
+    if (category && service.category !== category) return false;
     if (!normalizedQuery) return true;
 
     const searchableText = normalizeSearchText([
@@ -66,7 +71,8 @@ export function ServiceCatalog({
   }
 
   return (
-    <section className={["ynds-service-catalog", className].filter(Boolean).join(" ")}>
+    <section className={["ynds-service-catalog", className].filter(Boolean).join(" ")} aria-labelledby={headingId}>
+      <h2 className="ynds-service-catalog__heading" id={headingId}>{title}</h2>
       <div className="ynds-service-catalog__filters">
         <div className="ynds-service-catalog__field">
           <label htmlFor={searchId}>{searchLabel}</label>
@@ -82,7 +88,7 @@ export function ServiceCatalog({
         <div className="ynds-service-catalog__field">
           <label htmlFor={categoryId}>{categoryLabel}</label>
           <select id={categoryId} className="ynds-select" value={category} onChange={handleCategoryChange}>
-            <option value="all">{allCategoriesLabel}</option>
+            <option value="">{allCategoriesLabel}</option>
             {categories.map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
         </div>
@@ -100,7 +106,7 @@ export function ServiceCatalog({
                 <span className="ynds-service-catalog__category">{service.category}</span>
                 <h2>{service.title}</h2>
                 <p>{service.description}</p>
-                <span className="ynds-service-catalog__link-label">{service.title}</span>
+                <span className="ynds-service-catalog__link-label">{viewServiceLabel}</span>
               </a>
             </li>
           ))}
