@@ -1,5 +1,5 @@
 name: Verify Storybook configuration
-# Storybook package resolution is validated from the isolated tooling workspace.
+# Vite root and package resolution are validated from the isolated tooling workspace.
 
 on:
   push:
