@@ -199,3 +199,39 @@
   .ynds-application-tracking__summary { grid-template-columns: minmax(0, 1fr); }
   .ynds-application-tracking__step-header { align-items: start; flex-direction: column; }
 }
+
+
+/* Government document review and approval workflow patterns */
+.ynds-document-review, .ynds-approval-workflow, .ynds-activity-log { display: grid; gap: var(--ynds-spacing-3, 12px); min-inline-size: 0; }
+.ynds-document-review h2, .ynds-approval-workflow h2, .ynds-activity-log h2 { margin: 0; }
+.ynds-document-review__list, .ynds-activity-log__entries { display: grid; gap: var(--ynds-spacing-3, 12px); margin: 0; padding: 0; list-style: none; }
+.ynds-document-review__item { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--ynds-spacing-3, 12px); border: 1px solid var(--ynds-control-border); border-radius: var(--ynds-control-radius); padding: var(--ynds-spacing-3, 12px); }
+.ynds-document-review__main { display: grid; gap: var(--ynds-spacing-1, 4px); min-inline-size: 0; }
+.ynds-document-review__main h3, .ynds-document-review__main p { margin: 0; }
+.ynds-document-review__main p, .ynds-document-review__main time { color: var(--ynds-control-muted); font-size: .875rem; }
+.ynds-document-review__filename { overflow-wrap: anywhere; }
+.ynds-document-review__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ynds-spacing-2, 8px); }
+.ynds-document-review__status, .ynds-approval-workflow__status { display: inline-flex; align-items: center; border: 1px solid var(--ynds-control-border); border-radius: 999px; padding: 2px var(--ynds-spacing-2, 8px); font-size: .875rem; font-weight: 600; }
+.ynds-document-review__item--accepted .ynds-document-review__status, .ynds-approval-workflow__step--approved .ynds-approval-workflow__status { border-color: var(--ynds-control-action); }
+.ynds-document-review__item--rejected .ynds-document-review__status, .ynds-approval-workflow__step--rejected .ynds-approval-workflow__status, .ynds-approval-workflow__step--returned .ynds-approval-workflow__status { border-color: var(--ynds-control-danger); }
+.ynds-document-review__empty, .ynds-activity-log__empty { margin: 0; color: var(--ynds-control-muted); }
+.ynds-approval-workflow__steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.ynds-approval-workflow__step { position: relative; display: grid; gap: var(--ynds-spacing-2, 8px); min-inline-size: 0; padding-block: 0 var(--ynds-spacing-4, 16px); padding-inline-start: 2.25rem; }
+.ynds-approval-workflow__step::before { content: ""; position: absolute; inset-block-start: .2rem; inset-inline-start: .35rem; inline-size: .8rem; block-size: .8rem; border: 2px solid var(--ynds-control-border); border-radius: 50%; background: var(--ynds-control-surface); }
+.ynds-approval-workflow__step::after { content: ""; position: absolute; inset-block-start: 1.35rem; inset-block-end: 0; inset-inline-start: .78rem; border-inline-start: 2px solid var(--ynds-control-border); }
+.ynds-approval-workflow__step:last-child { padding-block-end: 0; }
+.ynds-approval-workflow__step:last-child::after { display: none; }
+.ynds-approval-workflow__step--approved::before { border-color: var(--ynds-control-action); background: var(--ynds-control-action); }
+.ynds-approval-workflow__step--current::before { border: 3px solid var(--ynds-control-border-focus); }
+.ynds-approval-workflow__step--returned::before, .ynds-approval-workflow__step--rejected::before { border-color: var(--ynds-control-danger); }
+.ynds-approval-workflow__header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--ynds-spacing-2, 8px); }
+.ynds-approval-workflow__header h3 { margin: 0; font-size: 1rem; }
+.ynds-approval-workflow__role, .ynds-approval-workflow__step p, .ynds-approval-workflow__step time { margin: 0; color: var(--ynds-control-muted); font-size: .875rem; }
+.ynds-activity-log__entry { display: grid; gap: var(--ynds-spacing-1, 4px); border-inline-start: 2px solid var(--ynds-control-border); padding-inline-start: var(--ynds-spacing-3, 12px); }
+.ynds-activity-log__entry p { margin: 0; }
+.ynds-activity-log__summary { line-height: 1.5; }
+.ynds-activity-log__entry time { color: var(--ynds-control-muted); font-size: .875rem; }
+@media (max-width: 40rem) {
+  .ynds-document-review__item { flex-direction: column; }
+  .ynds-approval-workflow__header { align-items: start; flex-direction: column; }
+}
