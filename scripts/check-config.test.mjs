@@ -6,7 +6,7 @@ const root = new URL("../", import.meta.url);
 
 test("the root package requires the supported Node.js baseline", async () => {
   const pkg = JSON.parse(await readFile(new URL("package.json", root), "utf8"));
-  assert.equal(pkg.engines.node, ">=22");
+  assert.equal(pkg.engines.node, ">=22.11");
 });
 
 test("the pnpm workspace includes application, package, and tooling workspaces", async () => {
