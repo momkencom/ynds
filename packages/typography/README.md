@@ -33,7 +33,7 @@ Use repository-relative paths if packages are not yet published.
 
 Set the registered theme input slots on the `.ynds-theme` boundary; the adapter maps them to protected typography outputs:
 
-    :root {
+    .institution-theme.ynds-theme {
       --ynds-theme-font-family-ui: system-ui, sans-serif;
       --ynds-theme-font-family-arabic: var(--ynds-theme-font-family-ui);
       --ynds-theme-font-family-latin: var(--ynds-theme-font-family-ui);
