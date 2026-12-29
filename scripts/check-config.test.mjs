@@ -4,9 +4,9 @@ import { readFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
 
-test("the root package requires the supported Node.js baseline", async () => {
+test("the root package supports the declared Node.js LTS lines", async () => {
   const pkg = JSON.parse(await readFile(new URL("package.json", root), "utf8"));
-  assert.equal(pkg.engines.node, ">=22.11");
+  assert.equal(pkg.engines.node, "^22.11.0 || ^24.0.0 || ^26.0.0");
 });
 
 test("the pnpm workspace includes application, package, and tooling workspaces", async () => {
