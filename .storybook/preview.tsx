@@ -1,6 +1,7 @@
 import React from "react";
 import type { Preview, Renderer } from "@storybook/react-vite";
 import { withThemeByClassName } from "@storybook/addon-themes";
+import { INITIAL_VIEWPORTS } from "storybook/viewport";
 import "../packages/tokens/src/theme.css";
 import "../packages/typography/src/typography.css";
 import "../packages/rtl/src/direction.css";
@@ -24,6 +25,7 @@ const preview: Preview = {
   },
   initialGlobals: {
     direction: "rtl",
+    viewport: { value: "mobile", isRotated: false },
   },
   decorators: [
     withThemeByClassName<Renderer>({
@@ -53,6 +55,16 @@ const preview: Preview = {
     },
     controls: {
       expanded: true,
+    },
+    viewport: {
+      options: {
+        mobile: { name: "Mobile · 360px", styles: { width: "360px", height: "800px" }, type: "mobile" },
+        mobileLarge: { name: "Mobile · 390px", styles: { width: "390px", height: "844px" }, type: "mobile" },
+        tablet: { name: "Tablet · 768px", styles: { width: "768px", height: "1024px" }, type: "tablet" },
+        laptop: { name: "Laptop · 1280px", styles: { width: "1280px", height: "800px" }, type: "desktop" },
+        desktop: { name: "Desktop · 1440px", styles: { width: "1440px", height: "900px" }, type: "desktop" },
+        ...INITIAL_VIEWPORTS,
+      },
     },
     options: {
       storySort: {
