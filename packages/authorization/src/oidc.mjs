@@ -57,8 +57,12 @@ export function createOidcTransaction() {
 
 export function buildAuthorizationUrl(config, transaction, { environment = "production" } = {}) {
   const safeConfig = validateOidcConfig(config, { environment });
-  if (!transaction || !transaction.state || !transaction.nonce || !transaction.codeChallenge) {
-    throw new TypeError("A complete OIDC transaction is required");
+  if (!transaction || !transaction.state || !transaction.nonce || !transaction.codeVerifier ||
+      !transaction.codeChallenge || transaction.codeChallengeMethod !== "S256") {
+    throw new TypeError("A complete PKCE S256 OIDC transaction is required");
+  }
+  if ([transaction.state, transaction.nonce, transaction.codeVerifier, transaction.codeChallenge].some((value) => typeof value !== "string" || value.length < 32)) {
+    throw new TypeError("OIDC state, nonce, verifier, and challenge must be high entropy");
   }
   const url = new URL(safeConfig.authorizationEndpoint);
   url.searchParams.set("response_type", "code");
@@ -72,7 +76,7 @@ export function buildAuthorizationUrl(config, transaction, { environment = "prod
   return url.href;
 }
 
-export function mapVerifiedIdentityClaims({ claims, verification, expectedIssuer, expectedAudience, now = Math.floor(Date.now() / 1000), roleClaim = "roles", tenantClaim = "tenant_id" } = {}) {
+export function mapVerifiedIdentityClaims({ claims, verification, expectedIssuer, expectedAudience, now = Math.floor(Date.now() / 1000), roleClaim = "roles", tenantClaim = "tenant_id", mfaAcrValues = [] } = {}) {
   if (verification?.signatureVerified !== true || verification?.issuerVerified !== true || verification?.audienceVerified !== true) {
     throw new TypeError("OIDC signature verification must be completed by a vetted provider SDK");
   }
@@ -87,12 +91,13 @@ export function mapVerifiedIdentityClaims({ claims, verification, expectedIssuer
   const suppliedRoles = Array.isArray(claims[roleClaim]) ? claims[roleClaim] : [];
   const roles = [...new Set(suppliedRoles.filter((role) => ALLOWED_ROLES.has(role)))];
   const methods = Array.isArray(claims.amr) ? claims.amr : [];
+  const mfaVerified = methods.includes("mfa") || (Array.isArray(mfaAcrValues) && mfaAcrValues.includes(claims.acr));
   return Object.freeze({
     id: claims.sub,
     issuer: claims.iss,
     tenantId,
     roles: Object.freeze(roles),
-    mfaVerified: methods.includes("mfa")
+    mfaVerified
   });
 }
 

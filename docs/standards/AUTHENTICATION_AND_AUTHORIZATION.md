@@ -48,7 +48,7 @@ The intended flow is OpenID Connect Authorization Code with PKCE (`S256`). The i
 - Exchange the authorization code server-side using the code verifier.
 - Verify the ID-token signature, issuer, audience, expiry, and relevant claims with a maintained OIDC/JWT SDK.
 - Validate tenant and role claims against an explicit, reviewed claim-mapping configuration.
-- Derive MFA assurance only from verified provider claims (`amr`/`acr` policy), never from browser input.
+- Derive MFA assurance only from verified provider claims (`amr` and a provider-specific allowlist of `acr` values), never from browser input.
 - Keep client secrets in server-side secret management referenced by environment variable name; never store raw values in repository files or static assets.
 - Avoid persistent tokens in `localStorage` or `sessionStorage`.
 
@@ -56,7 +56,7 @@ No provider has been selected. The OIDC builder does not perform discovery, code
 
 ## 5. Session lifecycle
 
-The browser should receive only an opaque, rotated session cookie with `HttpOnly`, `Secure` in non-development environments, `SameSite=Lax`, narrow path, and bounded lifetime. The server-side session record must bind subject, tenant scope, roles, MFA assurance, issue/expiry timestamps, and revocation state. Logout, account disablement, role changes, provider back-channel logout, and security incidents must revoke sessions. The current package defines policy and cookie options only; durable session storage and revocation are not implemented yet and must be delivered with the PostgreSQL operational store.
+The browser should receive only an opaque, rotated session cookie with `HttpOnly`, `Secure` in non-development environments, `SameSite=Lax`, narrow path, and bounded lifetime. The server-side `SessionStore` adapter must bind subject, tenant scope, roles, MFA assurance, issue/expiry timestamps, and revocation state. The `OidcIdentityProviderAdapter` contract defines authorization URL creation, server-side code exchange, and optional logout-token verification. Logout, account disablement, role changes, provider back-channel logout, and security incidents must revoke sessions. The current package defines these interfaces and cookie options only; durable session storage and revocation are not implemented yet and must be delivered with the PostgreSQL operational store.
 
 ## 6. Threat model and mitigations
 

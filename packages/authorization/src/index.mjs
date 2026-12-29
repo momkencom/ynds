@@ -61,13 +61,16 @@ export function authorize({ principal, action, resource = {}, now = Date.now() }
 }
 
 export function canAssignRole({ actor, targetRole, targetTenantId, now = Date.now() } = {}) {
-  if (!actor || !isSessionActive(actor.session, now)) return { allowed: false, reason: "session_inactive" };
+  if (!actor || typeof actor.id !== "string" || !Array.isArray(actor.roles) || !isSessionActive(actor.session, now)) {
+    return { allowed: false, reason: "session_inactive" };
+  }
+  if (typeof targetTenantId !== "string" || !targetTenantId) return { allowed: false, reason: "tenant_scope_missing" };
   if (actor.session.mfaVerified !== true) return { allowed: false, reason: "mfa_required" };
   if (!KNOWN_ROLES.includes(targetRole)) return { allowed: false, reason: "role_not_assignable" };
   if (targetRole === "institution-admin" || targetRole === "ynds-technical-steward") {
     return { allowed: false, reason: "privileged_role_assignment_denied" };
   }
-  const roles = new Set(actor.roles ?? []);
+  const roles = new Set(actor.roles);
   const institutionScoped = roles.has("institution-admin") && actor.tenantId === targetTenantId &&
     ["technical-reviewer", "contributor", "auditor"].includes(targetRole);
   const coreScoped = roles.has("ynds-technical-steward") && targetTenantId === "shared-core" &&

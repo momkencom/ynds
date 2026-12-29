@@ -20,6 +20,24 @@ export interface AuthorizationPrincipal {
   session: AuthorizationSession;
 }
 
+export interface SessionRecord {
+  id: string;
+  subjectId: string;
+  tenantId: string;
+  roles: YNDSRole[];
+  issuedAt: number;
+  expiresAt: number;
+  revokedAt?: number | null;
+  mfaVerified: boolean;
+}
+
+export interface SessionStore {
+  create(record: SessionRecord): Promise<void>;
+  getById(sessionId: string): Promise<SessionRecord | null>;
+  revoke(sessionId: string, revokedAt: number): Promise<boolean>;
+  revokeAllForSubject(subjectId: string, revokedAt: number): Promise<number>;
+}
+
 export interface AuthorizationDecision {
   allowed: boolean;
   reason: string;

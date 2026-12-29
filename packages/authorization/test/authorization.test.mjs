@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { authorize, canAssignRole, isSessionActive } from "../src/index.mjs";
 import { buildAuthorizationUrl, createOidcTransaction, getSessionCookieOptions, mapVerifiedIdentityClaims, validateOidcConfig } from "../src/oidc.mjs";
 
@@ -59,6 +60,7 @@ test("institution administrators can assign only non-privileged roles in their o
   assert.equal(canAssignRole({ actor: admin, targetRole: "institution-admin", targetTenantId: "DEMO-A", now: 1_000_000 }).allowed, false);
   assert.equal(canAssignRole({ actor: admin, targetRole: "auditor", targetTenantId: "DEMO-B", now: 1_000_000 }).allowed, false);
   assert.equal(canAssignRole({ actor: admin, targetRole: "national-approver", targetTenantId: "DEMO-A", now: 1_000_000 }).allowed, false);
+  assert.equal(canAssignRole({ actor: admin, targetRole: "auditor", targetTenantId: "", now: 1_000_000 }).reason, "tenant_scope_missing");
 });
 
 test("OIDC configuration requires HTTPS and rejects inline client secrets", () => {
@@ -82,6 +84,7 @@ test("OIDC transaction uses independent state, nonce, and PKCE S256 values", () 
   assert.equal(url.searchParams.get("code_challenge"), transaction.codeChallenge);
   assert.equal(url.searchParams.get("state"), transaction.state);
   assert.equal(url.searchParams.get("nonce"), transaction.nonce);
+  assert.throws(() => buildAuthorizationUrl(oidcConfig(), { ...transaction, state: "short" }), /high entropy/u);
 });
 
 test("verified identity mapping checks issuer, audience, expiry, tenant and trusted MFA claims", () => {
@@ -92,6 +95,8 @@ test("verified identity mapping checks issuer, audience, expiry, tenant and trus
   assert.equal(mapped.tenantId, "DEMO-A");
   assert.deepEqual(mapped.roles, ["institution-admin"]);
   assert.equal(mapped.mfaVerified, true);
+  const acrMapped = mapVerifiedIdentityClaims({ claims: { ...claims, amr: ["pwd"], acr: "urn:example:mfa" }, verification, expectedIssuer: claims.iss, expectedAudience: "ynds-governance", now: 1_000, mfaAcrValues: ["urn:example:mfa"] });
+  assert.equal(acrMapped.mfaVerified, true);
   assert.throws(() => mapVerifiedIdentityClaims({ claims, verification: { signatureVerified: false, issuerVerified: true, audienceVerified: true }, expectedIssuer: claims.iss, expectedAudience: "ynds-governance", now: 1_000 }), /signature verification/u);
   assert.throws(() => mapVerifiedIdentityClaims({ claims: { ...claims, exp: 999 }, verification, expectedIssuer: claims.iss, expectedAudience: "ynds-governance", now: 1_000 }), /expired/u);
 });
@@ -103,4 +108,14 @@ test("session cookies are HTTP-only, SameSite Lax, and Secure outside developmen
   assert.equal(production.sameSite, "Lax");
   assert.equal(production.maxAge, 1800);
   assert.equal(getSessionCookieOptions({ environment: "development", maxAgeSeconds: 1800 }).secure, false);
+});
+
+test("package declares provider and durable session-store adapter interfaces", async () => {
+  const sessionTypes = await readFile(new URL("../src/index.d.ts", import.meta.url), "utf8");
+  const providerTypes = await readFile(new URL("../src/oidc.d.ts", import.meta.url), "utf8");
+  assert.match(sessionTypes, /export interface SessionStore/u);
+  assert.match(sessionTypes, /revokeAllForSubject/u);
+  assert.match(providerTypes, /export interface OidcIdentityProviderAdapter/u);
+  assert.match(providerTypes, /exchangeAuthorizationCode/u);
+  assert.match(providerTypes, /verifyLogoutToken/u);
 });

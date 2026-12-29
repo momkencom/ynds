@@ -11,6 +11,7 @@ Framework-neutral authorization and OIDC integration contracts for YNDS governan
 - Separation of duties for contribution review.
 - Restricted institution-scoped role assignment.
 - OIDC client configuration validation, Authorization Code + PKCE S256 URL construction, random state/nonce generation, verified-claim mapping, and secure cookie policy.
+- TypeScript contracts for provider adapters and durable session stores.
 
 ## Security boundary
 
