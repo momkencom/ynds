@@ -19,7 +19,7 @@ TypeScript, React, Next.js, Tailwind CSS v4, shadcn/ui v4 as an implementation r
 
 ## Current status
 - **YNDS v1.0:** roadmap complete; foundations, RTL/localization, core components, government UX patterns, institutional theming, developer platform, governance contracts, and proposed pilot acceptance framework delivered.
-- **YNDS v1.1:** approved and in progress; Phases 0 and 1 complete, Phase 2 authorization foundation in progress.
+- **YNDS v1.1:** approved and in progress; Phases 0–2 complete, Phase 3 (PostgreSQL audit and durable sessions) in progress.
 - **Governance preview:** [public static prototype](https://momkencom.github.io/ynds/governance/) with synthetic fixtures only. It is not an authenticated operational service.
 
 ## v1.1 hosting model
