@@ -12,6 +12,6 @@ This directory contains the shared semantic theme registry, its CSS adapter, and
 
 ## API
 
-Import `validateInstitutionTheme` and `createInstitutionThemeCss` from `src/institution-theme.mjs`. The API is dependency-free and requires Node.js 22 or later.
+Import `validateInstitutionTheme`, `createInstitutionThemeCss`, `calculateContrastRatio`, `getThemeAccessibilityIssues`, and `ACCESSIBILITY_CONTRAST_THRESHOLDS` from `src/institution-theme.mjs`. The API is dependency-free and requires Node.js 22 or later.
 
 The institution ID is used in the CSS scope and extension namespace. Only registered semantic roles may be set as theme inputs; institution-specific extension values are emitted under a distinct `--ynds-institution-{id}-*` namespace.

@@ -20,6 +20,10 @@ const extensionNamePattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
 const versionPattern = /^\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$/iu;
 const extensionTypes = new Set(["color", "dimension", "font-family", "number"]);
 const allowedConfigKeys = new Set(["id", "name", "version", "theme", "extensions"]);
+export const ACCESSIBILITY_CONTRAST_THRESHOLDS = Object.freeze({
+  normalText: 4.5,
+  nonTextUi: 3,
+});
 
 function isPlainObject(value) {
   if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
@@ -30,7 +34,7 @@ function isPlainObject(value) {
 function validateValue(type, value) {
   if (type === "color") {
     return typeof value === "string"
-      && /^#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/iu.test(value);
+      && /^#(?:[\da-f]{3}|[\da-f]{6})$/iu.test(value);
   }
 
   if (type === "font-family") {
@@ -51,6 +55,90 @@ function validateValue(type, value) {
   }
 
   return false;
+}
+
+
+function parseOpaqueHexColor(value) {
+  const hex = value.slice(1);
+  const normalized = hex.length === 3
+    ? [...hex].map((character) => character + character).join("")
+    : hex;
+  return [0, 2, 4].map((offset) => Number.parseInt(normalized.slice(offset, offset + 2), 16));
+}
+
+function relativeLuminance([red, green, blue]) {
+  const linearize = (channel) => {
+    const normalized = channel / 255;
+    return normalized <= 0.04045
+      ? normalized / 12.92
+      : ((normalized + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * linearize(red) + 0.7152 * linearize(green) + 0.0722 * linearize(blue);
+}
+
+export function calculateContrastRatio(foreground, background) {
+  if (!validateValue("color", foreground) || !validateValue("color", background)) {
+    throw new TypeError("Contrast calculation requires opaque hexadecimal colors.");
+  }
+  const foregroundLuminance = relativeLuminance(parseOpaqueHexColor(foreground));
+  const backgroundLuminance = relativeLuminance(parseOpaqueHexColor(background));
+  const lighter = Math.max(foregroundLuminance, backgroundLuminance);
+  const darker = Math.min(foregroundLuminance, backgroundLuminance);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+export function getThemeAccessibilityIssues(theme) {
+  if (!isPlainObject(theme)) return [];
+  const colorSlots = THEME_CONTRACT.slots.filter((slot) => slot.type === "color");
+  if (!colorSlots.every((slot) => validateValue("color", theme[slot.name]))) return [];
+
+  const issues = [];
+  const surfaces = ["color.surface.canvas", "color.surface.raised", "color.surface.subtle"];
+  const textForegrounds = [
+    "color.text.primary",
+    "color.text.secondary",
+    "color.text.link",
+    "color.feedback.success",
+    "color.feedback.warning",
+    "color.feedback.danger",
+    "color.feedback.info",
+  ];
+  const uiForegrounds = [
+    "color.border.default",
+    "color.border.strong",
+    "color.focus.ring",
+    "color.action.primary",
+    "color.action.primary-hover",
+  ];
+  const actionForegrounds = ["color.action.primary-foreground", "color.text.inverse"];
+  const actionBackgrounds = ["color.action.primary", "color.action.primary-hover"];
+
+  const check = (foregroundName, backgroundName, minimum) => {
+    const ratio = calculateContrastRatio(theme[foregroundName], theme[backgroundName]);
+    if (ratio < minimum) {
+      issues.push(
+        `accessibility: ${foregroundName} on ${backgroundName} is ${ratio.toFixed(2)}:1; minimum is ${minimum}:1`,
+      );
+    }
+  };
+
+  for (const foreground of textForegrounds) {
+    for (const background of surfaces) {
+      check(foreground, background, ACCESSIBILITY_CONTRAST_THRESHOLDS.normalText);
+    }
+  }
+  for (const foreground of uiForegrounds) {
+    for (const background of surfaces) {
+      check(foreground, background, ACCESSIBILITY_CONTRAST_THRESHOLDS.nonTextUi);
+    }
+  }
+  for (const foreground of actionForegrounds) {
+    for (const background of actionBackgrounds) {
+      check(foreground, background, ACCESSIBILITY_CONTRAST_THRESHOLDS.normalText);
+    }
+  }
+
+  return issues;
 }
 
 /**
@@ -98,6 +186,11 @@ export function validateInstitutionTheme(config) {
       if (!validateValue(slot.type, config.theme[slot.name])) {
         errors.push(`theme.${slot.name}: invalid ${slot.type} value`);
       }
+    }
+
+    const colorSlots = THEME_CONTRACT.slots.filter((slot) => slot.type === "color");
+    if (colorSlots.every((slot) => validateValue("color", config.theme[slot.name]))) {
+      errors.push(...getThemeAccessibilityIssues(config.theme));
     }
   }
 
