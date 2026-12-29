@@ -44,7 +44,7 @@ test("root scripts expose the complete Changesets lifecycle", async () => {
   const manifest = await readJson("package.json");
 
   assert.match(manifest.devDependencies["@changesets/cli"], /^\^?3\./);
-  assert.equal(manifest.scripts["release:status"], "changeset status");
+  assert.equal(manifest.scripts["release:status"], "changeset status --since main");
   assert.equal(manifest.scripts["release:version"], "changeset version");
   assert.equal(manifest.scripts["release:pre:enter"], "changeset pre enter");
   assert.equal(manifest.scripts["release:pre:exit"], "changeset pre exit");
