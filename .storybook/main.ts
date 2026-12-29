@@ -29,8 +29,8 @@ const config: StorybookConfig = {
         ...viteConfig.resolve,
         alias: [
           ...existingAliases,
-          { find: "react", replacement: resolve(storybookDirectory, "node_modules/react") },
           { find: "react-dom", replacement: resolve(storybookDirectory, "node_modules/react-dom") },
+          { find: "react", replacement: resolve(storybookDirectory, "node_modules/react") },
         ],
       },
     };
