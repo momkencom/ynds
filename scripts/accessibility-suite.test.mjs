@@ -30,7 +30,7 @@ test("accessibility regression story covers both LTR and RTL tabs and form seman
   assert.match(story, /invalid/);
 });
 
-test("Storybook browser hooks verify direction-aware keyboard and semantic behavior", async () => {
+test("Storybook browser hooks verify direction-aware keyboard, semantics, and responsive widths", async () => {
   const runner = await read(".storybook/test-runner.ts");
 
   assert.match(runner, /getStoryContext/);
@@ -39,6 +39,9 @@ test("Storybook browser hooks verify direction-aware keyboard and semantic behav
   assert.match(runner, /ArrowLeft/);
   assert.match(runner, /aria-selected/);
   assert.match(runner, /aria-describedby/);
+  assert.match(runner, /360/);
+  assert.match(runner, /768/);
+  assert.match(runner, /1440/);
 });
 
 test("accessibility guidance documents automated coverage and manual review limits", async () => {
@@ -49,4 +52,5 @@ test("accessibility guidance documents automated coverage and manual review limi
   assert.match(docs, /RTL/i);
   assert.match(docs, /manual/i);
   assert.match(docs, /does not establish full WCAG 2\.2 AA conformance/i);
+  assert.match(docs, /governmental endorsement/i);
 });

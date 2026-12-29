@@ -58,6 +58,16 @@ const config: TestRunnerConfig = {
     ) {
       throw new Error("The invalid input must expose its invalid state and programmatic error description.");
     }
+
+    for (const width of [360, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const horizontalOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      if (horizontalOverflow) {
+        throw new Error(`The accessibility fixture must not overflow horizontally at ${width}px.`);
+      }
+    }
   },
 };
 
