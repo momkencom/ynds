@@ -55,9 +55,9 @@ This issue defines the slot namespace and adapter. Automated institution-extensi
 
 ## Provisional fallback values
 
-`theme.css` includes neutral fallback values so components remain usable before an institution provides theme inputs. These are implementation defaults only. They are not a national palette, do not represent approved identity colors, and must not be described as official.
+`theme.css` includes generic fallback values so components remain usable before an institution provides theme inputs. These are implementation defaults only. They are not a national palette, do not represent approved identity colors, and must not be described as official.
 
-A future national identity authority may approve values through a separate documented governance process. Until then, use neutral defaults and keep institution-owned values scoped to their own theme boundary.
+A future national identity authority may approve values through a separate documented governance process. Until then, use generic implementation fallbacks and keep institution-owned values scoped to their own theme boundary.
 
 ## Accessibility and localization
 
