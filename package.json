@@ -13,7 +13,7 @@
     "check:tokens": "node scripts/token-pipeline.mjs --check",
     "test": "node --test",
     "build:docs": "node scripts/build-docs.mjs",
-    "release:status": "changeset status --since main",
+    "release:status": "changeset status --since origin/main",
     "release:version": "changeset version",
     "release:pre:enter": "changeset pre enter",
     "release:pre:exit": "changeset pre exit",

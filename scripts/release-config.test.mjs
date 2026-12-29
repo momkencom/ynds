@@ -44,7 +44,7 @@ test("root scripts expose the complete Changesets lifecycle", async () => {
   const manifest = await readJson("package.json");
 
   assert.match(manifest.devDependencies["@changesets/cli"], /^\^?3\./);
-  assert.equal(manifest.scripts["release:status"], "changeset status --since main");
+  assert.equal(manifest.scripts["release:status"], "changeset status --since origin/main");
   assert.equal(manifest.scripts["release:version"], "changeset version");
   assert.equal(manifest.scripts["release:pre:enter"], "changeset pre enter");
   assert.equal(manifest.scripts["release:pre:exit"], "changeset pre exit");
@@ -76,11 +76,13 @@ test("publishing requires an explicit manual confirmation and protected environm
   assert.match(workflow, /release:publish/);
 });
 
-test("CI validates changesets against main with full git history", async () => {
+test("CI validates changesets against the remote main ref with full git history", async () => {
   const workflow = await read(".github/workflows/ci.yml");
+  const manifest = await readJson("package.json");
 
   assert.match(workflow, /fetch-depth:\s*0/);
   assert.match(workflow, /pnpm release:status/);
+  assert.equal(manifest.scripts["release:status"], "changeset status --since origin/main");
 });
 
 test("release guard blocks a workspace containing only private packages", async () => {
