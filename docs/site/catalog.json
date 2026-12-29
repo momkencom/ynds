@@ -1,0 +1,292 @@
+{
+  "site": {
+    "title": {
+      "ar": "النظام الوطني للتصميم الرقمي",
+      "en": "Yemen National Design System"
+    },
+    "description": {
+      "ar": "مرجع تقني مشترك لبناء خدمات رقمية حكومية عربية أولاً، مع دعم RTL وLTR.",
+      "en": "A shared technical reference for Arabic-first public digital services with RTL and LTR support."
+    }
+  },
+  "categories": {
+    "foundations": {
+      "ar": "الأسس",
+      "en": "Foundations"
+    },
+    "standards": {
+      "ar": "المعايير",
+      "en": "Standards"
+    },
+    "components": {
+      "ar": "المكوّنات والأنماط",
+      "en": "Components & patterns"
+    },
+    "governance": {
+      "ar": "الحوكمة والمساهمة",
+      "en": "Governance & contribution"
+    }
+  },
+  "documents": [
+    {
+      "slug": "project-charter",
+      "sourcePath": "docs/PROJECT_CHARTER.md",
+      "category": "foundations",
+      "title": {
+        "ar": "ميثاق المشروع",
+        "en": "Project charter"
+      },
+      "summary": {
+        "ar": "الرؤية والنطاق والمبادئ والجهات المعنية ومعايير نجاح YNDS.",
+        "en": "Vision, scope, principles, stakeholders, and success criteria for YNDS."
+      }
+    },
+    {
+      "slug": "architecture",
+      "sourcePath": "docs/ARCHITECTURE.md",
+      "category": "foundations",
+      "title": {
+        "ar": "البنية المعمارية",
+        "en": "Architecture"
+      },
+      "summary": {
+        "ar": "نموذج النواة المشتركة وحدود التخصيص المؤسسي ومبادئ الحزم والتقنيات.",
+        "en": "Shared core model, institutional extension boundaries, package principles, and technology direction."
+      }
+    },
+    {
+      "slug": "roadmap",
+      "sourcePath": "docs/ROADMAP.md",
+      "category": "foundations",
+      "title": {
+        "ar": "خارطة الطريق",
+        "en": "Roadmap"
+      },
+      "summary": {
+        "ar": "مراحل التنفيذ وبوابات القبول وقواعد التسليم المتتابع.",
+        "en": "Sequential delivery phases, acceptance gates, and execution rules."
+      }
+    },
+    {
+      "slug": "engineering-standards",
+      "sourcePath": "docs/ENGINEERING_STANDARDS.md",
+      "category": "foundations",
+      "title": {
+        "ar": "المعايير الهندسية",
+        "en": "Engineering standards"
+      },
+      "summary": {
+        "ar": "قواعد المستودع وجودة الشيفرة والاختبارات والتوثيق.",
+        "en": "Repository conventions, code quality, testing, and documentation standards."
+      }
+    },
+    {
+      "slug": "dtcg-token-pipeline",
+      "sourcePath": "docs/standards/DTCG_TOKEN_PIPELINE.md",
+      "category": "standards",
+      "title": {
+        "ar": "مصدر الرموز وخط البناء",
+        "en": "DTCG token pipeline"
+      },
+      "summary": {
+        "ar": "مصدر الرموز الموحد وتوليد ملفات CSS وTypeScript والتحقق من قابلية إعادة الإنتاج.",
+        "en": "Canonical token source, CSS and TypeScript generation, and reproducibility checks."
+      }
+    },
+    {
+      "slug": "institution-theme-api",
+      "sourcePath": "docs/standards/INSTITUTION_THEME_API.md",
+      "category": "standards",
+      "title": {
+        "ar": "واجهة السمات المؤسسية",
+        "en": "Institution theme API"
+      },
+      "summary": {
+        "ar": "التحقق من إعدادات السمات وتوليد CSS معزول ومساحات إضافات مؤسسية.",
+        "en": "Validate theme configurations and generate isolated CSS with institution-owned extension slots."
+      }
+    },
+    {
+      "slug": "localization-utilities",
+      "sourcePath": "docs/standards/LOCALIZATION_UTILITIES.md",
+      "category": "standards",
+      "title": {
+        "ar": "أدوات التوطين",
+        "en": "Localization utilities"
+      },
+      "summary": {
+        "ar": "تنسيق الأرقام والعملات والتواريخ والقوائم مع مراعاة اللغة والمنطقة الزمنية.",
+        "en": "Locale-aware number, currency, date, and list formatting with explicit timezone handling."
+      }
+    },
+    {
+      "slug": "rtl-ltr-foundations",
+      "sourcePath": "docs/standards/RTL_LTR_FOUNDATIONS.md",
+      "category": "standards",
+      "title": {
+        "ar": "أسس الاتجاه RTL وLTR",
+        "en": "RTL and LTR foundations"
+      },
+      "summary": {
+        "ar": "قواعد الاتجاه والتخطيط المنطقي وعزل النصوص المختلطة بين العربية واللاتينية.",
+        "en": "Directionality, logical layout, and bidirectional isolation for Arabic and Latin content."
+      }
+    },
+    {
+      "slug": "semantic-color-tokens",
+      "sourcePath": "docs/standards/SEMANTIC_COLOR_TOKENS.md",
+      "category": "standards",
+      "title": {
+        "ar": "الرموز الدلالية للألوان",
+        "en": "Semantic color tokens"
+      },
+      "summary": {
+        "ar": "أدوار الألوان الدلالية دون اعتماد لوحة هوية وطنية غير موثقة.",
+        "en": "Semantic color roles without asserting an unverified national identity palette."
+      }
+    },
+    {
+      "slug": "spacing-sizing-responsive",
+      "sourcePath": "docs/standards/SPACING_SIZING_RESPONSIVE.md",
+      "category": "standards",
+      "title": {
+        "ar": "المسافات والأحجام والاستجابة",
+        "en": "Spacing, sizing, and responsive foundations"
+      },
+      "summary": {
+        "ar": "مقياس المسافات والأحجام ونقاط التحول المرشحة للتصميم متعدد الشاشات.",
+        "en": "Candidate spacing, sizing, and breakpoint foundations for multi-screen layouts."
+      }
+    },
+    {
+      "slug": "theme-contract",
+      "sourcePath": "docs/standards/THEME_CONTRACT.md",
+      "category": "standards",
+      "title": {
+        "ar": "عقد السمات",
+        "en": "Theme contract"
+      },
+      "summary": {
+        "ar": "خانات السمات الدلالية وحدود الفصل بين مدخلات السمات ونواة YNDS المحمية.",
+        "en": "Semantic theme slots and boundaries between theme inputs and protected YNDS core outputs."
+      }
+    },
+    {
+      "slug": "typography-tokens",
+      "sourcePath": "docs/standards/TYPOGRAPHY_TOKENS.md",
+      "category": "standards",
+      "title": {
+        "ar": "رموز الطباعة",
+        "en": "Typography tokens"
+      },
+      "summary": {
+        "ar": "نموذج الخطوط العربية واللاتينية ومقاييس النص دون فرض خطوط غير معتمدة.",
+        "en": "Arabic and Latin font-family roles and type scales without selecting unapproved font assets."
+      }
+    },
+    {
+      "slug": "government-service-discovery",
+      "sourcePath": "docs/patterns/GOVERNMENT_SERVICE_DISCOVERY.md",
+      "category": "components",
+      "title": {
+        "ar": "اكتشاف الخدمات الحكومية",
+        "en": "Government service discovery"
+      },
+      "summary": {
+        "ar": "نمط دليل الخدمات القابل للبحث والتصفية وصفحات تفاصيل الخدمات.",
+        "en": "Searchable service catalogues, category filters, and service detail pages."
+      }
+    },
+    {
+      "slug": "application-tracking",
+      "sourcePath": "docs/patterns/APPLICATION_TRACKING.md",
+      "category": "components",
+      "title": {
+        "ar": "تتبّع الطلبات",
+        "en": "Application tracking"
+      },
+      "summary": {
+        "ar": "عرض رقم المرجع والحالة الحالية والتسلسل الزمني لمراحل معالجة الطلب.",
+        "en": "Present reference numbers, current status, and ordered application progress timelines."
+      }
+    },
+    {
+      "slug": "document-approval-workflow",
+      "sourcePath": "docs/patterns/DOCUMENT_APPROVAL_WORKFLOW.md",
+      "category": "components",
+      "title": {
+        "ar": "مراجعة المستندات ومسار الاعتماد",
+        "en": "Document review and approval workflow"
+      },
+      "summary": {
+        "ar": "حالات المستندات ومراحل الموافقة وسجل الإجراءات المؤسسي.",
+        "en": "Document review states, approval stages, and institution-owned activity history."
+      }
+    },
+    {
+      "slug": "governance",
+      "sourcePath": "GOVERNANCE.md",
+      "category": "governance",
+      "title": {
+        "ar": "الحوكمة",
+        "en": "Governance"
+      },
+      "summary": {
+        "ar": "دور Momken كجهة إشراف تقني وحدود الصلاحيات والاعتماد الوطني.",
+        "en": "Momken's technical steward role, authority boundaries, and national approval requirements."
+      }
+    },
+    {
+      "slug": "contributing",
+      "sourcePath": "CONTRIBUTING.md",
+      "category": "governance",
+      "title": {
+        "ar": "دليل المساهمة",
+        "en": "Contributing guide"
+      },
+      "summary": {
+        "ar": "كيفية اقتراح التغييرات وفتح المشكلات وطلبات الدمج ومراجعة المساهمات.",
+        "en": "How to propose changes, open issues and pull requests, and review contributions."
+      }
+    },
+    {
+      "slug": "security",
+      "sourcePath": "SECURITY.md",
+      "category": "governance",
+      "title": {
+        "ar": "سياسة الأمان",
+        "en": "Security policy"
+      },
+      "summary": {
+        "ar": "قنوات الإبلاغ عن الثغرات وإرشادات التعامل المسؤول معها.",
+        "en": "Vulnerability reporting channels and responsible disclosure guidance."
+      }
+    },
+    {
+      "slug": "code-of-conduct",
+      "sourcePath": "CODE_OF_CONDUCT.md",
+      "category": "governance",
+      "title": {
+        "ar": "مدونة السلوك",
+        "en": "Code of conduct"
+      },
+      "summary": {
+        "ar": "توقعات السلوك المهني واحترام المشاركين في المشروع.",
+        "en": "Professional conduct expectations and respectful participation."
+      }
+    },
+    {
+      "slug": "repository-overview",
+      "sourcePath": "README.md",
+      "category": "foundations",
+      "title": {
+        "ar": "نظرة عامة على المستودع",
+        "en": "Repository overview"
+      },
+      "summary": {
+        "ar": "تعريف مختصر بالمشروع ومبادئه ووثائقه الأساسية وحالة الاعتماد.",
+        "en": "Project overview, principles, key documents, and governance status."
+      }
+    }
+  ]
+}
