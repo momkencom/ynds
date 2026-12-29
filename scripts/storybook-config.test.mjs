@@ -39,7 +39,7 @@ test("Storybook preview exposes RTL/LTR, theme, responsive viewports, and axe ch
   assert.ok(preview.includes('width: "1440px"'));
   assert.ok(preview.includes('test: "error"'));
   assert.ok(themeCss.includes("ynds-storybook-dark"));
-  assert.ok(themeCss.includes("not"));
+  assert.ok(themeCss.includes("not approved national"));
   assert.ok(runner.includes('reducedMotion: "reduce"'));
 });
 
