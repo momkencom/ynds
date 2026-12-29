@@ -1,4 +1,5 @@
 name: Verify Storybook configuration
+# Storybook package resolution is validated from the isolated tooling workspace.
 
 on:
   push:
