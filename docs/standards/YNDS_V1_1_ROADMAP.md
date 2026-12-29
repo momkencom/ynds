@@ -21,9 +21,10 @@ Extend the completed YNDS v1.0 design-system and governance foundations into ope
 ### Phase 1 — Governance portal UI
 
 - Build a responsive Arabic-first administration workspace with English support and RTL/LTR behavior.
-- Provide project overview, contribution queue, technical review workflow, institution-scoped extension workspace, and audit-history read views.
+- Provide project overview, contribution/review workflow presentation, institution-scoped extension workspace, and audit-history read views.
 - Clearly distinguish technical recommendations, repository merge status, and external institutional decisions.
-- Acceptance: role-aware navigation and workflows are tested; no unauthenticated mutation routes; institution isolation tests pass; keyboard and responsive checks are recorded.
+- The public GitHub Pages preview is a static, unauthenticated presentation with synthetic fixtures only. It is not the operational portal; the authenticated frontend will be separately hosted after Phase 2 security gates.
+- Acceptance: role-aware navigation concepts and workflows are represented; no unauthenticated mutation routes; institution isolation is reflected in the UI model; keyboard and responsive checks are recorded.
 
 ### Phase 2 — Authentication and authorization
 
@@ -76,7 +77,7 @@ GitHub Pages is a static hosting target. It cannot be used as the runtime for au
 ## 4. Cross-cutting engineering requirements
 
 - Preserve the shared Core and institution-owned extension boundary.
-- Enforce tenant isolation in server-side data access, authorization, tests, and audit queries.
+- Enforce tenant scope in server-side data access, authorization, tests, and audit queries.
 - Use deny-by-default authorization and least privilege.
 - Keep all timestamps in UTC at rest and localize only at presentation time.
 - Use migrations with review, backup, and rollback plans for persistent data changes.

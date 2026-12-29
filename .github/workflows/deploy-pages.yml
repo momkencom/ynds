@@ -6,9 +6,11 @@ on:
       - main
     paths:
       - "apps/docs/**"
+      - "apps/governance/**"
       - "apps/theme-playground/**"
       - "docs/**"
       - "scripts/build-docs.mjs"
+      - "scripts/build-governance.mjs"
       - "scripts/copy-theme-playground.mjs"
       - "package.json"
       - ".github/workflows/deploy-pages.yml"
@@ -40,6 +42,8 @@ jobs:
           node-version: 22
       - name: Build bilingual documentation portal
         run: node scripts/build-docs.mjs
+      - name: Build governance portal preview
+        run: node scripts/build-governance.mjs
       - name: Build institutional theme playground
         run: node scripts/copy-theme-playground.mjs
       - name: Setup Node.js for Storybook
@@ -64,6 +68,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist/docs
+
   deploy:
     permissions:
       pages: write

@@ -20,13 +20,13 @@ TypeScript, React, Next.js, Tailwind CSS v4, shadcn/ui v4 as an implementation r
 ## Current status
 - **YNDS v1.0:** roadmap complete; foundations, RTL/localization, core components, government UX patterns, institutional theming, developer platform, governance contracts, and proposed pilot acceptance framework delivered.
 - **YNDS v1.1:** approved and in progress. Scope covers governance operations, authentication and RBAC, persistent audit infrastructure, institutional approval evidence integration, accessibility/localization completion, and a conditional institutional pilot.
-- **Current delivery gate:** v1.1 foundation and architecture definition. Operational services are not yet deployed. No institution is enrolled in a pilot.
+- **Current delivery gate:** Phase 1 — public governance portal UI prototype. The current GitHub Pages surface is a static demonstration with synthetic fixtures only; it is not an authenticated operational service.
 
 ## v1.1 hosting model
-Hybrid hosting: public documentation and static public surfaces remain on GitHub Pages. Authenticated administration, identity integration, operational APIs, and PostgreSQL-backed persistence require separately managed server hosting. GitHub Pages must never contain secrets, credentials, or authenticated backend logic.
+Hybrid hosting: public documentation and static public surfaces, including the non-operational governance preview, remain on GitHub Pages. Authenticated administration, identity integration, operational APIs, and PostgreSQL-backed persistence require separately managed server hosting. GitHub Pages must never contain secrets or authenticated backend logic.
 
 ## Repository layout
-- `apps`: documentation, Storybook, playground, and future governance tooling.
+- `apps`: documentation, Storybook, playground, and governance UI preview.
 - `packages`: tokens, themes, foundations, React components, RTL, localization, typography, and patterns.
 - `docs`: charter, architecture, roadmap, standards, and decision records.
 - `governance`: non-authoritative policy and audit event contracts.
