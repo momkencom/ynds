@@ -1,0 +1,32 @@
+export type YNDSRole =
+  | "ynds-technical-steward"
+  | "institution-admin"
+  | "technical-reviewer"
+  | "contributor"
+  | "auditor";
+
+export interface AuthorizationSession {
+  id: string;
+  expiresAt: number;
+  revoked: boolean;
+  mfaVerified: boolean;
+}
+
+export interface AuthorizationPrincipal {
+  id: string;
+  roles: YNDSRole[];
+  tenantId?: string;
+  allowedTenantIds?: string[];
+  session: AuthorizationSession;
+}
+
+export interface AuthorizationDecision {
+  allowed: boolean;
+  reason: string;
+}
+
+export declare const ROLE_PERMISSIONS: Readonly<Record<YNDSRole, readonly string[]>>;
+export declare const KNOWN_ROLES: readonly YNDSRole[];
+export declare function isSessionActive(session: AuthorizationSession | undefined, now?: number): boolean;
+export declare function authorize(input: { principal?: AuthorizationPrincipal | null; action: string; resource?: { tenantId?: string; createdBy?: string }; now?: number }): AuthorizationDecision;
+export declare function canAssignRole(input: { actor: AuthorizationPrincipal; targetRole: YNDSRole | string; targetTenantId: string; now?: number }): AuthorizationDecision;

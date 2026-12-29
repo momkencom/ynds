@@ -1,0 +1,110 @@
+import { createHash, randomBytes } from "node:crypto";
+
+const ALLOWED_ROLES = new Set([
+  "ynds-technical-steward", "institution-admin", "technical-reviewer", "contributor", "auditor"
+]);
+
+function parseEndpoint(value, label, environment) {
+  let url;
+  try { url = new URL(value); } catch { throw new TypeError(`${label} must be an absolute URL`); }
+  const localDevelopment = environment === "development" && url.protocol === "http:" &&
+    ["localhost", "127.0.0.1", "::1"].includes(url.hostname);
+  if (url.protocol !== "https:" && !localDevelopment) {
+    throw new TypeError(`${label} must use HTTPS outside localhost development`);
+  }
+  if (url.username || url.password || url.hash) throw new TypeError(`${label} must not contain credentials or fragments`);
+  return url;
+}
+
+export function validateOidcConfig(config, { environment = "production" } = {}) {
+  if (!config || typeof config !== "object") throw new TypeError("OIDC configuration is required");
+  if (Object.hasOwn(config, "clientSecret")) {
+    throw new TypeError("Do not provide a client secret directly; use a server-side secret reference");
+  }
+  const issuer = parseEndpoint(config.issuer, "issuer", environment);
+  const authorizationEndpoint = parseEndpoint(config.authorizationEndpoint, "authorizationEndpoint", environment);
+  const tokenEndpoint = parseEndpoint(config.tokenEndpoint, "tokenEndpoint", environment);
+  const jwksUri = parseEndpoint(config.jwksUri, "jwksUri", environment);
+  const redirectUri = parseEndpoint(config.redirectUri, "redirectUri", environment);
+  if (typeof config.clientId !== "string" || !config.clientId.trim()) throw new TypeError("clientId is required");
+  const clientAuthMethod = config.clientAuthMethod ?? "client_secret_basic";
+  if (!["client_secret_basic", "none"].includes(clientAuthMethod)) throw new TypeError("Unsupported OIDC client authentication method");
+  if (clientAuthMethod === "client_secret_basic" && !/^[A-Z][A-Z0-9_]{2,}$/u.test(config.clientSecretEnv ?? "")) {
+    throw new TypeError("clientSecretEnv must name a server-side environment secret reference");
+  }
+  const scopes = Array.isArray(config.scopes) ? [...new Set(config.scopes)] : [];
+  if (!scopes.includes("openid")) throw new TypeError("OIDC scopes must include openid");
+  return Object.freeze({
+    issuer: issuer.href.replace(/\/$/u, ""),
+    authorizationEndpoint: authorizationEndpoint.href,
+    tokenEndpoint: tokenEndpoint.href,
+    jwksUri: jwksUri.href,
+    clientId: config.clientId.trim(),
+    clientAuthMethod,
+    ...(clientAuthMethod === "client_secret_basic" ? { clientSecretEnv: config.clientSecretEnv } : {}),
+    redirectUri: redirectUri.href,
+    scopes: Object.freeze(scopes)
+  });
+}
+
+export function createOidcTransaction() {
+  const state = randomBytes(32).toString("base64url");
+  const nonce = randomBytes(32).toString("base64url");
+  const codeVerifier = randomBytes(32).toString("base64url");
+  const codeChallenge = createHash("sha256").update(codeVerifier).digest("base64url");
+  return Object.freeze({ state, nonce, codeVerifier, codeChallenge, codeChallengeMethod: "S256" });
+}
+
+export function buildAuthorizationUrl(config, transaction, { environment = "production" } = {}) {
+  const safeConfig = validateOidcConfig(config, { environment });
+  if (!transaction || !transaction.state || !transaction.nonce || !transaction.codeChallenge) {
+    throw new TypeError("A complete OIDC transaction is required");
+  }
+  const url = new URL(safeConfig.authorizationEndpoint);
+  url.searchParams.set("response_type", "code");
+  url.searchParams.set("client_id", safeConfig.clientId);
+  url.searchParams.set("redirect_uri", safeConfig.redirectUri);
+  url.searchParams.set("scope", safeConfig.scopes.join(" "));
+  url.searchParams.set("state", transaction.state);
+  url.searchParams.set("nonce", transaction.nonce);
+  url.searchParams.set("code_challenge", transaction.codeChallenge);
+  url.searchParams.set("code_challenge_method", "S256");
+  return url.href;
+}
+
+export function mapVerifiedIdentityClaims({ claims, verification, expectedIssuer, expectedAudience, now = Math.floor(Date.now() / 1000), roleClaim = "roles", tenantClaim = "tenant_id" } = {}) {
+  if (verification?.signatureVerified !== true || verification?.issuerVerified !== true || verification?.audienceVerified !== true) {
+    throw new TypeError("OIDC signature verification must be completed by a vetted provider SDK");
+  }
+  if (!claims || claims.iss !== expectedIssuer) throw new TypeError("OIDC issuer mismatch");
+  const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+  if (!audiences.includes(expectedAudience)) throw new TypeError("OIDC audience mismatch");
+  if (!Number.isFinite(claims.exp) || claims.exp <= now) throw new TypeError("OIDC identity token is expired");
+  if (Number.isFinite(claims.nbf) && claims.nbf > now) throw new TypeError("OIDC identity token is not active yet");
+  if (typeof claims.sub !== "string" || !claims.sub) throw new TypeError("OIDC subject is required");
+  const tenantId = claims[tenantClaim];
+  if (typeof tenantId !== "string" || !tenantId) throw new TypeError("A trusted tenant claim is required");
+  const suppliedRoles = Array.isArray(claims[roleClaim]) ? claims[roleClaim] : [];
+  const roles = [...new Set(suppliedRoles.filter((role) => ALLOWED_ROLES.has(role)))];
+  const methods = Array.isArray(claims.amr) ? claims.amr : [];
+  return Object.freeze({
+    id: claims.sub,
+    issuer: claims.iss,
+    tenantId,
+    roles: Object.freeze(roles),
+    mfaVerified: methods.includes("mfa")
+  });
+}
+
+export function getSessionCookieOptions({ environment = "production", maxAgeSeconds = 1800 } = {}) {
+  if (!Number.isInteger(maxAgeSeconds) || maxAgeSeconds < 60 || maxAgeSeconds > 43_200) {
+    throw new RangeError("Session cookie max age must be between 60 and 43200 seconds");
+  }
+  return Object.freeze({
+    httpOnly: true,
+    secure: environment !== "development",
+    sameSite: "Lax",
+    path: "/",
+    maxAge: maxAgeSeconds
+  });
+}
