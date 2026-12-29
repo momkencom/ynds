@@ -70,7 +70,7 @@ The national/institutional semantic theme input contract is maintained separatel
 - Scoped adapter: `packages/tokens/src/theme.css`
 - Standard: `docs/standards/THEME_CONTRACT.md`
 
-The registry defines semantic input slots and protected core-property namespaces; it intentionally contains no national color or font values. The adapter provides neutral implementation fallbacks and maps registered theme inputs into existing component and typography variables. It is not processed by the DTCG token generator and does not change generated token names or values.
+The registry defines semantic input slots and protected core-property namespaces; it intentionally contains no national color or font values. The adapter provides generic implementation fallbacks and maps registered theme inputs into existing component and typography variables. It is not processed by the DTCG token generator and does not change generated token names or values.
 
 ## 7. Governance and future extensions
 
