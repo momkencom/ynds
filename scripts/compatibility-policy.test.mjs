@@ -14,67 +14,71 @@ async function readJson(path) {
 }
 
 test("breaking stable-package changes require a migration section with steps", () => {
-  const errors = validateChangeset(
-    `---
-"@ynds/components": major
----
-Remove the deprecated property from the component API.
-`,
-    { "@ynds/components": "1.0.0" },
-  );
+  const content = [
+    "---",
+    '"@ynds/components": major',
+    "---",
+    "Remove the deprecated property from the component API.",
+    "",
+  ].join("\n");
+  const errors = validateChangeset(content, { "@ynds/components": "1.0.0" });
 
   assert.equal(errors.length, 1);
   assert.match(errors[0], /migration/i);
 });
 
 test("pre-1.0 breaking minor changes require an explicit BREAKING marker and migration", () => {
-  const missingMigration = validateChangeset(
-    `---
-"@ynds/components": minor
----
-BREAKING: rename the public size property.
-`,
-    { "@ynds/components": "0.1.0" },
-  );
-  assert.equal(missingMigration.length, 1);
-  assert.match(missingMigration[0], /migration/i);
+  const missingMigration = [
+    "---",
+    '"@ynds/components": minor',
+    "---",
+    "BREAKING: rename the public size property.",
+    "",
+  ].join("\n");
+  const errorsWithoutMigration = validateChangeset(missingMigration, {
+    "@ynds/components": "0.1.0",
+  });
+  assert.equal(errorsWithoutMigration.length, 1);
+  assert.match(errorsWithoutMigration[0], /migration/i);
 
-  const withMigration = validateChangeset(
-    `---
-"@ynds/components": minor
----
-BREAKING: rename the public size property.
-
-## Migration
-- Replace `size="small"` with `density="compact"`.
-`,
-    { "@ynds/components": "0.1.0" },
+  const withMigration = [
+    "---",
+    '"@ynds/components": minor',
+    "---",
+    "BREAKING: rename the public size property.",
+    "",
+    "## Migration",
+    '- Replace size="small" with density="compact".',
+    "",
+  ].join("\n");
+  assert.deepEqual(
+    validateChangeset(withMigration, { "@ynds/components": "0.1.0" }),
+    [],
   );
-  assert.deepEqual(withMigration, []);
 });
 
 test("non-breaking patch changes do not require a migration guide", () => {
-  const errors = validateChangeset(
-    `---
-"@ynds/tokens": patch
----
-Correct the generated CSS declaration order.
-`,
-    { "@ynds/tokens": "0.1.0" },
-  );
+  const content = [
+    "---",
+    '"@ynds/tokens": patch',
+    "---",
+    "Correct the generated CSS declaration order.",
+    "",
+  ].join("\n");
+  const errors = validateChangeset(content, { "@ynds/tokens": "0.1.0" });
 
   assert.deepEqual(errors, []);
 });
 
 test("changesets must reference known versioned YNDS packages", () => {
-  const errors = validateChangeset(
-    `---
-"@ynds/unknown": patch
----
-A change for an unknown package.
-`,
-    { "@ynds/components": "0.1.0" },
-  );
+  const content = [
+    "---",
+    '"@ynds/unknown": patch',
+    "---",
+    "A change for an unknown package.",
+    "",
+  ].join("\n");
+  const errors = validateChangeset(content, { "@ynds/components": "0.1.0" });
 
   assert.equal(errors.length, 1);
   assert.match(errors[0], /unknown package/i);
@@ -82,8 +86,7 @@ A change for an unknown package.
 
 test("malformed changeset frontmatter is rejected", () => {
   const errors = validateChangeset(
-    `This file has no changeset frontmatter.
-`,
+    "This file has no changeset frontmatter.\n",
     { "@ynds/components": "0.1.0" },
   );
 
