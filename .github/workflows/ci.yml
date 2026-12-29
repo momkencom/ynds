@@ -82,7 +82,9 @@ jobs:
       - name: Install pinned Storybook dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Build Storybook
+      - name: Build Storybook for GitHub Pages base path
+        env:
+          STORYBOOK_BASE: "/ynds/storybook/"
         run: npm run build
 
       - name: Install Chromium for accessibility tests
