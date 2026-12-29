@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDocsSite, renderMarkdown } from "./build-docs.mjs";
 
@@ -36,6 +36,8 @@ test("docs portal build emits bilingual index, article pages and searchable meta
     const article = await readFile(join(result.outputDir, "articles", "rtl-ltr-foundations.html"), "utf8");
     assert.ok(index.includes('lang="ar"'));
     assert.ok(index.includes('id="language-toggle"'));
+    assert.ok(index.includes('data-i18n-aria-label="searchRegion"'));
+    assert.ok(index.includes('data-i18n-aria-label="categoryNav"'));
     assert.ok(search.documents.some((document) => document.title.ar && document.title.en));
     assert.ok(search.documents.some((document) => document.searchText.includes("bidirectional")));
     assert.ok(article.includes('class="prose" lang="en" dir="ltr"'));
