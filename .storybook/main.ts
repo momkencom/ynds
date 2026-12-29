@@ -25,6 +25,10 @@ const config: StorybookConfig = {
     return {
       ...viteConfig,
       root: storybookDirectory,
+      esbuild: {
+        ...viteConfig.esbuild,
+        jsx: "automatic",
+      },
       base: process.env.STORYBOOK_BASE ?? viteConfig.base ?? "/",
       resolve: {
         ...viteConfig.resolve,
