@@ -14,8 +14,8 @@ test("article locale switching updates body language, direction, and translation
   assert.match(app, /sourceNote\.hidden = language !== "ar" \|\| showArabic/u);
   assert.match(app, /localStorage\.setItem\("ynds-docs-language"/u);
   assert.match(template, /id="article-body-ar" class="prose" lang="ar" dir="rtl"/u);
-  assert.match(template, /id="article-body-en" class="prose" lang="en" dir="ltr"/u);
-  assert.match(template, /id="source-note"/u);
+  assert.match(template, /id="article-body-en" class="prose" lang="en" dir="ltr" hidden/u);
+  assert.match(template, /id="source-note"[^>]*hidden/u);
 });
 
 test("portal language controls expose explicit accessible names and preserve reduced motion", async () => {
