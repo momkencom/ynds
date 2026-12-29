@@ -76,6 +76,13 @@ test("publishing requires an explicit manual confirmation and protected environm
   assert.match(workflow, /release:publish/);
 });
 
+test("CI validates changesets against main with full git history", async () => {
+  const workflow = await read(".github/workflows/ci.yml");
+
+  assert.match(workflow, /fetch-depth:\s*0/);
+  assert.match(workflow, /pnpm release:status/);
+});
+
 test("release guard blocks a workspace containing only private packages", async () => {
   const directory = await mkdtemp(join(tmpdir(), "ynds-private-release-"));
   try {
