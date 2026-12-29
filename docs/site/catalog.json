@@ -313,6 +313,19 @@
         "ar": "أمثلة المكوّنات الحكومية والتحكم بالاتجاه والسمات وأحجام الشاشات وفحوص axe.",
         "en": "Government component examples with direction, theme, viewport controls, and axe checks."
       }
+    },
+    {
+      "slug": "governance-portal",
+      "sourcePath": "docs/standards/GOVERNANCE_PORTAL.md",
+      "category": "governance",
+      "title": {
+        "ar": "أساس بوابة الحوكمة والإدارة",
+        "en": "Governance portal foundation"
+      },
+      "summary": {
+        "ar": "نطاق بوابة الإدارة غير السلطوية والأدوار والصلاحيات وسجل التدقيق وحدود التكامل مع الاعتمادات الخارجية.",
+        "en": "Non-authoritative administration portal scope, role boundaries, audit event contract, and external approval integration limits."
+      }
     }
   ]
 }

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "technical-design-contract",
+  "authorityModel": "non-authoritative-technical-stewardship",
+  "defaultDecision": "deny",
+  "roles": [
+    {
+      "id": "public-viewer",
+      "scope": "global",
+      "capabilities": [
+        "portal:read"
+      ]
+    },
+    {
+      "id": "contributor",
+      "scope": "global",
+      "capabilities": [
+        "portal:read",
+        "contribution:propose",
+        "contribution:read-own"
+      ]
+    },
+    {
+      "id": "technical-reviewer",
+      "scope": "global",
+      "capabilities": [
+        "portal:read",
+        "contribution:read",
+        "contribution:comment",
+        "technical-review:recommend"
+      ]
+    },
+    {
+      "id": "steward-admin",
+      "scope": "global",
+      "capabilities": [
+        "portal:read",
+        "contribution:triage",
+        "repository:manage",
+        "documentation:publish",
+        "audit:read",
+        "audit:export"
+      ]
+    },
+    {
+      "id": "institution-maintainer",
+      "scope": "institution",
+      "capabilities": [
+        "portal:read",
+        "institution-extension:read",
+        "institution-extension:propose",
+        "institution-extension:manage-own"
+      ]
+    },
+    {
+      "id": "auditor",
+      "scope": "global",
+      "capabilities": [
+        "portal:read",
+        "audit:read",
+        "audit:export"
+      ]
+    }
+  ],
+  "reservedCapabilities": [
+    "standard:ratify",
+    "official-identity:authorize",
+    "government-policy:approve",
+    "institutional-application:approve",
+    "audit:delete",
+    "audit:update",
+    "core:override"
+  ],
+  "enforcementNotes": [
+    "Unknown roles and capabilities are denied.",
+    "Institution maintainers are restricted to the exact institution identifier bound to their authenticated identity.",
+    "Repository merge permissions remain enforced by GitHub branch protection and repository permissions.",
+    "This policy file is a design contract; it is not an authentication provider or a production authorization service."
+  ],
+  "approvalIntegration": {
+    "enabled": false,
+    "mode": "external-authority-evidence",
+    "authoritySource": "external-designated-body",
+    "issuer": "unassigned",
+    "acceptedDecisions": [
+      "approved",
+      "rejected",
+      "returned"
+    ],
+    "requiredEvidenceFields": [
+      "authorityId",
+      "decisionId",
+      "decision",
+      "issuedAt",
+      "expiresAt",
+      "evidenceReference",
+      "signature",
+      "verificationKeyId"
+    ],
+    "notes": [
+      "YNDS records or displays externally issued decision evidence; it does not make the governmental decision.",
+      "An integration must verify issuer authorization, signature, expiry, institution scope, and revocation status.",
+      "No provider, credentials, network endpoint, or live approval action is configured."
+    ]
+  },
+  "audit": {
+    "storage": "not-implemented",
+    "mutationModel": "append-only-contract",
+    "retentionPolicy": "undecided-pending-authorized-policy",
+    "piiPolicy": "governance-metadata-only",
+    "notes": [
+      "The event contract is defined, but no persistent audit store or tamper-evident storage is implemented.",
+      "Do not place citizen records, identity documents, secrets, access tokens, or unnecessary personal data in events.",
+      "Retention and deletion rules require a separately authorized legal and privacy policy."
+    ]
+  }
+}
