@@ -24,12 +24,12 @@ const config: StorybookConfig = {
       : Object.entries(viteConfig.resolve?.alias ?? {}).map(([find, replacement]) => ({ find, replacement }));
     return {
       ...viteConfig,
+      root: storybookDirectory,
       base: process.env.STORYBOOK_BASE ?? viteConfig.base ?? "/",
       resolve: {
         ...viteConfig.resolve,
         alias: [
           ...existingAliases,
-          { find: "storybook", replacement: resolve(storybookDirectory, "node_modules/storybook") },
           { find: "react-dom", replacement: resolve(storybookDirectory, "node_modules/react-dom") },
           { find: "react", replacement: resolve(storybookDirectory, "node_modules/react") },
         ],
