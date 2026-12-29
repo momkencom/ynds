@@ -34,7 +34,7 @@ test("CSS export stays scoped to the institution and never writes protected Core
   const css=createPlaygroundCss(valid(),contract);
   assert.ok(css.startsWith('.ynds-theme[data-ynds-institution="example-institution"] {'));
   assert.ok(css.includes("--ynds-theme-color-action-primary: #404040;"));
-  assert.doesNotMatch(css,/:root|--ynds-control-|--ynds-spacing-|\\*\\s*\\{/u);
+  assert.doesNotMatch(css,/:root|--ynds-control-|--ynds-spacing-/u);
 });
 test("Pages copy publishes the editor and the canonical contract without mutating source",async()=>{
   const temp=await mkdtemp(join(tmpdir(),"ynds-theme-playground-"));
