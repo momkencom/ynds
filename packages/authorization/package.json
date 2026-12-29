@@ -11,6 +11,10 @@
     "./oidc": {
       "types": "./src/oidc.d.ts",
       "import": "./src/oidc.mjs"
+    },
+    "./approval-evidence": {
+      "types": "./src/approval-evidence.d.ts",
+      "import": "./src/approval-evidence.mjs"
     }
   }
 }
