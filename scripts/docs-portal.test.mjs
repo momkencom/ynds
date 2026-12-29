@@ -41,7 +41,7 @@ test("docs portal builds Arabic and English bodies for every published article",
     const trackingPattern = await article("application-tracking"); const approvalPattern = await article("document-approval-workflow");
     const governance = await article("governance"); const contributing = await article("contributing");
     const security = await article("security"); const conduct = await article("code-of-conduct");
-    const readme = await article("readme"); const storybook = await article("storybook");
+    const readme = await article("repository-overview"); const storybook = await article("storybook-component-explorer");
     const governancePortal = await article("governance-portal"); const pilotPlan = await article("institutional-pilot-plan");
     assert.ok(index.includes('lang="ar"')); assert.ok(index.includes('id="language-toggle"')); assert.ok(index.includes('data-i18n-aria-label="searchRegion"')); assert.ok(index.includes('data-i18n-aria-label="categoryNav"'));
     assert.equal(search.documents.length, 24); assert.ok(search.documents.every((item) => item.title.ar && item.title.en && item.hasArabicBody === true));

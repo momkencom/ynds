@@ -19,8 +19,8 @@
   "contributing": { "ar": "docs/ar/CONTRIBUTING.md" },
   "security": { "ar": "docs/ar/SECURITY.md" },
   "code-of-conduct": { "ar": "docs/ar/CODE_OF_CONDUCT.md" },
-  "readme": { "ar": "docs/ar/README.md" },
-  "storybook": { "ar": "docs/ar/standards/STORYBOOK.md" },
+  "repository-overview": { "ar": "docs/ar/README.md" },
+  "storybook-component-explorer": { "ar": "docs/ar/standards/STORYBOOK.md" },
   "governance-portal": { "ar": "docs/ar/standards/GOVERNANCE_PORTAL.md" },
   "institutional-pilot-plan": { "ar": "docs/ar/standards/INSTITUTIONAL_PILOT_PLAN.md" }
 }
