@@ -54,7 +54,7 @@ test("PostgresSessionStore uses tenant-scoped transactions and parameterized que
   assert.match(calls[0].sql, /set_config\('app\.tenant_id'/u);
   assert.match(calls[1].sql, /INSERT INTO ynds\.governance_sessions/u);
   assert.deepEqual(calls[1].params.slice(1, 4), ["subject-1", "DEMO-A", ["contributor"]]);
-  assert.ok(calls.some(({ sql }) => sql.includes("set_config('app.tenant_id'") && sql.includes("DEMO-A")));
+  assert.ok(calls.some(({ sql, params }) => sql.includes("set_config('app.tenant_id'") && params?.[0] === "DEMO-A"));
   assert.ok(calls.every(({ sql }) => !/\$\{[^}]+\}/u.test(sql)));
 });
 
