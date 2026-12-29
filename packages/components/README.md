@@ -11,6 +11,7 @@ import {
   Header, Footer, Sidebar, Breadcrumb, Tabs, MobileNavigation,
   DataTable, Pagination, Badge, EmptyState, Skeleton, Statistic,
 } from "@ynds/components";
+import "@ynds/tokens/dist/tokens.css";
 import "@ynds/tokens/src/theme.css";
 import "@ynds/components/src/components.css";
 ```
