@@ -5,7 +5,17 @@ import { Tabs } from "./tabs";
 
 function AccessibilityShowcase() {
   return (
-    <div className="storybook-stack">
+    <div
+      className="storybook-stack"
+      style={{
+        display: "grid",
+        gap: "1.5rem",
+        width: "100%",
+        maxWidth: "48rem",
+        marginInline: "auto",
+        padding: "1rem",
+      }}
+    >
       <section aria-labelledby="accessibility-ltr-heading">
         <h2 id="accessibility-ltr-heading">LTR keyboard navigation</h2>
         <Tabs

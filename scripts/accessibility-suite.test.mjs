@@ -21,13 +21,15 @@ test("Storybook runs blocking axe checks including color contrast", async () => 
   assert.match(preview, /id:\s*"color-contrast"[\s\S]*enabled:\s*true/);
 });
 
-test("accessibility regression story covers both LTR and RTL tabs and form semantics", async () => {
+test("accessibility regression story covers both LTR and RTL tabs, semantics, and responsive layout", async () => {
   const story = await read("packages/components/src/accessibility.stories.tsx");
 
   assert.match(story, /dir="ltr"/);
   assert.match(story, /dir="rtl"/);
   assert.match(story, /aria-describedby="accessibility-example-error"/);
   assert.match(story, /invalid/);
+  assert.match(story, /width: "100%"/);
+  assert.match(story, /maxWidth: "48rem"/);
 });
 
 test("Storybook browser hooks verify direction-aware keyboard, semantics, and responsive widths", async () => {
