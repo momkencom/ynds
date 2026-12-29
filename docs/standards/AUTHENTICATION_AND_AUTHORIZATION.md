@@ -1,6 +1,6 @@
 # YNDS Authentication and Authorization — Phase 2 Foundation
 
-**Status:** provider-neutral contract implemented; production identity integration not enabled  
+**Status:** provider-neutral login orchestration and RBAC policy implemented; production identity integration remains gated  
 **Package:** `@ynds/authorization`  
 **Default policy:** deny by default  
 **Session model:** server-side session reference required; no browser token storage
@@ -40,23 +40,25 @@ The role list is an implementation-level starting point. It does not create gove
 8. National approval, government certification, national identity ratification, and binding-standard ratification actions are prohibited in the YNDS authorization model.
 9. UI visibility is never a security boundary; every API operation must call the authorization policy.
 
-## 4. OIDC integration contract
+## 4. OIDC login orchestration contract
 
-The intended flow is OpenID Connect Authorization Code with PKCE (`S256`). The implementation creates independent high-entropy `state`, `nonce`, and `code_verifier` values, derives the SHA-256 `code_challenge`, and constructs the authorization request. The callback adapter must:
+The intended flow is OpenID Connect Authorization Code with PKCE (`S256`). `createOidcLoginService`:
 
-- Require exact configured redirect URIs and validate `state` and `nonce`.
-- Exchange the authorization code server-side using the code verifier.
-- Verify the ID-token signature, issuer, audience, expiry, and relevant claims with a maintained OIDC/JWT SDK.
-- Validate tenant and role claims against an explicit, reviewed claim-mapping configuration.
-- Derive MFA assurance only from verified provider claims (`amr` and a provider-specific allowlist of `acr` values), never from browser input.
-- Keep client secrets in server-side secret management referenced by environment variable name; never store raw values in repository files or static assets.
-- Avoid persistent tokens in `localStorage` or `sessionStorage`.
+1. Creates independent high-entropy `state`, `nonce`, and `code_verifier` values and derives the SHA-256 `code_challenge`.
+2. Stores the transaction in a server-side, one-time `OidcTransactionStore` before returning the authorization URL.
+3. Atomically consumes the transaction by `state` on callback; replays and unknown states fail closed.
+4. Exchanges the authorization code server-side through an injected `OidcIdentityProviderAdapter` using the stored code verifier.
+5. Requires a matching ID-token nonce and a verified-claims envelope from a vetted SDK.
+6. Validates issuer, audience, expiry, not-before, tenant and role claims; derives MFA from verified `amr` or an explicit provider-specific `acr` allowlist.
+7. Creates a server-side session through the injected `SessionStore`; logout revokes that session.
 
-No provider has been selected. The OIDC builder does not perform discovery, code exchange, signature verification, or logout. Do not enable login until an institutionally acceptable provider, issuer, claim contract, trust material, and security review are approved.
+The callback adapter must use exact configured redirect URIs, validate state/nonce, verify ID-token signatures with a maintained OIDC/JWT SDK, and keep client secrets in server-side secret management. This package does not implement JWT cryptography, OIDC discovery, code exchange, cookie transport, or provider logout itself. The application must set the returned session cookie using the secure cookie options and enforce the server-side authorization guard on every protected API route.
+
+No provider has been selected. Do not enable login until an institutionally acceptable provider, issuer, claim contract, trust material, and security review are approved.
 
 ## 5. Session lifecycle
 
-The browser should receive only an opaque, rotated session cookie with `HttpOnly`, `Secure` in non-development environments, `SameSite=Lax`, narrow path, and bounded lifetime. The server-side `SessionStore` adapter must bind subject, tenant scope, roles, MFA assurance, issue/expiry timestamps, and revocation state. The `OidcIdentityProviderAdapter` contract defines authorization URL creation, server-side code exchange, and optional logout-token verification. Logout, account disablement, role changes, provider back-channel logout, and security incidents must revoke sessions. The current package defines these interfaces and cookie options only; durable session storage and revocation are not implemented yet and must be delivered with the PostgreSQL operational store.
+The browser should receive only an opaque, rotated session cookie with `HttpOnly`, `Secure` in non-development environments, `SameSite=Lax`, narrow path, and bounded lifetime. The server-side `SessionStore` adapter must bind subject, tenant scope, roles, MFA assurance, issue/expiry timestamps, and revocation state. The `OidcTransactionStore` must atomically consume state to prevent replay. Logout, account disablement, role changes, provider back-channel logout, and security incidents must revoke sessions. The current package defines the login orchestration and store interfaces; durable PostgreSQL session persistence/revocation is a Phase 3 deliverable.
 
 ## 6. Threat model and mitigations
 
@@ -76,9 +78,9 @@ The browser should receive only an opaque, rotated session cookie with `HttpOnly
 ## 7. Current limitations and next gates
 
 - No production identity provider selected or connected.
-- No OIDC discovery, token exchange, or cryptographic ID-token verification is implemented here; use a vetted SDK in the server adapter.
-- No persistent session store, revocation list, back-channel logout, account lifecycle UI, or MFA enrollment workflow yet.
-- No production API middleware integration; the policy engine must be enforced by the backend in every protected route.
+- No vetted provider SDK adapter or cryptographic ID-token verification is included in this package.
+- No PostgreSQL session/transaction store, back-channel logout, account lifecycle UI, or MFA enrollment workflow yet.
+- No production API server is wired to this guard; every protected route must enforce it server-side.
 - The public governance preview remains static and unauthenticated.
 
-Before production sign-in: select and approve the provider, implement the adapter and durable session store, integrate server middleware, complete threat-model review, run provider integration tests, validate tenant isolation, and configure secrets in a protected environment. No real institution or citizen data is authorized by this foundation.
+Phase 3 must supply durable PostgreSQL session/transaction storage alongside persistent audit infrastructure. Before production sign-in: select and approve the provider, integrate its vetted SDK, complete threat-model review, run provider integration tests, validate tenant isolation, and configure secrets in a protected environment. No real institution or citizen data is authorized by this foundation.

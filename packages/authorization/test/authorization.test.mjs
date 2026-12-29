@@ -65,6 +65,8 @@ test("institution administrators can assign only non-privileged roles in their o
 
 test("OIDC configuration requires HTTPS and rejects inline client secrets", () => {
   assert.equal(validateOidcConfig(oidcConfig()).clientId, "ynds-governance");
+  assert.equal(validateOidcConfig(oidcConfig()).issuer, "https://identity.example.test");
+  assert.equal(validateOidcConfig(oidcConfig({ issuer: "https://identity.example.test/" })).issuer, "https://identity.example.test/");
   assert.throws(() => validateOidcConfig(oidcConfig({ issuer: "http://identity.example.test" })), /HTTPS/u);
   assert.throws(() => validateOidcConfig(oidcConfig({ clientSecret: "do-not-commit" })), /secret reference/u);
   assert.throws(() => validateOidcConfig(oidcConfig({ scopes: ["profile", "email"] })), /openid/u);
