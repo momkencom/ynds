@@ -27,8 +27,7 @@ jobs:
     if: ${{ inputs.confirm_release }}
     name: Publish approved public YNDS packages
     runs-on: ubuntu-latest
-    environment:
-      name: npm-production
+    environment: npm-production
     steps:
       - name: Checkout
         uses: actions/checkout@v4
