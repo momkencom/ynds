@@ -98,8 +98,8 @@ test("the compatibility policy defines supported LTS lines and deprecation windo
   const docs = await read("docs/standards/PACKAGE_COMPATIBILITY_AND_DEPRECATION.md");
 
   assert.match(docs, /Node\.js 22/i);
-  assert.match(docs, /Node\.js 24/i);
-  assert.match(docs, /Node\.js 26/i);
+  assert.match(docs, /24\.x/i);
+  assert.match(docs, /26\.x/i);
   assert.match(docs, /two minor releases/i);
   assert.match(docs, /90 days/i);
   assert.match(docs, /Arabic/i);
