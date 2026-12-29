@@ -1,0 +1,16 @@
+{
+  "name": "@ynds/persistence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./audit-validation": {
+      "types": "./src/index.d.ts",
+      "import": "./src/audit-validation.mjs"
+    }
+  }
+}

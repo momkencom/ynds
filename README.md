@@ -19,7 +19,7 @@ TypeScript, React, Next.js, Tailwind CSS v4, shadcn/ui v4 as an implementation r
 
 ## Current status
 - **YNDS v1.0:** roadmap complete; foundations, RTL/localization, core components, government UX patterns, institutional theming, developer platform, governance contracts, and proposed pilot acceptance framework delivered.
-- **YNDS v1.1:** approved and in progress; Phases 0–2 complete, Phase 3 (PostgreSQL audit and durable sessions) in progress.
+- **YNDS v1.1:** approved and in progress; Phases 0–2 complete, Phase 3 (PostgreSQL sessions and append-only audit) in progress.
 - **Governance preview:** [public static prototype](https://momkencom.github.io/ynds/governance/) with synthetic fixtures only. It is not an authenticated operational service.
 
 ## v1.1 hosting model
@@ -27,7 +27,8 @@ Hybrid hosting: public documentation and static public surfaces, including the n
 
 ## Repository layout
 - `apps`: documentation, Storybook, playground, and governance UI preview.
-- `packages`: tokens, themes, foundations, React components, RTL, localization, typography, patterns, and authorization contracts.
+- `packages`: tokens, themes, foundations, React components, RTL, localization, typography, patterns, authorization, and persistence adapters.
+- `db`: PostgreSQL migrations and synthetic integration checks.
 - `docs`: charter, architecture, roadmap, standards, and decision records.
 - `governance`: non-authoritative policy and audit event contracts.
 - `pilot`: proposed institutional pilot acceptance artifacts.
@@ -37,9 +38,11 @@ Hybrid hosting: public documentation and static public surfaces, including the n
 - [Architecture](docs/ARCHITECTURE.md)
 - [v1.1 Roadmap](docs/standards/YNDS_V1_1_ROADMAP.md)
 - [Authentication and Authorization](docs/standards/AUTHENTICATION_AND_AUTHORIZATION.md)
+- [Persistent Audit and Session Storage](docs/standards/PERSISTENT_AUDIT_AND_SESSION_STORAGE.md)
 - [v1.1 Machine-readable Plan](roadmap/v1.1-plan.json)
 - [v1.1 Hybrid Architecture Decision](docs/DECISIONS/0002-v1.1-hybrid-operational-architecture.md)
 - [Provider-neutral OIDC and RBAC Decision](docs/DECISIONS/0003-provider-neutral-oidc-and-rbac.md)
+- [PostgreSQL Persistence Decision](docs/DECISIONS/0004-postgres-audit-and-session-storage.md)
 - [v1.0 Roadmap](docs/ROADMAP.md)
 - [Governance](GOVERNANCE.md)
 - [Contributing](CONTRIBUTING.md)
