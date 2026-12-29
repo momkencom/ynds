@@ -69,6 +69,9 @@ jobs:
       - name: Validate release compatibility and migration notes
         run: pnpm run check:compatibility
 
+      - name: Validate governance portal policy and audit contract
+        run: pnpm run check:governance
+
       - name: Validate Changesets release metadata
         run: pnpm release:status
 

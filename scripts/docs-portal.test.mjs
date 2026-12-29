@@ -34,6 +34,7 @@ test("docs portal build emits bilingual index, article pages and searchable meta
     const index = await readFile(join(result.outputDir, "index.html"), "utf8");
     const search = JSON.parse(await readFile(join(result.outputDir, "search-index.json"), "utf8"));
     const article = await readFile(join(result.outputDir, "articles", "rtl-ltr-foundations.html"), "utf8");
+    const governanceArticle = await readFile(join(result.outputDir, "articles", "governance-portal.html"), "utf8");
     assert.ok(index.includes('lang="ar"'));
     assert.ok(index.includes('id="language-toggle"'));
     assert.ok(index.includes('data-i18n-aria-label="searchRegion"'));
@@ -42,6 +43,11 @@ test("docs portal build emits bilingual index, article pages and searchable meta
     assert.ok(search.documents.some((document) => document.searchText.includes("bidirectional")));
     assert.ok(article.includes('class="prose" lang="en" dir="ltr"'));
     assert.ok(article.includes("RTL and LTR"));
+    assert.ok(governanceArticle.includes("Governance portal foundation"));
+    assert.ok(governanceArticle.includes("non-authoritative"));
+    assert.ok(governanceArticle.includes('dir="ltr"'));
+    assert.ok(governanceArticle.includes("scope"));
+    assert.ok(search.documents.some((document) => document.slug === "governance-portal" && document.searchText.includes("external approval")));
     await stat(join(result.outputDir, "assets", "app.js"));
     await stat(join(result.outputDir, "assets", "styles.css"));
     await stat(join(result.outputDir, ".nojekyll"));
