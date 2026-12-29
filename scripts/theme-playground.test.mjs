@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { calculateContrastRatio, createPlaygroundCss, createThemeConfig, validatePlaygroundTheme } from "../apps/theme-playground/theme-playground.mjs";
+import { calculateContrastRatio, createPlaygroundCss, createThemeConfig, getContrastIssues, validatePlaygroundTheme } from "../apps/theme-playground/theme-playground.mjs";
 import { copyThemePlayground } from "./copy-theme-playground.mjs";
 
 const rootDir = fileURLToPath(new URL("../", import.meta.url));
@@ -23,6 +23,11 @@ const valid = () => createThemeConfig("example-institution","Example Institution
 test("playground validates the complete provisional contract and WCAG contrast pairs",()=>{
   assert.deepEqual(validatePlaygroundTheme(valid(),contract),{valid:true,errors:[]});
   assert.ok(Math.abs(calculateContrastRatio("#000000","#ffffff")-21)<.001);
+});
+test("light and dark demonstration presets satisfy the contract contrast pairs",()=>{
+  const dark={...values,"color.surface.canvas":"#171717","color.surface.raised":"#262626","color.surface.subtle":"#333333","color.text.primary":"#ffffff","color.text.secondary":"#e5e5e5","color.text.link":"#93c5fd","color.border.default":"#a3a3a3","color.border.strong":"#d4d4d4","color.focus.ring":"#93c5fd","color.action.primary":"#6b6b6b","color.action.primary-hover":"#646464","color.feedback.success":"#86efac","color.feedback.warning":"#fde047","color.feedback.danger":"#fca5a5","color.feedback.info":"#93c5fd"};
+  assert.deepEqual(getContrastIssues(values),[]);
+  assert.deepEqual(getContrastIssues(dark),[]);
 });
 test("playground rejects missing, unknown, malformed and protected values",()=>{
   const missing=valid(); delete missing.theme["color.text.primary"]; assert.equal(validatePlaygroundTheme(missing,contract).valid,false);
