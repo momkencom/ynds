@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "storybook": "storybook dev --port 6006 --no-open --ci",
-    "build": "storybook build --output-dir ../dist/storybook",
-    "test:storybook": "test-storybook --url http://127.0.0.1:6006 --maxWorkers=2"
+    "storybook": "storybook dev --config-dir . --port 6006 --no-open --ci",
+    "build": "storybook build --config-dir . --output-dir ../dist/storybook",
+    "test:storybook": "test-storybook --config-dir . --url http://127.0.0.1:6006 --maxWorkers=2"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "9.1.19",
