@@ -9,13 +9,12 @@ const registry = [{ authorityId: "SYNTHETIC-AUTHORITY", keyId: "SYNTHETIC-KEY-1"
 const baseEnvelope = () => ({ schemaVersion: "1.0", authorityId: "SYNTHETIC-AUTHORITY", decisionId: "DECISION-0001", decision: "approved", issuedAt: "2026-12-29T23:00:00Z", expiresAt: "2026-12-30T01:00:00Z", evidenceReference: "EVIDENCE-0001", institutionId: "DEMO-INSTITUTION", verificationKeyId: "SYNTHETIC-KEY-1", signature: "" });
 function signed(overrides = {}) {
   const envelope = { ...baseEnvelope(), ...overrides };
-  const payload = canonicalizeApprovalEvidence(envelope);
-  envelope.signature = sign(null, Buffer.from(payload), privateKey).toString("base64url");
+  envelope.signature = sign(null, Buffer.from(canonicalizeApprovalEvidence(envelope)), privateKey).toString("base64url");
   return envelope;
 }
 const claim = async () => true;
 
- test("verifies a synthetic Ed25519 decision envelope and returns evidence metadata only", async () => {
+test("verifies a synthetic Ed25519 decision envelope and returns evidence metadata only", async () => {
   const result = await verifyApprovalEvidence({ envelope: signed(), expectedInstitutionId: "DEMO-INSTITUTION", issuerRegistry: registry, now: NOW, claimDecisionId: claim });
   assert.equal(result.verified, true);
   assert.equal(result.decision, "approved");
@@ -40,8 +39,8 @@ test("rejects unknown issuer/key, revoked key, and institution scope mismatch", 
 test("rejects expired, future, overlong, and invalid key validity windows", async () => {
   await assert.rejects(verifyApprovalEvidence({ envelope: signed({ expiresAt: "2026-12-29T23:59:59Z" }), expectedInstitutionId: "DEMO-INSTITUTION", issuerRegistry: registry, now: NOW, claimDecisionId: claim }), { code: "evidence_expired" });
   await assert.rejects(verifyApprovalEvidence({ envelope: signed({ issuedAt: "2026-12-30T00:02:00Z", expiresAt: "2026-12-30T01:00:00Z" }), expectedInstitutionId: "DEMO-INSTITUTION", issuerRegistry: registry, now: NOW, claimDecisionId: claim }), { code: "evidence_not_yet_valid" });
-  await assert.rejects(verifyApprovalEvidence({ envelope: signed({ expiresAt: "2027-12-30T00:00:00Z" }), expectedInstitutionId: "DEMO-INSTITUTION", issuerRegistry: registry, now: NOW, claimDecisionId: claim }), { code: "validity_window_too_long" });
-  await assert.rejects(verifyApprovalEvidence({ envelope: signed(), expectedInstitutionId: "DEMO-INSTITUTION", issuerRegistry: [{ ...registry[0], validUntil: NOW - 1 }], now: NOW, claimDecisionId: claim }), { code: "issuer_key_expired" });
+  await assert.rejects(verifyApprovalEvidence({ envelope: signed({ expiresAt: "2028-01-01T00:00:00Z" }), expectedInstitutionId: "DEMO-INSTITUTION", issuerRegistry: registry, now: NOW, claimDecisionId: claim }), { code: "validity_window_too_long" });
+  await assert.rejects(verifyApprovalEvidence({ envelope: signed({ issuedAt: "2026-12-30T00:00:01Z" }), expectedInstitutionId: "DEMO-INSTITUTION", issuerRegistry: [{ ...registry[0], validUntil: NOW }], now: NOW, claimDecisionId: claim }), { code: "issuer_key_expired" });
 });
 
 test("requires an atomic replay claim and rejects duplicate or unavailable replay storage", async () => {
