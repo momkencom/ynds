@@ -52,8 +52,14 @@ test("institution theme API rejects unsafe CSS values and identifiers", () => {
   const unsafeValue = validTheme();
   unsafeValue.theme["color.action.primary"] = "#fff; --ynds-control-text: red";
   const unsafeId = validTheme('ministry"] body { color: red');
+  const unsafeFont = validTheme();
+  unsafeFont.theme["font-family.arabic"] = "Noto Sans); color: red;/*";
+  const unsafeDimension = validTheme();
+  unsafeDimension.theme["radius.control"] = "1rem;--ynds-control-text:red";
   assert.equal(validateInstitutionTheme(unsafeValue).valid, false);
   assert.equal(validateInstitutionTheme(unsafeId).valid, false);
+  assert.equal(validateInstitutionTheme(unsafeFont).valid, false);
+  assert.equal(validateInstitutionTheme(unsafeDimension).valid, false);
   assert.throws(() => createInstitutionThemeCss(unsafeValue), TypeError);
 });
 
