@@ -106,6 +106,6 @@ Generated CSS has exactly one institution-scoped selector:
 
 ## Accessibility and governance
 
-The API validates syntax and namespace isolation, not visual accessibility. Each institution must validate contrast for all state combinations, keyboard focus visibility, Arabic font licensing and shaping, Latin rendering, zoom, and responsive behavior.
+The API validates syntax, namespace isolation, and the listed semantic contrast pairs; it is not a complete visual accessibility audit. Each institution must still review all component states, keyboard focus appearance, Arabic font licensing and shaping, Latin rendering, zoom, and responsive behavior.
 
 Momken provides the technical contract only. Institutions own their theme values and extensions. Any national identity values require approval from the duly authorized national body.
