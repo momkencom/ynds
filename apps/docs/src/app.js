@@ -116,7 +116,7 @@
         option.textContent = labels[language];
         categoryFilter.append(option);
       });
-      categoryFilter.value = selected in categories || selected === "all" ? selected : "all";
+      categoryFilter.value = Object.hasOwn(categories, selected) || selected === "all" ? selected : "all";
     }
 
     if (categoryNav) {
@@ -186,7 +186,7 @@
     const url = new URL(location.href);
     if (categoryFilter.value === "all") url.searchParams.delete("category");
     else url.searchParams.set("category", categoryFilter.value);
-    history.replaceState(null, "", url);
+    history.replaceState(null, "", url.toString());
     renderCategoryControls();
     renderResults();
   });
