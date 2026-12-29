@@ -15,6 +15,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: .storybook
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,15 +26,15 @@ jobs:
         with:
           node-version: 22
       - name: Install pinned Storybook dependencies
-        run: npm ci --prefix .storybook --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Build Storybook
-        run: npm run build --prefix .storybook
+        run: npm run build
       - name: Install Chromium for accessibility tests
-        run: npx --prefix .storybook playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium
       - name: Start Storybook and run accessibility tests
         shell: bash
         run: |
-          npm run storybook --prefix .storybook > /tmp/ynds-storybook.log 2>&1 &
+          npm run storybook > /tmp/ynds-storybook.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 60); do
@@ -41,4 +44,4 @@ jobs:
             sleep 2
           done
           curl --fail --silent http://127.0.0.1:6006/ > /dev/null
-          npm run test:storybook --prefix .storybook
+          npm run test:storybook
