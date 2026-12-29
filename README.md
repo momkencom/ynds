@@ -27,6 +27,10 @@ TypeScript, React, Next.js, Tailwind CSS v4, shadcn/ui v4 as an implementation r
 ## Current status
 Phase 0 — Project Foundation and Phase 1 — National Foundations are complete. Phase 2 — RTL and Localization is in progress. No production-ready component library or official national identity approval is claimed.
 
+## Documentation portal
+
+A bilingual Arabic/English documentation catalogue and search portal is built from the repository Markdown sources. The portal UI, categories, titles, and summaries are bilingual; canonical article bodies are currently presented in their source language (English) and clearly labelled. Build locally with `pnpm run build:docs`; output is written to `dist/docs`. GitHub Pages deployment is handled by `.github/workflows/deploy-pages.yml`.
+
 ## Key documents
 - [Project Charter](docs/PROJECT_CHARTER.md)
 - [Architecture](docs/ARCHITECTURE.md)
@@ -35,6 +39,7 @@ Phase 0 — Project Foundation and Phase 1 — National Foundations are complete
 - [Arabic and Latin Typography Token Model](docs/standards/TYPOGRAPHY_TOKENS.md)
 - [Spacing, Sizing, and Responsive Foundations](docs/standards/SPACING_SIZING_RESPONSIVE.md)
 - [DTCG Token Source and Build Pipeline](docs/standards/DTCG_TOKEN_PIPELINE.md)
+- [Bilingual Documentation Portal](docs/standards/DOCUMENTATION_PORTAL.md)
 - [RTL and LTR Layout Foundations](docs/standards/RTL_LTR_FOUNDATIONS.md)
 - [Localization Utilities](docs/standards/LOCALIZATION_UTILITIES.md)
 - [Governance](GOVERNANCE.md)

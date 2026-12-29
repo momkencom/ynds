@@ -54,5 +54,8 @@ jobs:
       - name: Verify generated token artifacts are reproducible
         run: pnpm run check:tokens
 
+      - name: Build bilingual documentation portal
+        run: pnpm run build:docs
+
       - name: Run repository tests
         run: pnpm test

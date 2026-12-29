@@ -3,12 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "description": "Yemen National Design System",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "check:repository": "git diff --check",
     "check:config": "node scripts/check-config.mjs",
     "build:tokens": "node scripts/token-pipeline.mjs",
     "check:tokens": "node scripts/token-pipeline.mjs --check",
-    "test": "node --test"
+    "test": "node --test",
+    "build:docs": "node scripts/build-docs.mjs"
   }
 }
