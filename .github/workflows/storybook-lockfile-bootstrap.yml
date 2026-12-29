@@ -1,5 +1,5 @@
 name: Verify Storybook configuration
-# Use the Playwright-supported Ubuntu 24.04 image for browser accessibility checks.
+# Use Playwright on Ubuntu 24.04 and import React in TSX story modules.
 
 on:
   push:
