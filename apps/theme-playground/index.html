@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="YNDS institutional theme playground">
+  <title>مختبر السمات المؤسسية | YNDS</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#editor">تجاوز إلى محرر السمات</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">Y</span><span><strong>YNDS</strong><small>Theme Playground</small></span></a>
+    <div class="top-actions"><a href="../index.html">بوابة التوثيق</a><button id="language-toggle" type="button">English</button></div>
+  </header>
+  <main class="layout" id="editor">
+    <section class="intro">
+      <p class="eyebrow">INSTITUTIONAL DESIGN TOOLS · CONTRACT 1.0.0</p>
+      <h1 data-ar="مختبر السمات المؤسسية" data-en="Institutional theme playground">مختبر السمات المؤسسية</h1>
+      <p data-ar="عدّل الأدوار الدلالية، راقب المعاينة مباشرة، وافحص تباين الألوان قبل تصدير إعدادات مؤسستك." data-en="Edit semantic roles, preview changes live, and inspect color contrast before exporting your institution theme.">عدّل الأدوار الدلالية، راقب المعاينة مباشرة، وافحص تباين الألوان قبل تصدير إعدادات مؤسستك.</p>
+      <p class="notice" data-ar="قيم العرض أمثلة تقنية عامة وليست ألوان هوية وطنية معتمدة أو اعتماداً حكومياً. تظل قيم Core محمية." data-en="Values are generic technical examples, not approved national identity colors or government endorsement. Core values remain protected.">قيم العرض أمثلة تقنية عامة وليست ألوان هوية وطنية معتمدة أو اعتماداً حكومياً. تظل قيم Core محمية.</p>
+    </section>
+    <section class="workspace" aria-label="Theme editor">
+      <div class="panel editor-panel">
+        <div class="panel-heading"><div><p class="eyebrow">01 / CONFIGURATION</p><h2 data-ar="إعدادات المؤسسة" data-en="Institution settings">إعدادات المؤسسة</h2></div><button class="secondary" id="reset-button" type="button" data-ar="إعادة الضبط" data-en="Reset">إعادة الضبط</button></div>
+        <div class="identity-fields">
+          <label><span data-ar="معرّف المؤسسة" data-en="Institution ID">معرّف المؤسسة</span><input id="institution-id" value="example-institution" maxlength="64" autocomplete="off"></label>
+          <label><span data-ar="اسم المؤسسة" data-en="Institution name">اسم المؤسسة</span><input id="institution-name" value="Example Institution" maxlength="120"></label>
+        </div>
+        <div id="slot-groups" class="slot-groups"><p>جارٍ تحميل عقد السمات…</p></div>
+        <div class="actions"><button id="export-json" type="button" disabled>تصدير JSON</button><button id="export-css" type="button" disabled>تصدير CSS</button><button id="copy-css" class="secondary" type="button" disabled>نسخ CSS</button></div>
+        <p id="editor-status" class="status" role="status" aria-live="polite">جارٍ تحميل عقد السمات…</p>
+      </div>
+      <div class="right-column">
+        <section class="panel preview-panel">
+          <div class="panel-heading"><div><p class="eyebrow">02 / LIVE PREVIEW</p><h2 data-ar="معاينة مباشرة" data-en="Live preview">معاينة مباشرة</h2></div><div class="preview-controls"><button id="direction-toggle" class="secondary" type="button">RTL</button><button id="mode-toggle" class="secondary" type="button">Light</button></div></div>
+          <div id="theme-preview" class="ynds-theme preview-canvas" data-ynds-institution="example-institution" lang="ar" dir="rtl">
+            <div class="preview-top"><span class="preview-mark">م</span><div><strong data-ar="بوابة الخدمات الحكومية" data-en="Government services portal">بوابة الخدمات الحكومية</strong><small data-ar="نموذج واجهة مؤسسية" data-en="Institutional interface sample">نموذج واجهة مؤسسية</small></div><span class="preview-chip" data-ar="تجريبي" data-en="Preview">تجريبي</span></div>
+            <div class="preview-content"><p class="preview-kicker" data-ar="الخدمات الرقمية" data-en="DIGITAL SERVICES">الخدمات الرقمية</p><h3 data-ar="مرحباً بك في بوابة الخدمات" data-en="Welcome to the services portal">مرحباً بك في بوابة الخدمات</h3><p data-ar="يمكنك استعراض الخدمات ومتابعة الطلبات من خلال واجهة موحدة وسهلة الاستخدام." data-en="Explore services and track requests through a consistent, accessible interface.">يمكنك استعراض الخدمات ومتابعة الطلبات من خلال واجهة موحدة وسهلة الاستخدام.</p><div class="preview-card"><strong data-ar="طلب إصدار وثيقة" data-en="Document request">طلب إصدار وثيقة</strong><p data-ar="ابدأ طلباً جديداً وتابع حالته إلكترونياً." data-en="Start a new request and follow its status online.">ابدأ طلباً جديداً وتابع حالته إلكترونياً.</p><button class="preview-primary" type="button" data-ar="ابدأ الخدمة" data-en="Start service">ابدأ الخدمة</button></div><div class="preview-feedback"><span data-ar="تم تحديث بياناتك بنجاح" data-en="Your information was updated successfully">تم تحديث بياناتك بنجاح</span><a href="#contrast" data-ar="عرض التفاصيل" data-en="View details">عرض التفاصيل</a></div></div>
+          </div>
+        </section>
+        <section class="panel contrast-panel" id="contrast">
+          <div class="panel-heading"><div><p class="eyebrow">03 / CONTRAST REVIEW</p><h2 data-ar="فحص التباين" data-en="Contrast review">فحص التباين</h2></div><span id="contrast-count" class="count">—</span></div>
+          <p class="muted" data-ar="الفحص يكرر أزواج التباين المحددة في العقد فقط؛ لا يمثل تدقيق WCAG كاملاً." data-en="This checks only the contrast pairs defined by the contract; it is not a complete WCAG audit.">الفحص يكرر أزواج التباين المحددة في العقد فقط؛ لا يمثل تدقيق WCAG كاملاً.</p>
+          <ul id="contrast-results" class="contrast-results"><li>—</li></ul>
+        </section>
+      </div>
+    </section>
+    <footer><span data-ar="Momken مشرف تقني للمشروع فقط؛ لا يوجد ادعاء باعتماد حكومي رسمي." data-en="Momken is the technical steward only; no official government approval is claimed.">Momken مشرف تقني للمشروع فقط؛ لا يوجد ادعاء باعتماد حكومي رسمي.</span><a href="https://github.com/momkencom/ynds" rel="noopener noreferrer">GitHub</a></footer>
+  </main>
+</body>
+</html>
