@@ -1,5 +1,5 @@
-import { readFile, readdir, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
-import { resolve, relative, isAbsolute, join } from "node:path";
+import { readFile, mkdir, writeFile, copyFile, rm } from "node:fs/promises";
+import { resolve, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -16,34 +16,41 @@ export function escapeHtml(value) {
 
 function safeLinkTarget(value) {
   const target = String(value).trim();
-  if (!target || /[\r\n<>"']/u.test(target)) return null;
+  if (!target || target.startsWith("//") || /[\r\n<>"']/u.test(target)) return null;
   if (/^(?:https?:\/\/|mailto:|#|\/|\.\.?\/|[a-z\d_.-]+\/)/iu.test(target)) return target;
   return null;
 }
 
 export function renderInlineMarkdown(value) {
   const codeSegments = [];
-  let source = String(value).replace(/`([^`]+)`/gu, (_match, code) => {
-    const marker = `@@YNDSCODE${codeSegments.length}@@`;
-    codeSegments.push(`<code>${escapeHtml(code)}</code>`);
+  const linkSegments = [];
+  let source = String(value).replace(/\x60([^\x60]+)\x60/gu, (_match, code) => {
+    const marker = "@@YNDSCODE" + codeSegments.length + "@@";
+    codeSegments.push("<code>" + escapeHtml(code) + "</code>");
+    return marker;
+  });
+
+  source = source.replace(/\[([^\]]+)\]\(([^)]+)\)/gu, (_match, label, rawTarget) => {
+    const target = safeLinkTarget(rawTarget);
+    if (!target) return label;
+    const marker = "@@YNDSLINK" + linkSegments.length + "@@";
+    const external = /^https?:\/\//iu.test(target);
+    const rel = external ? ' rel="noopener noreferrer"' : "";
+    linkSegments.push('<a href="' + escapeHtml(target) + '"' + rel + '>' + escapeHtml(label) + '</a>');
     return marker;
   });
 
   let html = escapeHtml(source);
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/gu, (match, label, rawTarget) => {
-    const target = safeLinkTarget(rawTarget);
-    if (!target) return label;
-    const external = /^https?:\/\//iu.test(target);
-    return `<a href="${escapeHtml(target)}"${external ? ' rel="noopener noreferrer"' : ""}>${label}</a>`;
-  });
   html = html.replace(/\*\*(.+?)\*\*/gu, "<strong>$1</strong>");
   html = html.replace(/\*(.+?)\*/gu, "<em>$1</em>");
   codeSegments.forEach((code, index) => {
-    html = html.replace(`@@YNDSCODE${index}@@`, code);
+    html = html.replace("@@YNDSCODE" + index + "@@", code);
+  });
+  linkSegments.forEach((link, index) => {
+    html = html.replace("@@YNDSLINK" + index + "@@", link);
   });
   return html;
 }
-
 export function renderMarkdown(markdown) {
   const lines = String(markdown).replace(/\r\n?/gu, "\n").split("\n");
   const output = [];
