@@ -1,0 +1,6 @@
+{
+  "project-charter": { "ar": "docs/ar/PROJECT_CHARTER.md" },
+  "architecture": { "ar": "docs/ar/ARCHITECTURE.md" },
+  "roadmap": { "ar": "docs/ar/ROADMAP.md" },
+  "engineering-standards": { "ar": "docs/ar/ENGINEERING_STANDARDS.md" }
+}

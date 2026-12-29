@@ -36,12 +36,11 @@
           <p class="eyebrow" id="article-category-eyebrow">YNDS</p>
           <h1 id="article-title">{{TITLE_AR}}</h1>
           <p id="article-summary" class="article-summary">{{SUMMARY_AR}}</p>
-          <p class="source-note" data-i18n="sourceNote">النص المرجعي لهذه الوثيقة متاح حالياً باللغة الإنجليزية.</p>
+          <p id="source-note" class="source-note" data-i18n="sourceNote">لا تتوفر ترجمة عربية لهذه الوثيقة بعد؛ يُعرض النص الإنجليزي الأصلي.</p>
           <a id="source-link" class="source-link" href="{{SOURCE_URL}}" rel="noopener noreferrer" data-i18n="sourceLink">فتح ملف المصدر على GitHub</a>
         </header>
-        <div class="prose" lang="en" dir="ltr">
-          {{BODY_HTML}}
-        </div>
+        <div id="article-body-ar" class="prose" lang="ar" dir="rtl"{{AR_BODY_HIDDEN}}>{{BODY_HTML_AR}}</div>
+        <div id="article-body-en" class="prose" lang="en" dir="ltr">{{BODY_HTML_EN}}</div>
       </article>
       <footer class="site-footer">
         <span data-i18n="footerNote">توثيق تقني مفتوح للمراجعة والمساهمة.</span>
