@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="YNDS governance portal public demonstration preview">
+  <meta name="theme-color" content="#20364d">
+  <title>مساحة حوكمة YNDS | معاينة تجريبية</title>
+  <link rel="stylesheet" href="./assets/tokens.css">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">تجاوز إلى المحتوى</a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="YNDS">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span class="brand-copy"><strong>YNDS</strong><small data-i18n="brandSubtitle">مساحة الحوكمة</small></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="preview-pill"><span aria-hidden="true">●</span><span data-i18n="preview">معاينة عامة</span></span>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English">English</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="التنقل الرئيسي" data-i18n-aria="navigation">
+      <div class="sidebar-heading">
+        <p class="eyebrow">YNDS / GOVERNANCE</p>
+        <h2 data-i18n="workspace">مساحة العمل</h2>
+        <p data-i18n="workspaceDescription">إدارة المساهمات والامتدادات المؤسسية</p>
+      </div>
+      <nav id="primary-nav" class="primary-nav" aria-label="أقسام مساحة العمل" data-i18n-aria="navigation">
+        <button type="button" data-view="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span data-i18n="overview">نظرة عامة</span></button>
+        <button type="button" data-view="requests"><span class="nav-icon" aria-hidden="true">▤</span><span data-i18n="requests">المراجعات الفنية</span><span class="nav-count" id="nav-request-count">0</span></button>
+        <button type="button" data-view="institutions"><span class="nav-icon" aria-hidden="true">▦</span><span data-i18n="institutions">الجهات والامتدادات</span></button>
+        <button type="button" data-view="audit"><span class="nav-icon" aria-hidden="true">◷</span><span data-i18n="audit">سجل الأحداث</span></button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">ⓘ</span>
+        <p data-i18n="stewardNote">Momken جهة إشراف تقني فقط، وليست جهة اعتماد حكومي.</p>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span><span data-i18n="demoEnvironment">بيئة عرض ببيانات اصطناعية</span></div>
+    </aside>
+
+    <main id="main" class="main-content" tabindex="-1">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow" data-i18n="sectionLabel">الحوكمة التقنية / YNDS</p>
+          <h1 id="page-title" data-i18n="overviewTitle">نظرة عامة</h1>
+          <p id="page-subtitle" class="page-subtitle" data-i18n="overviewSubtitle">ملخص توضيحي لحالة المساهمات والامتدادات المؤسسية.</p>
+        </div>
+        <div class="page-actions">
+          <span class="connection-state"><span class="status-dot"></span><span data-i18n="notConnected">غير متصل بالخدمات التشغيلية</span></span>
+          <button class="button button-primary" type="button" disabled aria-disabled="true" title="Authentication is not implemented in this preview"><span aria-hidden="true">＋</span><span data-i18n="newRequest">طلب جديد</span></button>
+        </div>
+      </header>
+
+      <section class="demo-banner" role="status" aria-live="polite">
+        <span class="banner-icon" aria-hidden="true">ⓘ</span>
+        <div><strong data-i18n="demoBannerTitle">نسخة استعراضية فقط</strong><p data-i18n="demoBannerText">جميع السجلات المعروضة اصطناعية. لا يوجد تسجيل دخول أو اتصال بقاعدة بيانات أو تنفيذ لإجراءات حقيقية.</p></div>
+      </section>
+
+      <section id="page-content" class="page-content" aria-live="polite" aria-atomic="true"></section>
+
+      <footer class="workspace-footer">
+        <span data-i18n="footerDisclaimer">معاينة تقنية غير تشغيلية — لا تمثل اعتماداً أو قراراً حكومياً.</span>
+        <a href="https://github.com/momkencom/ynds" target="_blank" rel="noopener noreferrer">YNDS GitHub ↗</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

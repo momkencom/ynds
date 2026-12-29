@@ -6,8 +6,8 @@
   "hosting": "hybrid",
   "authorityModel": "non-authoritative-technical-stewardship",
   "phases": [
-    { "id": "phase-0", "name": "Release foundation and architecture", "status": "in-progress", "requiresWrittenAuthorization": false },
-    { "id": "phase-1", "name": "Governance portal UI", "status": "planned", "requiresWrittenAuthorization": false },
+    { "id": "phase-0", "name": "Release foundation and architecture", "status": "completed", "requiresWrittenAuthorization": false },
+    { "id": "phase-1", "name": "Governance portal UI", "status": "in-progress", "requiresWrittenAuthorization": false },
     { "id": "phase-2", "name": "Authentication and authorization", "status": "planned", "requiresWrittenAuthorization": false },
     { "id": "phase-3", "name": "Persistent audit infrastructure", "status": "planned", "requiresWrittenAuthorization": false },
     { "id": "phase-4", "name": "Institutional approval evidence integration", "status": "planned", "requiresWrittenAuthorization": true },
