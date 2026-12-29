@@ -34,7 +34,7 @@ function isPlainObject(value) {
 function validateValue(type, value) {
   if (type === "color") {
     return typeof value === "string"
-      && /^#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/iu.test(value);
+      && /^#(?:[\da-f]{3}|[\da-f]{6})$/iu.test(value);
   }
 
   if (type === "font-family") {
