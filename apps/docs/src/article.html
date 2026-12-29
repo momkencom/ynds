@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="YNDS documentation article">
+  <title>YNDS Documentation</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-page="article" data-article-slug="{{SLUG}}">
+  <a class="skip-link" href="#main" data-i18n="skipLink">تجاوز إلى المحتوى</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="YNDS">
+      <span class="brand-mark">Y</span>
+      <span><strong>YNDS</strong><small data-i18n="brandSubtitle">بوابة التوثيق</small></span>
+    </a>
+    <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">English</button>
+  </header>
+  <div class="site-layout article-layout">
+    <aside class="sidebar article-sidebar">
+      <a class="back-link" href="../index.html" data-i18n="backToCatalog">العودة إلى فهرس الوثائق</a>
+      <p class="governance-note" data-i18n="governanceNote">Momken جهة إشراف تقني، ولا تمثل هذه الوثائق اعتماداً حكومياً رسمياً.</p>
+    </aside>
+    <main id="main" class="main-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html" data-i18n="catalogue">التوثيق</a>
+        <span aria-hidden="true">/</span>
+        <span id="article-category">...</span>
+      </nav>
+      <article class="article">
+        <header class="article-header">
+          <p class="eyebrow" id="article-category-eyebrow">YNDS</p>
+          <h1 id="article-title">{{TITLE_AR}}</h1>
+          <p id="article-summary" class="article-summary">{{SUMMARY_AR}}</p>
+          <p class="source-note" data-i18n="sourceNote">النص المرجعي لهذه الوثيقة متاح حالياً باللغة الإنجليزية.</p>
+          <a id="source-link" class="source-link" href="{{SOURCE_URL}}" rel="noopener noreferrer" data-i18n="sourceLink">فتح ملف المصدر على GitHub</a>
+        </header>
+        <div class="prose" lang="en" dir="ltr">
+          {{BODY_HTML}}
+        </div>
+      </article>
+      <footer class="site-footer">
+        <span data-i18n="footerNote">توثيق تقني مفتوح للمراجعة والمساهمة.</span>
+        <a href="https://github.com/momkencom/ynds" rel="noopener noreferrer">GitHub</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
