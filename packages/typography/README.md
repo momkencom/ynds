@@ -7,13 +7,14 @@ Framework-neutral CSS primitives for Arabic and English content. The package del
 Import generated design tokens first, then typography primitives:
 
     @import "@ynds/tokens/dist/tokens.css";
+    @import "@ynds/tokens/src/theme.css";
     @import "@ynds/typography/src/typography.css";
 
 Use repository-relative paths if packages are not yet published.
 
 ## Usage
 
-    <main class="ynds-typography" lang="ar" dir="rtl">
+    <main class="ynds-theme ynds-typography" lang="ar" dir="rtl">
       <h1 class="ynds-heading-1">الخدمات الحكومية الرقمية</h1>
       <p class="ynds-type-body">محتوى عربي واضح وقابل للقراءة.</p>
       <p lang="en" dir="ltr">English content can be embedded with its own language and direction.</p>
@@ -30,12 +31,12 @@ Use repository-relative paths if packages are not yet published.
 
 ## Font configuration
 
-Override the family slots at the application or institution boundary:
+Set the registered theme input slots on the `.ynds-theme` boundary; the adapter maps them to protected typography outputs:
 
     :root {
-      --ynds-font-family-ui: system-ui, sans-serif;
-      --ynds-font-family-arabic: var(--ynds-font-family-ui);
-      --ynds-font-family-latin: var(--ynds-font-family-ui);
+      --ynds-theme-font-family-ui: system-ui, sans-serif;
+      --ynds-theme-font-family-arabic: var(--ynds-theme-font-family-ui);
+      --ynds-theme-font-family-latin: var(--ynds-theme-font-family-ui);
     }
 
 No named font is selected by YNDS. A font proposal must pass the licensing, glyph coverage, Arabic shaping, diacritic, browser, zoom, and assistive-technology review in the typography standard. Do not add unlicensed font files.
