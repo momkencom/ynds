@@ -140,3 +140,35 @@
   .ynds-button__spinner, .ynds-skeleton { animation: none; }
   .ynds-tooltip__content { transition: none; }
 }
+
+
+/* Government service discovery patterns */
+.ynds-service-catalog { display: grid; gap: var(--ynds-spacing-4, 16px); min-inline-size: 0; }
+.ynds-service-catalog__filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr); gap: var(--ynds-spacing-3, 12px); }
+.ynds-service-catalog__field { display: grid; gap: var(--ynds-spacing-1, 4px); min-inline-size: 0; }
+.ynds-service-catalog__field label { font-weight: 600; }
+.ynds-service-catalog__count { margin: 0; color: var(--ynds-control-muted); font-size: .875rem; }
+.ynds-service-catalog__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--ynds-spacing-4, 16px); margin: 0; padding: 0; list-style: none; }
+.ynds-service-catalog__card { display: grid; align-content: start; gap: var(--ynds-spacing-2, 8px); block-size: 100%; border: 1px solid var(--ynds-control-border); border-radius: var(--ynds-control-radius); padding: var(--ynds-spacing-4, 16px); color: inherit; text-decoration: none; }
+.ynds-service-catalog__card:hover { border-color: var(--ynds-control-border-focus); }
+.ynds-service-catalog__card:focus-visible { outline: 3px solid var(--ynds-control-border-focus); outline-offset: 3px; }
+.ynds-service-catalog__card h2, .ynds-service-catalog__card p { margin: 0; }
+.ynds-service-catalog__category, .ynds-service-detail__category { color: var(--ynds-control-muted); font-size: .875rem; font-weight: 600; }
+.ynds-service-catalog__link-label { color: var(--ynds-control-action); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.ynds-service-detail { display: grid; gap: var(--ynds-spacing-5, 20px); max-inline-size: 72rem; min-inline-size: 0; margin-inline: auto; }
+.ynds-service-detail__header { display: grid; justify-items: start; gap: var(--ynds-spacing-3, 12px); }
+.ynds-service-detail__header h1, .ynds-service-detail__header p { margin: 0; }
+.ynds-service-detail__header h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; }
+.ynds-service-detail__summary { max-inline-size: 68ch; color: var(--ynds-control-muted); }
+.ynds-service-detail__action { margin-block-start: var(--ynds-spacing-2, 8px); }
+.ynds-service-detail__metadata { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--ynds-spacing-3, 12px); margin: 0; }
+.ynds-service-detail__metadata > div { display: grid; gap: var(--ynds-spacing-1, 4px); border: 1px solid var(--ynds-control-border); border-radius: var(--ynds-control-radius); padding: var(--ynds-spacing-3, 12px); }
+.ynds-service-detail__metadata dt { color: var(--ynds-control-muted); font-size: .875rem; }
+.ynds-service-detail__metadata dd { margin: 0; font-weight: 600; }
+.ynds-service-detail__section { display: grid; gap: var(--ynds-spacing-2, 8px); border-block-start: 1px solid var(--ynds-control-border); padding-block-start: var(--ynds-spacing-4, 16px); }
+.ynds-service-detail__section h2 { margin: 0; font-size: 1.25rem; }
+.ynds-service-detail__content > :first-child { margin-block-start: 0; }
+.ynds-service-detail__content > :last-child { margin-block-end: 0; }
+@media (max-width: 40rem) {
+  .ynds-service-catalog__filters { grid-template-columns: minmax(0, 1fr); }
+}

@@ -55,3 +55,40 @@ Import generated tokens before component styles. Typography and RTL foundations 
 Use semantic labels, stable IDs, `lang` and `dir` on the owning document or region. Table cells and navigation use logical alignment. Format dates, numbers, and currency with the localization utilities rather than embedding locale-specific formatting in these primitives. Avoid using color alone to communicate a status.
 
 Color values are neutral implementation defaults, not an approved national palette. Validate contrast in each consuming theme and perform browser/keyboard/screen-reader checks before claiming WCAG conformance.
+
+
+## Government service patterns
+
+```tsx
+import { ServiceCatalog, ServiceDetail, Button } from "@ynds/components";
+
+<ServiceCatalog
+  services={[
+    {
+      id: "civil-record",
+      title: "إصدار وثيقة مدنية",
+      description: "التقديم للحصول على وثيقة مدنية.",
+      category: "الأحوال المدنية",
+      href: "/services/civil-record",
+      keywords: ["وثيقة", "سجل"],
+    },
+  ]}
+  searchLabel="ابحث عن خدمة"
+  categoryLabel="التصنيف"
+  allCategoriesLabel="جميع التصنيفات"
+  resultsLabel="خدمة"
+/>
+
+<ServiceDetail
+  title="إصدار وثيقة مدنية"
+  summary="ملخص واضح للخدمة وشروطها الأساسية."
+  metadata={[{ label: "مدة الإنجاز", value: "حسب الجهة" }]}
+  sections={[{ title: "المتطلبات", content: <ul><li>إثبات الهوية</li></ul> }]}
+  action={<Button>ابدأ الطلب</Button>}
+/>
+```
+
+- `ServiceCatalog` filters service title, description, category, and keywords; labels and empty-state content are configurable for localization.
+- `ServiceDetail` provides a semantic page heading, summary, optional metadata, titled sections, and an action slot.
+- Both patterns inherit document `lang` and `dir`; styles use logical properties and responsive grids.
+- These components do not provide authoritative service data, eligibility decisions, fees, submission, authentication, or payment workflows. The responsible institution owns those functions and all service facts.
