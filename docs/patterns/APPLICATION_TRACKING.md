@@ -46,7 +46,7 @@ import { ApplicationTracking } from "@ynds/components";
 ## Behavior and accessibility
 
 - The reference number is isolated with `bdi` so mixed-direction identifiers remain readable in Arabic and English interfaces.
-- The ordered list preserves the sequence of events. The current step exposes `aria-current="step"`; completed, upcoming, and attention states also have visible text labels.
+- The ordered list preserves the sequence of events. The first step marked `current` exposes `aria-current="step"`; completed, upcoming, and attention states also have visible text labels. Supply unique step IDs and at most one current step.
 - The current application status is announced through a polite live region. Do not rely on color or a decorative marker alone to convey state.
 - Optional event timestamps use the semantic `time` element and accept ISO 8601 `dateTime` values; localized display text is supplied separately.
 - Labels and status text are configurable. Set the owning document or region `lang` and `dir`; styles use logical properties and adapt to narrow viewports.
