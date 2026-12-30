@@ -1,0 +1,24 @@
+{
+  "mode": "synthetic-dry-run",
+  "institutionId": "SYNTHETIC-INSTITUTION-001",
+  "environment": "non-production",
+  "environmentReference": "SYNTHETIC-ENVIRONMENT-001",
+  "writtenParticipationApproval": {
+    "verified": true,
+    "authorityId": "SYNTHETIC-TEST-AUTHORITY",
+    "documentReference": "SYNTHETIC-CONSENT-001",
+    "verifiedAt": "2026-12-29T12:00:00Z",
+    "expiresAt": "2027-12-29T12:00:00Z"
+  },
+  "sponsor": { "id": "SYNTHETIC-SPONSOR-001", "verified": true, "designationReference": "SYNTHETIC-SPONSOR-DESIGNATION-001" },
+  "technicalOwner": { "id": "SYNTHETIC-OWNER-001", "verified": true, "designationReference": "SYNTHETIC-OWNER-DESIGNATION-001" },
+  "scope": { "approved": true, "reference": "SYNTHETIC-SCOPE-001", "boundaryCode": "SYNTHETIC-BOUNDARY-001" },
+  "privacyReview": { "status": "approved", "reference": "SYNTHETIC-PRIVACY-REVIEW-001", "reviewedAt": "2026-12-29T13:00:00Z" },
+  "securityReview": { "status": "approved", "reference": "SYNTHETIC-SECURITY-REVIEW-001", "reviewedAt": "2026-12-29T14:00:00Z" },
+  "dataDeclaration": { "classification": "synthetic", "verified": true, "reference": "SYNTHETIC-DATA-DECLARATION-001" },
+  "assetRights": { "status": "verified", "reference": "SYNTHETIC-ASSET-RIGHTS-001" },
+  "feedbackOwner": { "id": "SYNTHETIC-FEEDBACK-OWNER-001", "verified": true, "designationReference": "SYNTHETIC-FEEDBACK-DESIGNATION-001" },
+  "exitPlan": { "approved": true, "reference": "SYNTHETIC-EXIT-PLAN-001" },
+  "accessRevocationPlan": { "approved": true, "reference": "SYNTHETIC-ACCESS-REVOCATION-001" },
+  "dataDisposalPlan": { "approved": true, "reference": "SYNTHETIC-DATA-DISPOSAL-001" }
+}

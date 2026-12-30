@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "scenarios": [
+    { "id": "SYNTHETIC-SCENARIO-RTL-001", "status": "pass", "evidenceReference": "SYNTHETIC-EVIDENCE-RTL-001" },
+    { "id": "SYNTHETIC-SCENARIO-LTR-001", "status": "pass", "evidenceReference": "SYNTHETIC-EVIDENCE-LTR-001" },
+    { "id": "SYNTHETIC-SCENARIO-CORE-ISOLATION-001", "status": "pass", "evidenceReference": "SYNTHETIC-EVIDENCE-CORE-001" },
+    { "id": "SYNTHETIC-SCENARIO-ACCESSIBILITY-001", "status": "pass", "evidenceReference": "SYNTHETIC-EVIDENCE-A11Y-001" }
+  ]
+}
