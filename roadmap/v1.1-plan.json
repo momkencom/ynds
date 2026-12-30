@@ -9,20 +9,10 @@
     { "id": "phase-0", "name": "Release foundation and architecture", "status": "completed", "requiresWrittenAuthorization": false },
     { "id": "phase-1", "name": "Governance portal UI", "status": "completed", "requiresWrittenAuthorization": false },
     { "id": "phase-2", "name": "Authentication and authorization", "status": "completed", "requiresWrittenAuthorization": false },
-    { "id": "phase-3", "name": "Persistent audit infrastructure and durable sessions", "status": "in-progress", "requiresWrittenAuthorization": false, "implementationNote": "PostgreSQL sessions, OIDC transaction storage, tenant-scoped audit append and verification are implemented; operational retention approval, export controls, monitoring, backup/restore and incident runbooks remain release gates." },
+    { "id": "phase-3", "name": "Persistent audit infrastructure and durable sessions", "status": "in-progress", "requiresWrittenAuthorization": false, "implementationNote": "PostgreSQL sessions, OIDC transaction storage, tenant-scoped audit append/hash-chain verification, capability-gated bounded export, and status-only health checks are implemented; approved retention, backup/restore evidence, live monitoring, incident operations and production threat-model review remain release gates." },
     { "id": "phase-4", "name": "Institutional approval evidence integration", "status": "in-progress", "requiresWrittenAuthorization": true, "implementationNote": "Offline Ed25519 evidence verification is implemented; external issuer registry provisioning and live integration remain disabled pending independently verified written authorization." },
     { "id": "phase-5", "name": "Accessibility and localization completion", "status": "in-progress", "requiresWrittenAuthorization": false, "implementationNote": "All 24 published articles have Arabic and English bodies and automated Chromium/axe checks pass; independent Arabic editorial review and manual assistive-technology validation remain open." },
     { "id": "phase-6", "name": "Conditional institutional pilot", "status": "blocked-pending-written-institutional-approval", "requiresWrittenAuthorization": true, "preparatoryReadiness": "synthetic-only-dry-run-implemented", "actualPilotExecution": "blocked-pending-written-institutional-approval" }
   ],
-  "constraints": {
-    "momkenRole": "technical-steward",
-    "officialEndorsementClaimed": false,
-    "governmentalAuthorityClaimed": false,
-    "productionCitizenDataAllowedInPilot": false,
-    "githubPagesHostsSecrets": false,
-    "externalApprovalEnabled": false,
-    "tenantIsolationRequired": true,
-    "authorizationDefault": "deny",
-    "actualInstitutionEnrolled": false
-  }
+  "constraints": { "momkenRole": "technical-steward", "officialEndorsementClaimed": false, "governmentalAuthorityClaimed": false, "productionCitizenDataAllowedInPilot": false, "githubPagesHostsSecrets": false, "externalApprovalEnabled": false, "tenantIsolationRequired": true, "authorizationDefault": "deny", "actualInstitutionEnrolled": false }
 }
