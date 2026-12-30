@@ -27,59 +27,45 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Validate repository whitespace
         run: git diff --check
-
       - name: Verify workspace manifest
         run: |
           test -f package.json
           test -f pnpm-workspace.yaml
           test -f pnpm-lock.yaml
-
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
           version: 10
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
           cache: pnpm
-
       - name: Install workspace
         run: pnpm install --frozen-lockfile
-
       - name: Validate strict TypeScript baseline
         run: pnpm run check:config
-
       - name: Build DTCG tokens
         run: pnpm run build:tokens
-
       - name: Verify generated token artifacts are reproducible
         run: pnpm run check:tokens
-
       - name: Build bilingual documentation portal
         run: pnpm run build:docs
-
       - name: Run repository tests
         run: pnpm test
-
       - name: Validate release compatibility and migration notes
         run: pnpm run check:compatibility
-
       - name: Validate governance portal policy and audit contract
         run: pnpm run check:governance
-
       - name: Validate institutional pilot plan and conformance checklist
         run: pnpm run check:pilot
-
       - name: Validate Changesets release metadata
         run: pnpm release:status
 
   storybook:
-    name: Storybook build and accessibility
+    name: Storybook and portal browser accessibility
     needs: quality
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -89,25 +75,33 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: .storybook/package-lock.json
-
       - name: Install pinned Storybook dependencies
         run: npm ci --no-audit --no-fund
-
       - name: Build Storybook for GitHub Pages base path
         env:
           STORYBOOK_BASE: "/ynds/storybook/"
         run: npm run build
-
       - name: Install Chromium for accessibility tests
         run: npx playwright install --with-deps chromium
-
+      - name: Setup pnpm for documentation portal
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - name: Install repository workspace for portal browser tests
+        working-directory: .
+        run: pnpm install --frozen-lockfile
+      - name: Build documentation portal for browser tests
+        working-directory: .
+        run: pnpm run build:docs
+      - name: Run Arabic/English portal browser and axe checks
+        working-directory: .
+        run: node scripts/portal-browser-check.mjs
       - name: Start Storybook and run accessibility tests
         shell: bash
         run: |
@@ -115,9 +109,7 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 60); do
-            if curl --fail --silent http://127.0.0.1:6006/ > /dev/null; then
-              break
-            fi
+            if curl --fail --silent http://127.0.0.1:6006/ > /dev/null; then break; fi
             sleep 2
           done
           curl --fail --silent http://127.0.0.1:6006/ > /dev/null

@@ -19,7 +19,7 @@ TypeScript, React, Next.js, Tailwind CSS v4, shadcn/ui v4 as an implementation r
 
 ## Current status
 - **YNDS v1.0:** roadmap complete; foundations, RTL/localization, core components, government UX patterns, institutional theming, developer platform, governance contracts, and proposed pilot acceptance framework delivered.
-- **YNDS v1.1:** approved and in progress; Phases 0–2 complete, Phase 3 (PostgreSQL sessions and append-only audit) in progress.
+- **YNDS v1.1:** approved and in progress; Phase 3 PostgreSQL persistence and Phase 4 offline approval evidence verification are implemented through reviewed pull requests. Phase 5 Arabic-first localization and accessibility validation is in progress.
 - **Governance preview:** [public static prototype](https://momkencom.github.io/ynds/governance/) with synthetic fixtures only. It is not an authenticated operational service.
 
 ## v1.1 hosting model
@@ -43,13 +43,14 @@ Hybrid hosting: public documentation and static public surfaces, including the n
 - [v1.1 Hybrid Architecture Decision](docs/DECISIONS/0002-v1.1-hybrid-operational-architecture.md)
 - [Provider-neutral OIDC and RBAC Decision](docs/DECISIONS/0003-provider-neutral-oidc-and-rbac.md)
 - [PostgreSQL Persistence Decision](docs/DECISIONS/0004-postgres-audit-and-session-storage.md)
+- [Institutional Approval Evidence Decision](docs/DECISIONS/0005-institutional-approval-evidence.md)
 - [v1.0 Roadmap](docs/ROADMAP.md)
 - [Governance](GOVERNANCE.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Documentation portal
 
-A bilingual Arabic/English documentation catalogue and search portal is built from repository Markdown sources. The portal UI, categories, titles, and summaries are bilingual; canonical article bodies are presented in their source language and clearly labelled. Build locally with `pnpm run build:docs`; output is written to `dist/docs`. GitHub Pages deployment is handled by `.github/workflows/deploy-pages.yml`.
+The public portal now renders all 24 published article bodies in Arabic and English, with separate language/direction metadata for each body. The translation registry and build-time coverage gate require every published article to have an Arabic source or an explicitly approved, owner-assigned, time-bound exception. No exceptions are currently recorded. The portal searches both language bodies and remains a static site with no backend, analytics, or citizen data collection. Build locally with `pnpm run build:docs`; output is written to `dist/docs`. GitHub Pages deployment is handled by `.github/workflows/deploy-pages.yml`.
 
 ## License
 A repository-wide open-source license has not yet been selected. Until a license is added, do not assume permission to redistribute or reuse repository contents beyond rights granted by applicable law.
