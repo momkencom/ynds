@@ -1,31 +1,22 @@
-import type { SessionRecord, SessionStore } from "../../authorization/src/index.mjs";
-
+import type { SessionStore } from "../../authorization/src/index.mjs";
 export interface PgQueryResult<Row = Record<string, unknown>> { rows: Row[]; rowCount: number | null; }
 export interface PgQueryable { query(sql: string, params?: unknown[]): Promise<PgQueryResult>; }
 export interface PgClient extends PgQueryable { release(): void; }
 export interface PgPool extends PgQueryable { connect(): Promise<PgClient>; }
 export interface PgTransaction { query(sql: string, params?: unknown[]): Promise<PgQueryResult>; }
 export interface PgDatabase extends PgQueryable { transaction<T>(work: (tx: PgTransaction) => Promise<T>): Promise<T>; }
-export interface PostgresSessionStoreOptions { db: PgDatabase; }
-export interface PostgresOidcTransactionStoreOptions {
-  db: PgDatabase; seal(value: unknown): Promise<Uint8Array> | Uint8Array;
-  open(value: Uint8Array): Promise<unknown> | unknown; clock?: () => number; ttlSeconds?: number;
-}
-export interface AuditEvent {
-  eventId: string; occurredAt: string; actor: { id: string; type: "human" | "service"; roleId: string };
-  action: string; resource: { type: string; id: string };
-  scope: { kind: "global" } | { kind: "institution"; institutionId: string };
-  outcome: "success" | "denied" | "failed"; requestId: string; correlationId?: string; reason?: string;
-}
+export interface PostgresOidcTransactionStoreOptions { db: PgDatabase; seal(value: unknown): Promise<Uint8Array> | Uint8Array; open(value: Uint8Array): Promise<unknown> | unknown; clock?: () => number; ttlSeconds?: number; }
+export interface AuditEvent { eventId: string; occurredAt: string; actor: { id: string; type: "human" | "service"; roleId: string }; action: string; resource: { type: string; id: string }; scope: { kind: "global" } | { kind: "institution"; institutionId: string }; outcome: "success" | "denied" | "failed"; requestId: string; correlationId?: string; reason?: string; }
+export interface AuditExportActor { id: string; type: "human" | "service"; roleId: string; auditScopeTenantId: string; }
+export interface AuditExportRequest { actor: AuditExportActor; tenantId: string; from: string; to: string; limit?: number; exportId: string; requestId: string; reasonCode?: string; }
+export interface AuditExportRecord { sequence: number; eventHash: string; createdAt: string; event: AuditEvent; }
+export interface AuditExportManifest { schemaVersion: string; format: "application/json"; exportId: string; requestId: string; tenantId: string; from: string; to: string; exportedAt: string; recordCount: number; firstSequence: number | null; lastSequence: number | null; sha256: string; actorReference: string; actorRoleId: string; exportAuditSequence: number; exportAuditHash: string; digestPurpose: "integrity-checksum-not-digital-signature"; }
+export interface PersistenceHealthReport { schemaVersion: string; status: "healthy" | "degraded" | "unavailable" | "blocked"; checkedAt: string; databaseStatus: "reachable" | "unreachable" | "not-checked"; auditChains: Array<{ tenantReference: string; status: "valid" | "invalid" | "unavailable" | "not-checked" }>; retentionPolicyStatus: "approval-required"; }
+export declare class AuditExportError extends Error { code: string; }
 export declare function createPgDatabase(pool: PgPool): PgDatabase;
-export declare function createPostgresSessionStore(options: PostgresSessionStoreOptions): SessionStore;
-export declare function createPostgresOidcTransactionStore(options: PostgresOidcTransactionStoreOptions): {
-  save(transaction: { state: string; nonce: string; codeVerifier: string; [key: string]: unknown }): Promise<void>;
-  consume(state: string): Promise<Record<string, unknown> | null>;
-};
-export declare function createPostgresAuditStore(options: { db: PgDatabase }): {
-  append(input: { tenantId: string; event: AuditEvent }): Promise<{ sequence: number; eventHash: string }>;
-  list(input: { tenantId: string; limit?: number }): Promise<Array<{ event: AuditEvent; sequence: number; event_hash: string; created_at: Date }>>;
-  verifyChain(input: { tenantId: string }): Promise<boolean>;
-};
+export declare function createPostgresSessionStore(options: { db: PgDatabase }): SessionStore;
+export declare function createPostgresOidcTransactionStore(options: PostgresOidcTransactionStoreOptions): { save(transaction: { state: string; nonce: string; codeVerifier: string; [key: string]: unknown }): Promise<void>; consume(state: string): Promise<Record<string, unknown> | null>; };
+export declare function createPostgresAuditStore(options: { db: PgDatabase }): { append(input: { tenantId: string; event: AuditEvent }): Promise<{ sequence: number; eventHash: string }>; list(input: { tenantId: string; limit?: number; from?: string | Date | number | null; to?: string | Date | number | null }): Promise<Array<{ event: AuditEvent; sequence: number; event_hash: string; created_at: Date }>>; verifyChain(input: { tenantId: string }): Promise<boolean>; };
+export declare function createAuditExportService(options: { auditStore: Pick<ReturnType<typeof createPostgresAuditStore>, "append" | "list">; authorize(actor: AuditExportActor, capability: "audit:export", context: { tenantId: string; from: string; to: string; limit: number }): Promise<boolean> | boolean; clock?: () => number; idFactory?: () => string; maxRows?: number; maxRangeMs?: number }): { export(request: AuditExportRequest): Promise<{ manifest: AuditExportManifest; events: ReadonlyArray<AuditExportRecord> }> };
+export declare function createPersistenceHealthService(options: { db: PgQueryable; auditStore: Pick<ReturnType<typeof createPostgresAuditStore>, "verifyChain">; authorize(actor: { id: string; type: "human" | "service"; roleId: string }, capability: "audit:read", context: { tenantId: string }): Promise<boolean> | boolean; clock?: () => number }): { check(input: { actor: { id: string; type: "human" | "service"; roleId: string }; tenantIds: string[] }): Promise<PersistenceHealthReport> };
 export declare function validateAuditEvent(event: unknown): AuditEvent;
